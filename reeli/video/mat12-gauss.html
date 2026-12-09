@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// MAT III · Gaussov izrek. frame(T) nariše sliko ob času T; časi prizorov in besed pridejo iz out/mat12-gauss.cas.json.
+const W=1080,H=1920,cv=document.getElementById('c'),c=cv.getContext('2d'),F='Inter, system-ui, sans-serif';
+const A='#ffb020',B='#6ea8ff',R='#ff6b6b',G='#3ecf8e',M='#93a1b8',BEL='#fff',PI=Math.PI,TAU=2*PI;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},ramp=(t,a,b)=>ease((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k;
+let CAS=null;
+function txt(s,x,y,v=48,b=BEL,a='center',w=700,f=F){c.font=`${w} ${v}px ${f}`;c.fillStyle=b;c.textAlign=a;c.textBaseline='middle';c.fillText(s,x,y);return c.measureText(s).width}
+function pus(x0,y0,x1,y1,b,w=8){const a=Math.atan2(y1-y0,x1-x0),h=w*3.2;if(Math.hypot(x1-x0,y1-y0)<3)return;c.strokeStyle=c.fillStyle=b;c.lineWidth=w;c.lineCap='round';
+  c.beginPath();c.moveTo(x0,y0);c.lineTo(x1-h*.6*Math.cos(a),y1-h*.6*Math.sin(a));c.stroke();c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-h*Math.cos(a-.45),y1-h*Math.sin(a-.45));c.lineTo(x1-h*Math.cos(a+.45),y1-h*Math.sin(a+.45));c.fill()}
+function pika(x,y,r,b){c.fillStyle=b;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function krog(x,y,r,b,w=4,crt){c.strokeStyle=b;c.lineWidth=w;c.setLineDash(crt||[]);c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.setLineDash([])}
+function crta(p,b,w=5,crt){c.strokeStyle=b;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.setLineDash(crt||[]);c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])}
+function okv(x,y,w,h,r,polni,rob,lw=3){c.beginPath();c.roundRect(x,y,w,h,r);if(polni){c.fillStyle=polni;c.fill()}if(rob){c.strokeStyle=rob;c.lineWidth=lw;c.stroke()}}
+const al=(a,f)=>{c.save();c.globalAlpha*=cl(a);f();c.restore()};
+// integralski znak z n zankami in (po želji) krogcem za sklenjeno ploskev
+function integral(x,y,v,n,b,sklenjen){c.font=`400 ${v}px ${F}`;c.fillStyle=b;c.textAlign='center';c.textBaseline='middle';const d=v*0.26;for(let i=0;i<n;i++)c.fillText('∫',x+(i-(n-1)/2)*d,y);
+  if(sklenjen){c.strokeStyle=b;c.lineWidth=v*0.045;c.beginPath();c.ellipse(x,y+v*0.02,d*(n-1)/2+v*0.2,v*0.17,0,0,7);c.stroke()}return d*(n-1)+v*0.5}
+function formula(y,v,a){ // ∯ V·dS = ∭ div V dV
+  al(a,()=>{let x=150;integral(x,y,v*1.5,2,A,true);txt('∂D',x+4,y+v*1.05,v*.42,A,'center',600);x+=v*.75;x+=txt('V · dS',x,y,v,A,'left',800)+v*.4;x+=txt('=',x,y,v,BEL,'left',800)+v*.75;integral(x,y,v*1.5,3,B);txt('D',x,y+v*1.05,v*.42,B,'center',600);x+=v*.75;txt('div V dV',x,y,v,B,'left',800)})}
+
+function ozadje(){const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1220');bg.addColorStop(.55,'#0e1626');bg.addColorStop(1,'#080c15');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(140,165,210,.08)';for(let x=60;x<W;x+=80)for(let y=40;y<H;y+=80){c.beginPath();c.arc(x,y,2,0,7);c.fill()}}
+
+const P=[
+// 0: Newton — krogla = točka?
+(u,t,T)=>{const cx=540,cy=1010,k=ramp(u,.42,.62),Rz=lerp(250,26,k);
+  for(let j=0;j<14;j++){const f=j*TAU/14+.1,r0=470-((T*70+j*13)%1)*0,ph=(T*.55+j*.07)%1,r1=lerp(480,300,ph);pus(cx+(r1+60)*Math.cos(f),cy+(r1+60)*Math.sin(f),cx+r1*Math.cos(f),cy+r1*Math.sin(f),`rgba(110,168,255,${.85*Math.sin(ph*PI)})`,8)}
+  const g=c.createRadialGradient(cx-Rz*.3,cy-Rz*.3,Rz*.1,cx,cy,Rz);g.addColorStop(0,'#7fd0ff');g.addColorStop(.6,'#2f6fd0');g.addColorStop(1,'#173a7a');pika(cx,cy,Rz,g);
+  al(1-k,()=>{c.fillStyle='rgba(62,207,142,.75)';for(const [dx,dy,r] of [[-90,-60,70],[60,-110,48],[90,60,80],[-70,100,52]]){c.beginPath();c.ellipse(cx+dx,cy+dy,r,r*.6,dx/90,0,7);c.fill()}});
+  al(ramp(u,.2,.3)*(1-ramp(u,.66,.72)),()=>txt('M',cx,cy+Rz+70,60,BEL,'center',800)); al(ramp(u,.62,.7),()=>{krog(cx,cy,250,'rgba(255,255,255,.3)',3,[10,12]);txt('ista masa M, isto polje zunaj',540,1400,46,M,'center',600)});
+  al(ramp(u,.8,.88),()=>txt('dokaz: ena vrstica',540,1480,58,A,'center',800))},
+// 1: kockice — notranje stene se izničijo
+(u,t,T)=>{const n=5,s=150,x0=165,y0=660,nx=(i)=>x0+i*s,ny=(j)=>y0+j*s,ut=.5+.5*Math.sin(T*5);
+  const notr=1-ramp(u,.62,.78); // notranje stene
+  al(ramp(u,0,.08),()=>{al(.25+.75*notr,()=>{for(let i=1;i<n;i++){crta([[nx(i),y0],[nx(i),ny(n)]],'#4a5d80',3);crta([[x0,ny(i)],[nx(n),ny(i)]],'#4a5d80',3)}});
+    c.strokeStyle=u>.62?A:'#8aa0c8';c.lineWidth=u>.62?10:5;c.strokeRect(x0,y0,n*s,n*s)});
+  const celica=(i,j,b)=>{c.globalAlpha=.22;c.fillStyle=b;c.fillRect(nx(i),ny(j),s,s);c.globalAlpha=1;pika(nx(i)+s/2,ny(j)+s/2,13,b)};
+  const ven=(i,j,b,izp)=>{const x=nx(i)+s/2,y=ny(j)+s/2;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){if(izp&&izp[0]===dx&&izp[1]===dy)continue;pus(x+dx*38,y+dy*38,x+dx*104,y+dy*104,b,8)}};
+  if(u>.1&&u<.62){al(ramp(u,.1,.16)*notr,()=>{celica(2,2,G);ven(2,2,G,u>.3?[1,0]:null)});
+    if(u>.3)al(ramp(u,.3,.36),()=>{celica(3,2,B);ven(3,2,B,[-1,0]);const k=ramp(u,.44,.56),x=nx(3),y=ny(2)+s/2;
+      al(1-k,()=>{pus(x-66,y-22,x+52,y-22,G,9);pus(x+66,y+22,x-52,y+22,R,9)}); al(k,()=>{okv(x-56,y-40,112,80,20,'#0e1626',A,5);txt('= 0',x,y+2,46,A,'center',800)});
+      al(ramp(u,.36,.44)*(1-k),()=>{txt('ven',x-40,y-70,36,G,'center',700);txt('noter',x+46,y+70,36,R,'center',700)})})}
+  if(u>.62)al(ramp(u,.66,.8),()=>{for(let i=0;i<n;i++){const d=44+10*ut,m=nx(i)+s/2,q=ny(i)+s/2;pus(m,y0-14,m,y0-14-d,A,9);pus(m,ny(n)+14,m,ny(n)+14+d,A,9);pus(x0-14,q,x0-14-d,q,A,9);pus(nx(n)+14,q,nx(n)+14+d,q,A,9)}
+    const r=((s)=>()=>{s=(s*16807)%2147483647;return s/2147483647})(11);for(let k=0;k<22;k++)pika(x0+40+r()*(n*s-80),y0+40+r()*(n*s-80),9,'rgba(110,168,255,.8)');
+    txt('vsota izvirov znotraj  =  pretok skozi rob',540,1500,44,BEL,'center',700)})},
+// 2: izrek + pogoji
+(u,t,T)=>{const cx=540,cy=790; // telo s puščicami
+  const ob=(f)=>190+26*Math.sin(3*f+.5)+16*Math.cos(2*f),toc=[];for(let i=0;i<=120;i++){const f=i/120*TAU;toc.push([cx+ob(f)*1.25*Math.cos(f),cy+ob(f)*.78*Math.sin(f)])}
+  c.fillStyle='rgba(110,168,255,.16)';c.beginPath();toc.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.fill();crta(toc,A,7);
+  const r=((s)=>()=>{s=(s*16807)%2147483647;return s/2147483647})(5);for(let k=0;k<16;k++){const f=r()*TAU,q=r()*.75;pika(cx+ob(f)*1.25*q*Math.cos(f),cy+ob(f)*.78*q*Math.sin(f),8+2*Math.sin(T*3+k),B)}
+  for(let k=0;k<12;k++){const f=k*TAU/12+.2,x=cx+ob(f)*1.25*Math.cos(f),y=cy+ob(f)*.78*Math.sin(f),d=58+12*Math.sin(T*4+k);pus(x+12*Math.cos(f),y+12*Math.sin(f),x+d*Math.cos(f),y+d*Math.sin(f),A,7)}
+  txt('D',cx-170,cy+40,56,B,'center',800);txt('∂D',cx+330,cy-150,48,A,'center',800);
+  formula(1090,74,ramp(u,.04,.12));
+  al(ramp(u,.04,.12),()=>{txt('pretok skozi ploskev',300,1200,34,A,'center',600);txt('vsi izviri v telesu',790,1200,34,B,'center',600)});
+  [['V zvezno odvedljivo (C¹)',.52],['∂D sklenjena, odsekoma gladka',.66],['normala kaže navzven',.84]].forEach(([s,k],i)=>al(ramp(u,k,k+.06),()=>{const y=1300+i*78;okv(150,y-32,780,64,18,'rgba(8,12,21,.7)','#28344a');txt('✓',200,y+2,40,G,'center',800);txt(s,250,y+2,40,BEL,'left',600)}))},
+// 3: primer V=(x,y,z)
+(u,t,T)=>{const cx=540,cy=830,Rr=215;
+  for(let j=0;j<12;j++){const f=j*TAU/12,d=70+14*Math.sin(T*4+j);pus(cx+(Rr+14)*Math.cos(f),cy+(Rr+14)*Math.sin(f),cx+(Rr+14+d)*Math.cos(f),cy+(Rr+14+d)*Math.sin(f),A,8)}
+  for(let j=0;j<8;j++){const f=j*TAU/8+.3;pus(cx+50*Math.cos(f),cy+50*Math.sin(f),cx+120*Math.cos(f),cy+120*Math.sin(f),'rgba(255,176,32,.4)',6)}
+  const g=c.createRadialGradient(cx-70,cy-70,20,cx,cy,Rr);g.addColorStop(0,'rgba(110,168,255,.42)');g.addColorStop(1,'rgba(110,168,255,.12)');pika(cx,cy,Rr,g);krog(cx,cy,Rr,A,7);c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=3;c.beginPath();c.ellipse(cx,cy,Rr,Rr*.3,0,0,7);c.stroke();
+  crta([[cx,cy],[cx+Rr*.7,cy-Rr*.7]],BEL,4,[10,10]);txt('R',cx+60,cy-100,48,BEL,'center',800);
+  const vr=[['V = (x, y, z)',.06,BEL],['div V = 1 + 1 + 1 = 3',.3,B],['∯ V · dS = 3 · (4/3) π R³',.56,A],['= 4 π R³',.84,G]];
+  vr.forEach(([s,k,b],i)=>al(ramp(u,k,k+.06),()=>{const y=1180+i*92;if(i===2){const w=(c.font=`800 58px ${F}`,c.measureText('V · dS = 3 · (4/3) π R³').width),x=540-w/2-40;integral(x,y,86,2,A,true);txt('V · dS = 3 · (4/3) π R³',x+50,y,58,A,'left',800)}else txt(s,540,y,i===3?76:58,b,'center',800)}))},
+// 4: za 10 povej
+(u,t,T)=>{const L=[['1','izrek z obema integraloma',.14,A],['2','vsi trije pogoji',.34,B],['3','div = gostota izvirov',.48,G],['4','odprto ploskev zapri s pokrovom',.68,R]];
+  L.forEach(([st,s,k,b],i)=>al(ramp(u,k,k+.06),()=>{const y=660+i*150;okv(100,y-56,880,112,26,'rgba(8,12,21,.72)',b,4);pika(170,y,36,b);txt(st,170,y+2,44,'#0b1019','center',900);txt(s,230,y+2,44,BEL,'left',700)}));
+  al(ramp(u,.7,.78),()=>{const cx=540,cy=1450,Rr=150;c.strokeStyle=A;c.lineWidth=8;c.beginPath();c.arc(cx,cy,Rr,PI,TAU);c.stroke();const k=ramp(u,.8,.9);crta([[cx-Rr,cy+lerp(70,0,k)],[cx+Rr,cy+lerp(70,0,k)]],R,8,k<1?[16,12]:null);
+    txt('pokrov',cx,cy+56,38,R,'center',700);txt('sklenjena = ploskev + pokrov',540,1225,40,M,'center',600)})},
+];
+
+function podnapis(pr,t){ // tekoča vrstica besed, trenutna beseda poudarjena
+  const b=pr.b;if(!b.length)return;const vrst=[];let v=[],dol=0;
+  for(let i=0;i<b.length;i++){v.push(i);dol+=b[i][2].length+1;const konec=/[.?!:]$/.test(b[i][2]);if(dol>24||konec||i===b.length-1){vrst.push(v);v=[];dol=0}}
+  let akt=vrst.findIndex(q=>t<b[q[q.length-1]][1]+.25);if(akt<0)akt=vrst.length-1;const q=vrst[akt];if(t<b[q[0]][0]-.35)return;
+  c.font=`800 56px ${F}`;const sir=q.map(i=>c.measureText(b[i][2]+' ').width),vs=sir.reduce((a,x)=>a+x,0);let x=540-vs/2;
+  okv(x-34,1626,vs+56,104,26,'rgba(5,8,14,.82)');c.textAlign='left';c.textBaseline='middle';
+  q.forEach((i,k)=>{c.fillStyle=t>=b[i][0]-.03&&t<b[i][1]+.12?A:t>=b[i][1]?'#fff':'rgba(255,255,255,.55)';c.fillText(b[i][2],x,1680);x+=sir[k]})}
+
+function frame(T){
+  let s=0,t=T;while(s<CAS.prizori.length-1&&t>=CAS.prizori[s].d){t-=CAS.prizori[s].d;s++}const pr=CAS.prizori[s],u=cl(t/pr.d);
+  ozadje();c.save();c.globalAlpha=ramp(t,0,.3);P[s](u,t,T);c.restore();
+  const g=c.createLinearGradient(0,0,0,520);g.addColorStop(0,'rgba(8,12,21,.95)');g.addColorStop(.7,'rgba(8,12,21,.5)');g.addColorStop(1,'rgba(8,12,21,0)');c.fillStyle=g;c.fillRect(0,0,W,520);
+  // glava: predmet + naslov prizora
+  c.font=`700 34px ${F}`;const oz=`${CAS.predmet} · ${CAS.naslov}`,wo=c.measureText(oz).width;okv(540-wo/2-26,222,wo+52,60,30,'rgba(255,176,32,.14)',A,2);txt(oz,540,253,34,A,'center',700);
+  al(ramp(t,.05,.45),()=>{c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=20;txt(pr.n,540,372+(1-ramp(t,.05,.45))*18,84,BEL,'center',800)});
+  const n=CAS.prizori.length,sir=(W-120-(n-1)*12)/n;for(let i=0;i<n;i++){okv(60+i*(sir+12),150,sir,8,4,'rgba(255,255,255,.16)');const k=i<s?1:i===s?u:0;if(k>0)okv(60+i*(sir+12),150,sir*k,8,4,A)}
+  podnapis(pr,t);
+}
+window.nalozi=async(cas)=>{CAS=cas;await document.fonts.load(`800 60px Inter`);await document.fonts.load(`400 60px Inter`);return CAS.prizori.reduce((a,p)=>a+p.d,0)};
+window.slika=(T)=>{frame(T);return cv.toDataURL('image/jpeg',0.92).slice(23)};
+</script></body></html>

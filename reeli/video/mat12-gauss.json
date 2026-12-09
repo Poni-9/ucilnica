@@ -1,0 +1,38 @@
+{
+ "id": "mat12-gauss",
+ "koncept": "MAT12",
+ "predmet": "MAT III",
+ "naslov": "Gaussov izrek",
+ "zamenjave": {
+  "ve": "V",
+  "Ve": "V",
+  "iks,": "x,",
+  "ipsilon,": "y,",
+  "ze.": "z.",
+  "er": "R",
+  "er.": "R.",
+  "tretjo.": "tretjo."
+ },
+ "prizori": [
+  {
+   "n": "Krogla = točka?",
+   "g": "Newton se je dolgo mučil z enim vprašanjem. Ali sme pri gravitaciji celo Zemljo zamenjati z eno samo točko v središču? Danes je to ena vrstica. Z Gaussovim izrekom."
+  },
+  {
+   "n": "Zamisel",
+   "g": "Zamisel je preprosta. Telo razreži na majhne kockice. Kar iz ene kockice odteče skozi skupno steno, v sosednjo priteče. Notranje stene se zato izničijo. Ostane samo zunanja ploskev."
+  },
+  {
+   "n": "Izrek",
+   "g": "Zato velja: pretok polja skozi sklenjeno ploskev je enak trojnemu integralu divergence po telesu. Pogoji so trije. Polje je zvezno odvedljivo. Ploskev je sklenjena in odsekoma gladka. Normala kaže navzven."
+  },
+  {
+   "n": "Primer",
+   "g": "Primer. Polje ve je enako iks, ipsilon, ze. Divergenca je ena plus ena plus ena, torej tri. Pretok skozi kroglo s polmerom er je zato tri krat prostornina krogle. To je štiri pi er na tretjo."
+  },
+  {
+   "n": "Za 10 povej",
+   "g": "Za deset povej štiri stvari. Izrek z obema integraloma. Vse tri pogoje. Pomen: divergenca je gostota izvirov. In past: odprto ploskev najprej zapri s pokrovom in njegov pretok odštej."
+  }
+ ]
+}

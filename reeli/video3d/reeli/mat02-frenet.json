@@ -1,0 +1,12 @@
+{"koncept":"MAT02","predmet":"MAT III","naslov":"Frenetov okvir: spremljajoči trieder, ukrivljenost, torzija",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, poglavje »Osnove diferencialne geometrije«: iz zbirke so vzete oznake (r(t), odvod po parametru s piko, odvod po naravnem parametru s s črtico – razdelka »Naravna parametrizacija krivulje« in »Tangenta na krivuljo«, pogoj ṙ(t₀) ≠ 0). Zbirka NE vsebuje razdelka o Frenetovem okvirju, ukrivljenosti in torziji; formule κ = |ṙ × r̈| / |ṙ|³, τ = (ṙ, r̈, r⃛) / |ṙ × r̈|² in Frenetove formule T′ = κN, N′ = −κT + τB, B′ = −τN so standardne (predavanja Mat3-2022-P3, navedena v koncepti.json pri MAT02) in v kodi numerično preverjene",
+ "zamenjave":{"Te":"T","En":"N","En.":"N.","Be":"B","Be.":"B.","a":"a","be":"b"},
+ "prizori":[
+  {"g":"Vagonček pelje po vlakcu smrti. Kako oster je ovinek? Kdaj se tir zvije iz ravnine?"},
+  {"g":"Nanj pritrdi tri enotske puščice. Tangenta Te kaže naprej. Normala En kaže v središče ovinka. Binormala Be je pravokotna na obe."},
+  {"g":"V ovinek položi obroč, ki se tiru najtesneje prilega: pritisnjeni krog. Majhen obroč, oster ovinek. Ukrivljenost kapa je ena deljeno s polmerom."},
+  {"g":"Obroč leži v pritisnjeni ravnini. Tu ravnina miruje, torzija je nič. V spirali se nagiba. Torzija tav meri, kako hitro."},
+  {"g":"Kapa je velikost vektorskega produkta prvega in drugega odvoda, deljena s kubom hitrosti. Torzija je mešani produkt treh odvodov, deljen s kvadratom tega produkta."},
+  {"g":"Primer: vijačnica, a je tri, be je ena. Kapa je a deljeno z a kvadrat plus be kvadrat, tri desetine. Torzija je ena desetina."},
+  {"g":"Na izpitu: Frenetove formule. Odvod Te po loku je kapa En. Odvod En je minus kapa Te plus tav Be. Odvod Be je minus tav En."}
+ ]}

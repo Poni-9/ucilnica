@@ -97,5 +97,14 @@
   "vir": "MAT3_zbirka_definicij_in_izrekov, izrek 18 (Stokesov izrek) in pravilo za orientacijo krivulje C tik za izrekom",
   "trajanje": 56,
   "mb": 12.2
+ },
+ {
+  "id": "mat13-kompleksna",
+  "koncept": "MAT13",
+  "predmet": "MAT III",
+  "naslov": "Kompleksna števila: množenje je vrtenje",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, poglavje Kompleksna analiza, razdelek »Elementarne kompleksne funkcije – eksponentna funkcija«: e^(z+w) = e^z · e^w, Eulerjeva formula e^(iy) = cos y + i sin y, |e^(iy)| = 1, polarni zapis z = |z|(cos φ + i sin φ) = |z|e^(iφ), e^(2πi) = 1. Pravilo za množenje, potenco in korene (de Moivre) v zbirki ni zapisano posebej; sledi iz polarnega zapisa in e^(z+w) = e^z · e^w.",
+  "trajanje": 61,
+  "mb": 9.6
  }
 ]

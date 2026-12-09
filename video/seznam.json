@@ -1,5 +1,14 @@
 [
  {
+  "id": "mat06-jacobi",
+  "koncept": "MAT06",
+  "predmet": "MAT III",
+  "naslov": "Nove spremenljivke v dvojnem integralu, Jacobijeva determinanta",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelek »UVEDBA NOVIH SPREMENLJIVK V DVOJNI INTEGRAL«: Jacobijeva determinanta J(u,v) = ∂(x,y)/∂(u,v), polarne koordinate (J = r), pogoj bijektivnosti skoraj povsod in formula ∬_D f(x,y) dxdy = ∬_Δ f(x(u,v),y(u,v)) |J(u,v)| dudv",
+  "trajanje": 61,
+  "mb": 12.7
+ },
+ {
   "id": "mat08-divrot",
   "koncept": "MAT08",
   "predmet": "MAT III",

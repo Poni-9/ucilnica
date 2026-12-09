@@ -9,6 +9,15 @@
   "mb": 12.7
  },
  {
+  "id": "mat07-trojni",
+  "koncept": "MAT07",
+  "predmet": "MAT III",
+  "naslov": "Trojni integral: masa in težišče",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelka »Uvedba novih spremenljivk v trojni integral« (cilindrične koordinate J = r, sferične koordinate J = r² sin ϑ) in »Uporaba trojnega integrala (v mehaniki)« (masa telesa m = ∭ρ dxdydz, težišče telesa v prostoru); razdelka nimata številke izreka",
+  "trajanje": 56,
+  "mb": 7.8
+ },
+ {
   "id": "mat08-divrot",
   "koncept": "MAT08",
   "predmet": "MAT III",

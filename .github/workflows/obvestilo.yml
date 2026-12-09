@@ -1,0 +1,30 @@
+name: Dnevno obvestilo
+
+on:
+  schedule:
+    - cron: '30 5 * * *'   # 5:30 UTC = 6:30 pozimi / 7:30 poleti po slovenskem času
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  poslji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/obvestilo.mjs
+      # GitHub po 60 dneh brez sprememb izklopi urnik; mesečni zapis ga drži pri življenju.
+      - name: Mesečni zapis
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then
+            date -u +%F > .zadnji-zagon
+            git config user.name "ucilnica-bot"
+            git config user.email "ucilnica-bot@users.noreply.github.com"
+            git add .zadnji-zagon
+            git commit -m "Mesečni zapis" && git push
+          fi

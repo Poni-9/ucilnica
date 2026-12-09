@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Učilnica</title>
+<meta name="description" content="Vsak dan en korak: izpiti FE in energetika za ELES.">
+<meta name="theme-color" content="#0e1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#0e1420; --card:#161e2e; --card2:#1c2638; --line:#28344a; --txt:#e8edf5; --mut:#93a1b8;
+  --acc:#ffb020; --acc2:#ffd27a; --ok:#3ecf8e; --f1:#6ea8ff; --f2:#c58bff; --f3:#3ecf8e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+a{color:var(--acc2)}
+main{max-width:720px;margin:0 auto;padding:16px}
+header.top{max-width:720px;margin:0 auto;padding:18px 16px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header.top h1{font-size:20px;margin:0;letter-spacing:.2px}
+header.top h1 span{color:var(--acc)}
+.pills{display:flex;gap:8px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--mut);white-space:nowrap}
+.pill b{color:var(--txt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:600;border-radius:8px;padding:3px 8px;background:var(--card2);color:var(--mut)}
+.tag.f1{color:var(--f1)} .tag.f2{color:var(--f2)} .tag.f3{color:var(--f3)}
+.tag.tip{color:#0e1420;background:var(--acc)}
+h2{font-size:21px;line-height:1.25;margin:4px 0 6px}
+.dat{color:var(--mut);font-size:14px;margin:0 0 4px}
+.zakaj{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--acc2);font-size:15px;margin:14px 0}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--mut);margin:18px 0 6px;font-weight:700}
+.naloga{font-size:16.5px;margin:0}
+pre{background:#0a0f18;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#cfe3ff;margin:12px 0 0}
+.viri{display:flex;flex-direction:column;gap:8px}
+.vir{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--txt);font-size:15px}
+.vir:active{transform:scale(.99)}
+.vir i{font-style:normal;color:var(--acc);flex:none}
+.qa{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.qa p{margin:0}
+.qa button{margin-top:10px}
+.odg{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--ok)}
+button{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:var(--card2);color:var(--txt);border:1px solid var(--line);cursor:pointer}
+button.glavni{width:100%;padding:15px;font-weight:700;font-size:17px;background:var(--acc);color:#0e1420;border-color:var(--acc);margin-top:18px}
+button.glavni.ok{background:transparent;color:var(--ok);border-color:var(--ok)}
+.nav2{display:flex;gap:10px;margin-top:10px}
+.nav2 button{flex:1}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>div{height:100%;background:var(--acc);border-radius:99px}
+.mali{font-size:14px;color:var(--mut)}
+.seznam{list-style:none;margin:0;padding:0}
+.seznam li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.seznam li:first-child{border-top:0}
+.kljuk{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#0e1420;margin-top:2px}
+.kljuk.da{background:var(--ok);border-color:var(--ok)}
+.kljuk.danes{border-color:var(--acc)}
+.seznam small{display:block;color:var(--mut);font-size:12.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:0 16px}
+summary{padding:14px 0;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary span{font-weight:400;color:var(--mut);font-size:13px;white-space:nowrap}
+nav.dno{position:fixed;left:0;right:0;bottom:0;background:rgba(14,20,32,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.dno button{flex:1;max-width:240px;background:none;border:0;border-radius:0;color:var(--mut);padding:14px 6px 12px;font-size:13px;font-weight:600}
+nav.dno button.akt{color:var(--acc)}
+nav.dno button b{display:block;font-size:19px;font-weight:400;line-height:1.1}
+code{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:2px 6px;font-size:14px;word-break:break-all}
+ol{padding-left:20px;margin:8px 0}
+ol li{margin:6px 0}
+.dodatek{margin-top:14px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Učilnica<span>.</span></h1>
+  <div class="pills"><div class="pill" id="pNiz">🔥 <b>0</b></div><div class="pill" id="pNap"><b>0</b> %</div></div>
+</header>
+<main id="app"></main>
+<nav class="dno">
+  <button data-v="danes"><b>◉</b>Danes</button>
+  <button data-v="nacrt"><b>☰</b>Načrt</button>
+  <button data-v="nast"><b>⚙</b>Nastavitve</button>
+</nav>
+
+<script type="module">
+import { zgradiNacrt, danesISO, indeksDneva, FAZE, NTFY_TOPIC, APP_URL, START } from './plan.js';
+
+const DNEVI = zgradiNacrt();
+const KLJUC = 'ucilnica.v1';
+const app = document.getElementById('app');
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- stanje (v tem brskalniku) ----------
+let stanje = { done: {} };
+try { stanje = JSON.parse(localStorage.getItem(KLJUC)) || stanje; } catch (e) {}
+const shrani = () => { try { localStorage.setItem(KLJUC, JSON.stringify(stanje)); } catch (e) {} };
+
+// prenos napredka med napravami prek povezave (#s=...)
+const kodiraj = () => {
+  const bytes = new Uint8Array(Math.ceil(DNEVI.length / 8));
+  DNEVI.forEach((d, i) => { if (stanje.done[d.datum]) bytes[i >> 3] |= 1 << (i & 7); });
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const dekodiraj = (s) => {
+  try {
+    const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+    let n = 0;
+    DNEVI.forEach((d, i) => { if (bin.charCodeAt(i >> 3) & (1 << (i & 7))) { if (!stanje.done[d.datum]) n++; stanje.done[d.datum] = 1; } });
+    shrani(); return n;
+  } catch (e) { return -1; }
+};
+
+const fmtDatum = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('sl-SI', { weekday: 'long', day: 'numeric', month: 'long' });
+const fmtKratko = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('sl-SI', { weekday: 'short', day: 'numeric', month: 'numeric' });
+const danesIdx = () => indeksDneva(danesISO());
+
+function glava() {
+  const di = Math.min(danesIdx(), DNEVI.length - 1);
+  let niz = 0;
+  let i = di;
+  if (i >= 0 && !stanje.done[DNEVI[i].datum]) i--; // današnji še ne prekine niza
+  for (; i >= 0 && stanje.done[DNEVI[i].datum]; i--) niz++;
+  const narejenih = DNEVI.filter((d) => stanje.done[d.datum]).length;
+  document.querySelector('#pNiz b').textContent = niz;
+  document.querySelector('#pNap b').textContent = Math.round(100 * narejenih / DNEVI.length);
+}
+
+function kartica(i) {
+  const d = DNEVI[i];
+  const jeDanes = i === danesIdx();
+  const done = !!stanje.done[d.datum];
+  const viri = d.viri.map((v) => `<a class="vir" href="${esc(v.u)}" target="_blank" rel="noopener"><span>${esc(v.t)}</span><i>↗</i></a>`).join('');
+  const qa = (q, a, nas) => `<div class="qa"><p>${nas ? `<span class="mali">${esc(nas)}</span><br>` : ''}${esc(q)}</p><button data-odg>Pokaži odgovor</button><div class="odg" hidden>${esc(a)}</div></div>`;
+  let vpr = '';
+  if (d.q) vpr = `<div class="lbl">Preveri se</div>${qa(d.q, d.a)}`;
+  if (d.vprasanja) vpr = `<div class="lbl">Vprašanja tedna</div>${d.vprasanja.length ? d.vprasanja.map((v) => qa(v.q, v.a, v.naslov)).join('') : '<p class="mali">Ta teden ni vprašanj — preleti svoje zapiske.</p>'}`;
+  const el = $(`<section class="card">
+    <div class="meta">
+      <span class="tag f${d.faza}">Faza ${d.faza}</span><span class="tag">${esc(d.predmet)}</span>
+      <span class="tag tip">${esc(d.tip)}</span><span class="tag">≈ ${d.min} min</span>
+    </div>
+    <p class="dat">${jeDanes ? 'Danes · ' : ''}${fmtDatum(d.datum)} · dan ${d.st}/${DNEVI.length}${d.delov ? ` · del ${d.del}/${d.delov}` : ''}</p>
+    <h2>${esc(d.naslov)}</h2>
+    ${d.zakaj ? `<div class="zakaj">${esc(d.zakaj)}</div>` : ''}
+    <div class="lbl">Naloga</div>
+    <p class="naloga">${esc(d.naloga)}</p>
+    ${d.koda ? `<pre>${esc(d.koda)}</pre>` : ''}
+    ${viri ? `<div class="lbl">Viri</div><div class="viri">${viri}</div>` : ''}
+    ${vpr}
+    ${d.dodatek ? `<p class="dodatek">+ <a href="${esc(d.dodatek.u)}" target="_blank" rel="noopener">${esc(d.dodatek.t)}</a></p>` : ''}
+    <button class="glavni ${done ? 'ok' : ''}" data-done>${done ? '✓ Opravljeno (tapni za preklic)' : 'Opravljeno ✓'}</button>
+    <div class="nav2"><button data-go="${i - 1}" ${i <= 0 ? 'disabled' : ''}>← Prejšnji</button><button data-go="${i + 1}" ${i >= DNEVI.length - 1 ? 'disabled' : ''}>Naslednji →</button></div>
+  </section>`);
+  el.querySelectorAll('[data-odg]').forEach((b) => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
+  el.querySelector('[data-done]').onclick = () => {
+    if (stanje.done[d.datum]) delete stanje.done[d.datum]; else stanje.done[d.datum] = 1;
+    shrani(); narisi();
+  };
+  el.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { location.hash = 'd=' + b.dataset.go; });
+  return el;
+}
+
+function vrstica(i, t) {
+  const d = DNEVI[i];
+  const li = $(`<li><span class="kljuk ${stanje.done[d.datum] ? 'da' : ''} ${i === t ? 'danes' : ''}">${stanje.done[d.datum] ? '✓' : ''}</span>
+    <div><div>${esc(d.naslov)}</div><small>${fmtKratko(d.datum)} · ${esc(d.predmet)} · ${esc(d.tip)}</small></div></li>`);
+  li.onclick = () => { location.hash = 'd=' + i; };
+  return li;
+}
+
+function pogledDanes() {
+  const t = danesIdx();
+  if (t < 0) { app.append($(`<section class="card"><h2>Začnemo ${fmtDatum(START)}</h2><p class="mali">Do takrat si lahko ogledaš načrt.</p></section>`)); return; }
+  if (t >= DNEVI.length) {
+    app.append($(`<section class="card"><h2>Načrt je končan 🎓</h2><p>Preglej, kaj je ostalo neodkljukano, in si postavi nov cilj za 3. letnik.</p></section>`));
+  } else app.append(kartica(t));
+  const zaostanek = [];
+  for (let i = Math.min(t, DNEVI.length) - 1; i >= 0; i--) if (!stanje.done[DNEVI[i].datum]) zaostanek.push(i);
+  if (zaostanek.length) {
+    const s = $(`<section class="card"><div class="lbl" style="margin-top:0">Zaostanek · ${zaostanek.length}</div><p class="mali" style="margin-top:0">Ne lovi vsega naenkrat. Ena dodatna na dan je dovolj.</p><ul class="seznam"></ul></section>`);
+    zaostanek.slice(0, 5).forEach((i) => s.querySelector('ul').append(vrstica(i, t)));
+    app.append(s);
+  }
+  if (t < DNEVI.length - 1) {
+    const s = $(`<section class="card"><div class="lbl" style="margin-top:0">Jutri in naprej</div><ul class="seznam"></ul></section>`);
+    for (let i = t + 1; i <= Math.min(t + 3, DNEVI.length - 1); i++) s.querySelector('ul').append(vrstica(i, t));
+    app.append(s);
+  }
+}
+
+function pogledNacrt() {
+  const t = danesIdx();
+  for (const f of [1, 2, 3]) {
+    const idx = DNEVI.map((d, i) => i).filter((i) => DNEVI[i].faza === f);
+    const done = idx.filter((i) => stanje.done[DNEVI[i].datum]).length;
+    const odprta = t >= idx[0] && t <= idx.at(-1) || (f === 1 && t < 0);
+    const det = $(`<details ${odprta ? 'open' : ''}><summary><div>Faza ${f}: ${esc(FAZE[f].ime)}<div class="mali" style="font-weight:400">${esc(FAZE[f].opis)}<br>${fmtKratko(DNEVI[idx[0]].datum)} – ${fmtKratko(DNEVI[idx.at(-1)].datum)}</div><div class="bar"><div style="width:${100 * done / idx.length}%"></div></div></div><span>${done}/${idx.length}</span></summary><ul class="seznam"></ul></details>`);
+    const ul = det.querySelector('ul');
+    let nalozeno = false;
+    const nalozi = () => { if (nalozeno) return; nalozeno = true; idx.forEach((i) => ul.append(vrstica(i, t))); };
+    if (odprta) nalozi();
+    det.addEventListener('toggle', nalozi);
+    app.append(det);
+  }
+}
+
+function pogledNast() {
+  const povezava = APP_URL + '#s=' + kodiraj();
+  const s = $(`<div>
+    <section class="card"><h2>Dnevno obvestilo</h2>
+      <p class="mali">Vsako jutro okoli 6:30 pride na telefon današnja naloga s povezavo.</p>
+      <ol><li>Namesti aplikacijo <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">ntfy</a> (zastonj, brez računa).</li>
+      <li>V njej tapni <b>+</b> in vpiši temo: <code>${NTFY_TOPIC}</code></li>
+      <li>Končano. Preizkus: <a href="https://ntfy.sh/${NTFY_TOPIC}" target="_blank" rel="noopener">odpri temo v brskalniku</a>.</li></ol>
+      <button id="kopT">Kopiraj ime teme</button></section>
+    <section class="card"><h2>Na začetni zaslon</h2>
+      <p class="mali">V Chromu: meni ⋮ → »Dodaj na začetni zaslon« / »Namesti aplikacijo«. Potem se odpre kot prava aplikacija in deluje tudi brez povezave.</p></section>
+    <section class="card"><h2>Napredek na drugi napravi</h2>
+      <p class="mali">Kljukice se shranjujejo v tem brskalniku. Da jih preneseš na računalnik ali drug telefon, tam odpri to povezavo (napredek se združi):</p>
+      <p><code id="povez">${esc(povezava)}</code></p>
+      <button id="kopP">Kopiraj povezavo</button> <button id="deli">Deli</button></section>
+    <section class="card"><h2>O načrtu</h2>
+      <p class="mali">${DNEVI.length} dni, od ${fmtDatum(DNEVI[0].datum)} do ${fmtDatum(DNEVI.at(-1).datum)}. Vsak dan 20–40 minut. Nedelja je lažja (ELES nedelja ali ponovitev tedna).</p>
+      <p class="mali">Koda in načrt: <a href="https://github.com/Poni-9/ucilnica" target="_blank" rel="noopener">github.com/Poni-9/ucilnica</a> — vsebino urejaš v datoteki <code>plan.js</code>.</p></section>
+  </div>`);
+  const kop = (txt, b) => navigator.clipboard?.writeText(txt).then(() => { const o = b.textContent; b.textContent = 'Kopirano ✓'; setTimeout(() => b.textContent = o, 1500); });
+  s.querySelector('#kopT').onclick = (e) => kop(NTFY_TOPIC, e.target);
+  s.querySelector('#kopP').onclick = (e) => kop(povezava, e.target);
+  const deli = s.querySelector('#deli');
+  if (navigator.share) deli.onclick = () => navigator.share({ title: 'Učilnica – napredek', url: povezava }).catch(() => {}); else deli.remove();
+  app.append(s);
+}
+
+function narisi() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has('s')) {
+    const n = dekodiraj(h.get('s'));
+    history.replaceState(null, '', location.pathname);
+    if (n > 0) setTimeout(() => app.prepend($(`<section class="card" style="border-color:var(--ok)">Napredek združen: +${n} opravljenih dni.</section>`)), 0);
+  }
+  const pogled = h.has('d') ? 'dan' : (h.get('v') || 'danes');
+  app.innerHTML = '';
+  document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === (pogled === 'dan' ? 'nacrt' : pogled)));
+  if (pogled === 'dan') {
+    const i = Math.max(0, Math.min(DNEVI.length - 1, parseInt(h.get('d'), 10) || 0));
+    app.append(kartica(i));
+  } else if (pogled === 'nacrt') pogledNacrt();
+  else if (pogled === 'nast') pogledNast();
+  else pogledDanes();
+  glava();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.dno button').forEach((b) => b.onclick = () => { location.hash = b.dataset.v === 'danes' ? '' : 'v=' + b.dataset.v; if (b.dataset.v === 'danes' && !location.hash) narisi(); });
+addEventListener('hashchange', narisi);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !location.hash) narisi(); });
+narisi();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

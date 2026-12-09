@@ -640,6 +640,7 @@ export function zgradiNacrt() {
       faza: e.faza, predmet: e.predmet, naslov: e.naslov, zakaj: e.zakaj, enota: enotaSt,
       del: i + 1, delov: e.dnevi.length, tip: d.tip, min: d.min, naloga: d.naloga, viri: d.viri || [], koda: d.koda,
       q: i === e.dnevi.length - 1 || e.dnevi.length === 2 && i === 1 ? e.q : null, a: e.a,
+      vq: e.q, va: e.a,
       vsiViri: e.dnevi[0].viri,
     }));
   }

@@ -71,6 +71,42 @@ code{background:var(--card2);border:1px solid var(--line);border-radius:7px;padd
 ol{padding-left:20px;margin:8px 0}
 ol li{margin:6px 0}
 .dodatek{margin-top:14px;font-size:14px;color:var(--mut)}
+
+/* ---------- reeli ---------- */
+body.reel{overflow:hidden;padding-bottom:0}
+body.reel header.top{display:none}
+#feed{position:fixed;inset:0 0 calc(62px + env(safe-area-inset-bottom)) 0;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.r{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:26px 22px 30px;position:relative;max-width:720px;margin:0 auto}
+.r::before{content:"";position:absolute;inset:10px;border-radius:26px;z-index:-1;background:linear-gradient(160deg,var(--g1,#182238),var(--g2,#0e1420));border:1px solid var(--line)}
+.r.k1{--g1:#1b2a4a;--g2:#101726}.r.k2{--g1:#2a2140;--g2:#131124}.r.k3{--g1:#14342e;--g2:#0d1a1c}.r.k4{--g1:#3a2c12;--g2:#16120c}.r.k5{--g1:#33202a;--g2:#150f16}
+.r .meta{margin-bottom:14px}
+.r h2{font-size:30px;line-height:1.15;margin:0 0 14px}
+.r .velik{font-size:22px;line-height:1.35;margin:0}
+.r .hook{font-size:19px;color:var(--acc2);line-height:1.4}
+.r .dol{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--mut);font-size:13px;animation:gor 1.6s infinite}
+@keyframes gor{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
+.r .st{position:absolute;top:24px;right:26px;color:var(--mut);font-size:12px;font-weight:700}
+.flip{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:22px;font-size:20px;line-height:1.4;cursor:pointer;min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.flip .odg2{color:var(--ok);margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:19px}
+.flip small{color:var(--mut);font-size:13px;margin-top:14px}
+.ocena{display:flex;gap:10px;margin-top:14px}
+.ocena button{flex:1;padding:13px}
+.ocena button.izbr{border-color:var(--acc);color:var(--acc)}
+.sim canvas{width:100%;height:230px;display:block;background:rgba(0,0,0,.25);border-radius:16px;border:1px solid var(--line)}
+.sim-n{font-size:22px;font-weight:700;margin-bottom:12px}
+.sim-b{font:600 14.5px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--acc2);margin:12px 2px 6px;min-height:42px}
+.sim-d{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px}
+.sim-d input{flex:1;accent-color:var(--acc);height:34px}
+.sim-o{color:var(--txt);font-size:16px;margin:12px 0 0}
+.biti{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.biti button{padding:16px 0;font:700 22px ui-monospace,monospace;border-radius:12px}
+.biti button.on{background:var(--acc);color:#0e1420;border-color:var(--acc)}
+.pike{position:fixed;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5}
+.pike i{width:5px;height:5px;border-radius:9px;background:var(--line)}
+.pike i.a{background:var(--acc);height:16px}
+.r button.glavni{margin-top:22px}
+.r .viri{margin-top:6px}
 </style>
 </head>
 <body>
@@ -87,6 +123,7 @@ ol li{margin:6px 0}
 
 <script type="module">
 import { zgradiNacrt, danesISO, indeksDneva, FAZE, NTFY_TOPIC, APP_URL, START } from './plan.js';
+import { simZa, montiraj } from './sims.js';
 
 const DNEVI = zgradiNacrt();
 const KLJUC = 'ucilnica.v1';
@@ -153,6 +190,7 @@ function kartica(i) {
     ${vpr}
     ${d.dodatek ? `<p class="dodatek">+ <a href="${esc(d.dodatek.u)}" target="_blank" rel="noopener">${esc(d.dodatek.t)}</a></p>` : ''}
     <button class="glavni ${done ? 'ok' : ''}" data-done>${done ? '✓ Opravljeno (tapni za preklic)' : 'Opravljeno ✓'}</button>
+    <div class="nav2"><button data-reel style="flex:1">▶ Odpri kot reel</button></div>
     <div class="nav2"><button data-go="${i - 1}" ${i <= 0 ? 'disabled' : ''}>← Prejšnji</button><button data-go="${i + 1}" ${i >= DNEVI.length - 1 ? 'disabled' : ''}>Naslednji →</button></div>
   </section>`);
   el.querySelectorAll('[data-odg]').forEach((b) => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
@@ -160,8 +198,63 @@ function kartica(i) {
     if (stanje.done[d.datum]) delete stanje.done[d.datum]; else stanje.done[d.datum] = 1;
     shrani(); narisi();
   };
+  el.querySelector('[data-reel]').onclick = () => { location.hash = 'r=' + i; };
   el.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { location.hash = 'd=' + b.dataset.go; });
   return el;
+}
+
+
+// ---------- reeli: današnja lekcija kot navpičen feed ----------
+let pocisti = [];
+function reel(i) {
+  const d = DNEVI[i], t = danesIdx();
+  const feed = $('<div id="feed"></div>'), pike = $('<div class="pike"></div>');
+  const karte = [];
+  const meta = `<div class="meta"><span class="tag f${d.faza}">Faza ${d.faza}</span><span class="tag">${esc(d.predmet)}</span><span class="tag tip">${esc(d.tip)}</span></div>`;
+  const dodaj = (html, k) => { const el = $(`<section class="r k${k}">${html}</section>`); karte.push(el); return el; };
+
+  dodaj(`${meta}<p class="dat">${i === t ? 'Danes · ' : ''}${fmtDatum(d.datum)} · dan ${d.st}</p><h2>${esc(d.naslov)}</h2>
+    ${d.zakaj ? `<p class="hook">${esc(d.zakaj)}</p>` : ''}<div class="dol">povleci gor ↑</div>`, 1);
+
+  const sid = simZa(d.naslov);
+  if (sid) { const el = dodaj(`<div class="sim"></div>`, 3); pocisti.push(montiraj(el.querySelector('.sim'), sid)); }
+
+  const flash = (q, a, nas, k) => {
+    const el = dodaj(`<p class="lbl" style="margin-top:0">${nas ? esc(nas) : 'Ali že veš?'}</p><div class="flip"><div>${esc(q)}</div><div class="odg2" hidden>${esc(a)}</div><small>tapni za odgovor</small></div>
+      <div class="ocena" hidden><button data-o="0">Nisem vedel</button><button data-o="1">Vedel sem ✓</button></div>`, k);
+    const f = el.querySelector('.flip'), oc = el.querySelector('.ocena');
+    f.onclick = () => { f.querySelector('.odg2').hidden = false; f.querySelector('small').hidden = true; oc.hidden = false; };
+    oc.querySelectorAll('button').forEach((b) => b.onclick = () => { oc.querySelectorAll('button').forEach((x) => x.classList.remove('izbr')); b.classList.add('izbr'); const n = el.nextElementSibling; if (n) setTimeout(() => n.scrollIntoView({ behavior: 'smooth' }), 250); });
+  };
+  if (d.vq) flash(d.vq, d.va, d.del === 1 ? 'Ali že veš? (odgovor boš znal po tej enoti)' : 'Preveri se', 2);
+  (d.vprasanja || []).forEach((v) => flash(v.q, v.a, v.naslov, 2));
+
+  dodaj(`<p class="lbl" style="margin-top:0">Naloga · ≈ ${d.min} min</p><p class="velik">${esc(d.naloga)}</p>${d.koda ? `<pre>${esc(d.koda)}</pre>` : ''}`, 4);
+
+  if (d.viri.length) dodaj(`<p class="lbl" style="margin-top:0">Viri</p><div class="viri">${d.viri.slice(0, 5).map((v) => `<a class="vir" href="${esc(v.u)}" target="_blank" rel="noopener"><span>${esc(v.t)}</span><i>↗</i></a>`).join('')}</div>
+    ${d.dodatek ? `<p class="dodatek">+ <a href="${esc(d.dodatek.u)}" target="_blank" rel="noopener">${esc(d.dodatek.t)}</a></p>` : ''}`, 1);
+
+  const kon = dodaj(`<h2>${stanje.done[d.datum] ? 'Opravljeno ✓' : 'To je to za danes.'}</h2><p class="hook">Ko narediš nalogo, odkljukaj. Niz se šteje samo za zares opravljene dni.</p>
+    <button class="glavni ${stanje.done[d.datum] ? 'ok' : ''}">${stanje.done[d.datum] ? '✓ Opravljeno (tapni za preklic)' : 'Opravljeno ✓'}</button>
+    <div class="nav2"><button data-kl>Klasičen pogled</button><button data-nac>Načrt</button></div><div class="dol">še ponovitev ↑</div>`, 3);
+  kon.querySelector('.glavni').onclick = () => { if (stanje.done[d.datum]) delete stanje.done[d.datum]; else stanje.done[d.datum] = 1; shrani(); narisi(); };
+  kon.querySelector('[data-kl]').onclick = () => { location.hash = 'd=' + i; };
+  kon.querySelector('[data-nac]').onclick = () => { location.hash = 'v=nacrt'; };
+
+  // ponovitev: naključna vprašanja iz preteklih enot + ena animacija
+  const stara = new Map();
+  for (let j = 0; j < Math.min(i, DNEVI.length); j++) if (DNEVI[j].vq && DNEVI[j].naslov !== d.naslov) stara.set(DNEVI[j].vq, DNEVI[j]);
+  const izbor = [...stara.values()].sort(() => Math.random() - 0.5).slice(0, 6);
+  izbor.forEach((x, n) => flash(x.vq, x.va, 'Ponovitev · ' + x.naslov, n % 2 ? 5 : 2));
+  const stareSim = [...new Set(DNEVI.slice(0, i).map((x) => simZa(x.naslov)).filter((x) => x && x !== sid))];
+  if (stareSim.length) { const el = dodaj(`<div class="sim"></div>`, 3); pocisti.push(montiraj(el.querySelector('.sim'), stareSim[Math.floor(Math.random() * stareSim.length)])); }
+  if (izbor.length) dodaj(`<h2>Dovolj za danes.</h2><p class="hook">Zapri telefon in naredi nalogo. 🔌</p>`, 4);
+
+  karte.forEach((k, n) => { k.append($(`<span class="st">${n + 1}/${karte.length}</span>`)); feed.append(k); pike.append($('<i></i>')); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) [...pike.children].forEach((p, n) => p.classList.toggle('a', karte[n] === e.target)); }), { root: feed, threshold: 0.6 });
+  karte.forEach((k) => io.observe(k));
+  pocisti.push(() => io.disconnect());
+  app.append(feed, pike);
 }
 
 function vrstica(i, t) {
@@ -194,6 +287,8 @@ function pogledDanes() {
 
 function pogledNacrt() {
   const t = danesIdx();
+  const zao = []; for (let i = Math.min(t, DNEVI.length) - 1; i >= 0; i--) if (!stanje.done[DNEVI[i].datum]) zao.push(i);
+  if (zao.length) { const s = $(`<section class="card"><div class="lbl" style="margin-top:0">Zaostanek · ${zao.length}</div><p class="mali" style="margin-top:0">Ne lovi vsega naenkrat. Ena dodatna na dan je dovolj.</p><ul class="seznam"></ul></section>`); zao.slice(0, 5).forEach((i) => s.querySelector('ul').append(vrstica(i, t))); app.append(s); }
   for (const f of [1, 2, 3]) {
     const idx = DNEVI.map((d, i) => i).filter((i) => DNEVI[i].faza === f);
     const done = idx.filter((i) => stanje.done[DNEVI[i].datum]).length;
@@ -242,14 +337,20 @@ function narisi() {
     history.replaceState(null, '', location.pathname);
     if (n > 0) setTimeout(() => app.prepend($(`<section class="card" style="border-color:var(--ok)">Napredek združen: +${n} opravljenih dni.</section>`)), 0);
   }
-  const pogled = h.has('d') ? 'dan' : (h.get('v') || 'danes');
+  const pogled = h.has('d') ? 'dan' : h.has('r') ? 'danes' : (h.get('v') || 'danes');
+  pocisti.forEach((f) => f()); pocisti = [];
   app.innerHTML = '';
+  const t0 = danesIdx();
+  const jeReel = pogled === 'danes' && t0 >= 0 && t0 < DNEVI.length || h.has('r');
+  document.body.classList.toggle('reel', jeReel);
   document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === (pogled === 'dan' ? 'nacrt' : pogled)));
   if (pogled === 'dan') {
     const i = Math.max(0, Math.min(DNEVI.length - 1, parseInt(h.get('d'), 10) || 0));
     app.append(kartica(i));
   } else if (pogled === 'nacrt') pogledNacrt();
   else if (pogled === 'nast') pogledNast();
+  else if (h.has('r')) reel(Math.max(0, Math.min(DNEVI.length - 1, parseInt(h.get('r'), 10) || 0)));
+  else if (jeReel) reel(t0);
   else pogledDanes();
   glava();
   window.scrollTo(0, 0);

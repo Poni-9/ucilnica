@@ -1,0 +1,12 @@
+{"koncept":"MAT08","predmet":"MAT III","naslov":"Divergenca in rotor",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelka DIVERGENCA VEKTORSKEGA POLJA in ROTOR VEKTORSKEGA POLJA (definiciji div v = ∇·v, rot v = ∇×v ter trditvi rot(grad f) = 0 in div(rot v) = 0; v zbirki nista oštevilčeni)",
+ "zamenjave":{"ipsilon,":"y,","iks,":"x,","ve,":"v,"},
+ "prizori":[
+  {"g":"Voda v tem bazenu teče čisto naravnost. Zakaj se potem kolo v njej vrti?"},
+  {"g":"Poglej plovce. Na daljni strani tečejo hitreje kot na bližnji. Tok zato eno lopatico potiska močneje kot drugo. In kolo se zavrti."},
+  {"g":"Temu vrtenju rečemo rotor. V pravem vrtincu se kolo vrti še hitreje. Voda pa nikjer ne izvira in nikjer ne ponika."},
+  {"g":"Zdaj skozi cev črpaj vodo. Iz obroča odteče več plovcev, kot jih priteče. Notri je izvir. To meri divergenca. Kolo pa miruje."},
+  {"g":"Natančno. Divergenca je nabla skalarno ve, torej število. Rotor je nabla vektorsko ve, torej vektor."},
+  {"g":"Primer. Polje minus ipsilon, iks, nič. Divergenca je nič plus nič, torej nič. Rotor je nič, nič, dve. Kolo se vrti s polovico tega."},
+  {"g":"Na izpitu povej še dve dejstvi. Rotor gradienta je vedno nič. Divergenca rotorja je vedno nič. Pogoj: polje je dvakrat zvezno odvedljivo."}
+ ]}

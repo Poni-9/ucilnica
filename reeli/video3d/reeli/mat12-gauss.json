@@ -1,0 +1,12 @@
+{"koncept":"MAT12","predmet":"MAT III","naslov":"Gaussov izrek",
+ "vir":"Zbirka_definicij_in_izrekov.pdf, izrek 17 (Gaussov ali divergenčni izrek)",
+ "zamenjave":{"iks,":"x,","ipsilon,":"y,","ze":"z"},
+ "prizori":[
+  {"g":"V tej stekleni škatli gori žarnica. Kako močna je? Škatle ne smeš odpreti."},
+  {"g":"Ni treba! Postavi se zunaj in preštej vso svetlobo, ki pride skozi stene. Kar pride ven, je moralo nastati notri."},
+  {"g":"Kaj pa, če škatlo pregradiš? Svetloba, ki zapusti en predal, vstopi v sosednjega. Plus in minus. Pregrade se izničijo. Šteje samo zunanja ploskev."},
+  {"g":"To je Gaussov izrek. Pretok polja skozi sklenjeno ploskev je enak vsoti vseh izvirov znotraj. Izvirom rečemo divergenca."},
+  {"g":"Zato oblika ni pomembna. Kocka, krogla ali valj? Skozi vsako pride enako svetlobe. Šteje samo to, kar je notri."},
+  {"g":"Primer. Polje iks, ipsilon, ze ima divergenco tri. Pretok skozi telo je zato tri krat njegova prostornina."},
+  {"g":"Na izpitu naštej pogoje. Območje je omejeno. Rob je sklenjena, odsekoma gladka ploskev. Polje je zvezno odvedljivo. Normala kaže navzven."}
+ ]}

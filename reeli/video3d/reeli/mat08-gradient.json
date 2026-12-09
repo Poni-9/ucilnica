@@ -1,0 +1,12 @@
+{"koncept":"MAT08","predmet":"MAT III","naslov":"Gradient in smerni odvod",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, poglavje Vektorska analiza: definicija »Gradient skalarnega polja« in »Uporaba gradienta – smerni odvod skalarnega polja« (formula df/db(r0) = grad f(r0) · b za enotski b; polje se najhitreje spreminja v smeri gradienta)",
+ "zamenjave":{"be.":"b.","be":"b"},
+ "prizori":[
+  {"g":"Na travnat hrib položiš žogo. Drži jo samo majhen klin. Kam se bo zakotalila, ko ga umakneš?"},
+  {"g":"Naravnost dol? Ne. V vsaki točki izbere najstrmejšo smer navzdol. Zato njena pot zavija."},
+  {"g":"Zdaj to smer obrni. Puščica, ki kaže najstrmeje navzgor, je gradient. Bolj ko je strmo, daljša je. Na plastnico je vedno pravokotna."},
+  {"g":"Kaj pa strmina v kakšni drugi smeri? Zavrti enotski vektor be. Strmina v njegovi smeri je smerni odvod."},
+  {"g":"Smerni odvod je skalarni produkt gradienta in enotskega vektorja be. Največji je v smeri gradienta. Vzdolž plastnice je nič."},
+  {"g":"Primer. V točki ena, ena je gradient minus dva, minus štiri. Vektor be je štiri petine, tri petine. Smerni odvod je minus osem petin minus dvanajst petin, torej minus štiri."},
+  {"g":"Na izpitu pazi. Polje mora biti odvedljivo. Vektor smeri najprej deli z njegovo dolžino. Gradient je vektor, smerni odvod pa število."}
+ ]}

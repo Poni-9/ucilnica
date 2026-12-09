@@ -116,14 +116,17 @@ body.reel header.top{display:none}
 </header>
 <main id="app"></main>
 <nav class="dno">
-  <button data-v="danes"><b>◉</b>Danes</button>
-  <button data-v="nacrt"><b>☰</b>Načrt</button>
+  <button data-v="danes"><b>▶</b>Reeli</button>
+  <button data-v="knjiznica"><b>☰</b>Knjižnica</button>
   <button data-v="nast"><b>⚙</b>Nastavitve</button>
 </nav>
 
 <script type="module">
 import { zgradiNacrt, danesISO, indeksDneva, FAZE, NTFY_TOPIC, APP_URL, START } from './plan.js';
 import { simZa, montiraj } from './sims.js';
+import * as VF from './videofeed.js';
+document.head.append(Object.assign(document.createElement('style'), { textContent: VF.CSS }));
+const PLAN_OD = '2027-02-07'; // do takrat velja Blažev lastni razpored (StudyLock); moj dnevni načrt je izklopljen
 
 const DNEVI = zgradiNacrt();
 const KLJUC = 'ucilnica.v1';
@@ -330,6 +333,19 @@ function pogledNast() {
   app.append(s);
 }
 
+
+async function knjiznica() {
+  const [sez, api] = await Promise.all([fetch('video/seznam.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => []), fetch('https://studylock.blaz-gregorc05.workers.dev/api/public/today').then((r) => r.json()).catch(() => null)]);
+  const imam = Object.fromEntries(sez.map((v) => [v.koncept, v])), danesId = new Set(api?.today_concept_ids || []);
+  if (api?.exams) { const s = $(`<section class="card"><div class="lbl" style="margin-top:0">Roki</div><ul class="seznam"></ul></section>`); for (const [ime, dat] of Object.entries(api.exams)) { const dni = Math.ceil((Date.parse(dat) - Date.now()) / 864e5); s.querySelector('ul').append($(`<li><div><div>${esc(ime)}</div><small>${fmtKratko(dat)} · čez ${dni} dni</small></div></li>`)); } app.append(s); }
+  const predmeti = {}; for (const c of api?.concepts || []) (predmeti[c.subject] = predmeti[c.subject] || []).push(c);
+  if (!api) app.append($('<section class="card">Podatkov o konceptih trenutno ni mogoče naložiti.</section>'));
+  for (const [p, L] of Object.entries(predmeti)) { const n = L.filter((c) => imam[c.id]).length;
+    const det = $(`<details ${p === 'MAT III' ? 'open' : ''}><summary><div>${esc(p)}<div class="mali" style="font-weight:400">${n} od ${L.length} konceptov ima reel</div><div class="bar"><div style="width:${100 * n / L.length}%"></div></div></div><span>${n}/${L.length}</span></summary><ul class="seznam"></ul></details>`);
+    for (const c of L) { const v = imam[c.id], li = $(`<li><span class="kljuk ${v ? 'da' : ''} ${danesId.has(c.id) ? 'danes' : ''}">${v ? '▶' : ''}</span><div><div>${esc(c.title)}</div><small>${esc(c.id)}${danesId.has(c.id) ? ' · danes' : ''}${v ? ' · ' + esc(v.naslov) : ' · reel še ni narejen'}</small></div></li>`); if (v) li.onclick = () => { location.hash = 'video=' + v.id; }; det.querySelector('ul').append(li); }
+    app.append(det); }
+}
+
 function narisi() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has('s')) {
@@ -338,8 +354,11 @@ function narisi() {
     if (n > 0) setTimeout(() => app.prepend($(`<section class="card" style="border-color:var(--ok)">Napredek združen: +${n} opravljenih dni.</section>`)), 0);
   }
   const pogled = h.has('d') ? 'dan' : h.has('r') ? 'danes' : (h.get('v') || 'danes');
-  pocisti.forEach((f) => f()); pocisti = [];
+  if (pogled === 'nacrt' && danesISO() < PLAN_OD) { location.hash = 'v=knjiznica'; return; }
+  pocisti.forEach((f) => f()); pocisti = []; VF.ustavi();
   app.innerHTML = '';
+  if (pogled === 'danes' && !h.has('r')) { document.body.classList.add('reel'); document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === 'danes')); VF.prikazi(app, { naNacrt: () => { location.hash = 'v=knjiznica'; } }); return; }
+  if (pogled === 'knjiznica') { document.body.classList.remove('reel'); document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === 'knjiznica')); knjiznica(); glava(); return; }
   const t0 = danesIdx();
   const jeReel = pogled === 'danes' && t0 >= 0 && t0 < DNEVI.length || h.has('r');
   document.body.classList.toggle('reel', jeReel);

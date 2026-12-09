@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { ustvari } from './studio.js';
+const id = new URLSearchParams(location.search).get('id'), reel = (await import(`./reeli/${id}.js`)).default;
+let frame = null;
+window.nalozi = async (cas) => { for (const w of [400, 700, 800, 900]) await document.fonts.load(`${w} 60px Inter`); frame = ustvari(reel, cas); return 1; };
+window.slika = (T) => { frame(T); return document.getElementById('c').toDataURL('image/jpeg', 0.92).slice(23); };
+window.pripravljen = 1;
+</script></body></html>

@@ -1,0 +1,33 @@
+{
+ "id": "mat12-gauss",
+ "koncept": "MAT12",
+ "predmet": "MAT III",
+ "naslov": "Gaussov izrek",
+ "glas": "en-US-AndrewMultilingualNeural",
+ "hitrost": "+10%",
+ "zamenjave": {
+  "iks,": "x,",
+  "ipsilon,": "y,",
+  "ze": "z"
+ },
+ "prizori": [
+  {
+   "g": "V tej stekleni škatli je skrit izvir. Ne smeš je odpreti. Kako ugotoviš, koliko vode izvira notri?"
+  },
+  {
+   "g": "Preprosto. Postavi se zunaj in štej, koliko je priteče skozi stene. Kar pride ven, je moralo notri nastati."
+  },
+  {
+   "g": "Kaj pa, če škatlo pregradiš? Kar iz enega predala steče skozi pregrado, pride v sosednjega. Plus in minus. Pregrade se izničijo. Šteje samo zunanja ploskev."
+  },
+  {
+   "g": "To je Gaussov izrek. Pretok skozi sklenjeno ploskev je enak vsoti vseh izvirov znotraj. Izvirom matematik reče divergenca."
+  },
+  {
+   "g": "Hiter primer. Polje iks, ipsilon, ze ima divergenco tri. Pretok skozi katerokoli telo je zato tri krat njegova prostornina. Tako s ploskovnim integralom izračunaš prostornino."
+  },
+  {
+   "g": "Na izpitu ne pozabi pogojev. Območje je omejeno. Rob je sklenjena, odsekoma gladka ploskev. Polje je zvezno odvedljivo. Normala kaže navzven. Če ploskev ni zaprta, ji dodaj pokrov."
+  }
+ ]
+}

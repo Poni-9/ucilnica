@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// MAT III · Gaussov izrek — 3D prizor (three.js) + 2D napisi. Simulacija teče zaporedno po sličicah (30/s).
+import * as THREE from 'three';
+import { RoomEnvironment } from './node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const W = 1080, H = 1920, FPS = 30, cv = document.getElementById('c'), c = cv.getContext('2d'), F = 'Inter, system-ui, sans-serif';
+const RUM = '#ffc530', BEL = '#fff', MOD = '#4d9bff', ZEL = '#3ecf8e', RDE = '#ff5a5a', PI = Math.PI, TAU = 2 * PI;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, ramp = (t, a, b) => ease((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+const pop = (x) => { x = cl(x); return 1 + 0.35 * Math.sin(x * PI) * (1 - x) - (1 - x) * (1 - x); }; // "odskok" pri pojavljanju
+let CAS = null, seme = 12345; const rnd = () => { seme = (seme * 16807) % 2147483647; return seme / 2147483647; };
+
+// ---------- 3D oder ----------
+const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.setSize(W, H, false); gl.setPixelRatio(1);
+gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05;
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#161d2a'); sc.fog = new THREE.Fog('#161d2a', 16, 34);
+sc.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.55;
+const kam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+sc.add(new THREE.HemisphereLight('#b8d0ff', '#1a1410', 0.5));
+const sonce = new THREE.DirectionalLight('#fff1dc', 3.0); sonce.position.set(5, 9, 4); sonce.castShadow = true; sonce.shadow.mapSize.set(2048, 2048);
+Object.assign(sonce.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 }); sonce.shadow.bias = -0.0005; sonce.shadow.radius = 5; sc.add(sonce);
+// tla: temen, rahlo zrnat "beton"
+const tk = document.createElement('canvas'); tk.width = tk.height = 512; { const g = tk.getContext('2d'); g.fillStyle = '#2a3342'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 9000; i++) { const v = 30 + rnd() * 40; g.fillStyle = `rgba(${v},${v + 8},${v + 22},${0.25 + rnd() * 0.3})`; g.fillRect(rnd() * 512, rnd() * 512, 1 + rnd() * 2.5, 1 + rnd() * 2.5); } }
+const tt = new THREE.CanvasTexture(tk); tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(10, 10); tt.colorSpace = THREE.SRGBColorSpace;
+const tla = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: tt, roughness: 0.92, metalness: 0.02 })); tla.rotation.x = -PI / 2; tla.receiveShadow = true; sc.add(tla);
+
+const CY = 2.25, les = new THREE.MeshStandardMaterial({ color: '#d9a35c', roughness: 0.55 }), temno = new THREE.MeshStandardMaterial({ color: '#1b222e', roughness: 0.6 });
+const steklo = () => new THREE.MeshPhysicalMaterial({ color: '#a9d4ff', transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.6 });
+const podstavek = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, CY - 1, 40), temno); podstavek.position.y = (CY - 1) / 2; podstavek.castShadow = podstavek.receiveShadow = true; sc.add(podstavek);
+// škatla: steklo + lesen okvir
+const skatla = new THREE.Group(); sc.add(skatla); skatla.position.y = CY;
+const stekloK = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), steklo()); skatla.add(stekloK);
+for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) for (const os of [0, 1, 2]) { const d = [0.07, 0.07, 0.07]; d[os] = 2.07; const m = new THREE.Mesh(new THREE.BoxGeometry(...d), les); const p = [0, 0, 0]; p[(os + 1) % 3] = a; p[(os + 2) % 3] = b; m.position.set(...p); m.castShadow = true; skatla.add(m); }
+// pregrade (prizor 3)
+const pregMat = new THREE.MeshStandardMaterial({ color: '#ffc530', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, roughness: 0.4 });
+const pregrade = [0, 1, 2].map((os) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 1.98), pregMat); if (os === 0) m.rotation.y = PI / 2; if (os === 1) m.rotation.x = PI / 2; skatla.add(m); return m; });
+// izvir
+const izvirM = new THREE.MeshStandardMaterial({ color: '#9fd0ff', emissive: '#4d9bff', emissiveIntensity: 2.2, roughness: 0.3 });
+const izvir = new THREE.Mesh(new THREE.SphereGeometry(0.17, 32, 24), izvirM); izvir.position.y = CY; sc.add(izvir);
+const luc = new THREE.PointLight('#5aa8ff', 5, 5); luc.position.y = CY; sc.add(luc);
+// druga telesa (prizor 5) in skleda s pokrovom (prizor 6)
+const krogla = new THREE.Mesh(new THREE.SphereGeometry(1.2, 48, 32), steklo()); krogla.position.y = CY + 0.2; sc.add(krogla);
+const valj = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 2.1, 48), steklo()); valj.position.y = CY + 0.05; sc.add(valj);
+const skleda = new THREE.Group(); skleda.position.y = CY + 0.25; sc.add(skleda);
+skleda.add(new THREE.Mesh(new THREE.SphereGeometry(1.2, 48, 24, 0, TAU, PI / 2, PI / 2), steklo()));
+const obroc = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.045, 12, 64), les); obroc.rotation.x = PI / 2; obroc.castShadow = true; skleda.add(obroc);
+const pokrov = new THREE.Mesh(new THREE.CylinderGeometry(1.24, 1.24, 0.07, 64), new THREE.MeshStandardMaterial({ color: '#ff5a5a', roughness: 0.45 })); pokrov.castShadow = true; sc.add(pokrov);
+// kapljice
+const NK = 420, kap = new THREE.InstancedMesh(new THREE.SphereGeometry(0.085, 18, 14), new THREE.MeshStandardMaterial({ color: '#3f8dff', roughness: 0.18, metalness: 0.15, envMapIntensity: 1.4 }), NK);
+kap.castShadow = true; kap.frustumCulled = false; sc.add(kap);
+const K = Array.from({ length: NK }, () => ({ ziv: false, p: new THREE.Vector3(), v: new THREE.Vector3(), st: 0, zunaj: false }));
+// bliski ob prehodu skozi steno
+const NB = 70, B = Array.from({ length: NB }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.13, 28), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); m.visible = false; sc.add(m); return { m, st: 9 }; });
+let bi = 0; const blisk = (p, n, barva, vel = 1) => { const b = B[bi++ % NB]; b.m.position.copy(p).addScaledVector(n, 0.012); b.m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); b.m.material.color.set(barva); b.st = 0; b.vel = vel; b.m.visible = true; };
+
+let simT = 0, izvrlo = 0, prislo = 0, zaloga = 0, stanje = { s: 0, u: 0, t: 0 };
+function ponastavi() { simT = 0; izvrlo = prislo = zaloga = 0; seme = 777; K.forEach((k) => (k.ziv = false)); B.forEach((b) => { b.st = 9; b.m.visible = false; }); }
+function kje(T) { let s = 0, t = T; while (s < CAS.prizori.length - 1 && t >= CAS.prizori[s].d) { t -= CAS.prizori[s].d; s++; } return { s, t, u: cl(t / CAS.prizori[s].d), d: CAS.prizori[s].d }; }
+const tmp = new THREE.Object3D(), nrm = new THREE.Vector3();
+function korak(dt) {
+  const { s, u } = kje(simT); const oblika = s <= 3 ? 'k' : s === 4 ? (u < 0.34 ? 'k' : u < 0.67 ? 'o' : 'v') : 's';
+  // izviranje
+  zaloga += (s === 0 ? 11 : 15) * dt;
+  while (zaloga >= 1) { zaloga -= 1; const k = K.find((q) => !q.ziv); if (!k) break; const z = rnd() * 2 - 1, f = rnd() * TAU, r = Math.sqrt(1 - z * z); k.v.set(r * Math.cos(f), s === 5 ? Math.abs(z) * 0.9 + 0.35 : z, r * Math.sin(f)).normalize().multiplyScalar(1.75); k.p.set(0, CY, 0).addScaledVector(k.v, 0.1); k.st = 0; k.ziv = true; k.zunaj = false; izvrlo++; }
+  for (const k of K) { if (!k.ziv) continue; k.st += dt; const x0 = k.p.x, y0 = k.p.y - CY, z0 = k.p.z;
+    if (k.zunaj) k.v.y -= 7.5 * dt; k.p.addScaledVector(k.v, dt); const x = k.p.x, y = k.p.y - CY, z = k.p.z;
+    if (!k.zunaj) {
+      let ven = false;
+      if (oblika === 'k') { const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z)); if (m >= 1) { ven = true; if (Math.abs(x) === m) nrm.set(Math.sign(x), 0, 0); else if (Math.abs(y) === m) nrm.set(0, Math.sign(y), 0); else nrm.set(0, 0, Math.sign(z)); if (s <= 3) { blisk(k.p, nrm, s === 0 ? '#ffffff' : '#ffc530', 1.3); prislo++; } }
+        else if (s === 2 && u > 0.2 && u < 0.86) { for (const [a, b, n] of [[x0, x, [1, 0, 0]], [y0, y, [0, 1, 0]], [z0, z, [0, 0, 1]]]) if (a * b < 0) { nrm.set(...n); const q = k.p.clone(); blisk(q.clone().addScaledVector(nrm, 0.07), nrm, '#3ecf8e', 0.8); blisk(q.addScaledVector(nrm, -0.07), nrm, '#ff5a5a', 0.8); } } }
+      else if (oblika === 'o') ven = Math.hypot(x, y - 0.2, z) > 1.2; else if (oblika === 'v') ven = Math.hypot(x, z) > 0.95 || Math.abs(y - 0.05) > 1.05; else ven = Math.hypot(x, y - 0.25, z) > 1.2 || y > 0.25;
+      if (ven) k.zunaj = true; }
+    if (k.p.y < 0.085 && k.v.y < 0) { k.p.y = 0.085; k.v.y *= -0.42; k.v.x *= 0.78; k.v.z *= 0.78; }
+    if (k.st > 5.2) k.ziv = false; }
+  for (const b of B) { if (b.st > 1) { b.m.visible = false; continue; } b.st += dt * 2.2; const q = cl(b.st); b.m.scale.setScalar((1 + 2.6 * q) * b.vel); b.m.material.opacity = 1 - q; }
+  simT += dt;
+}
+function postavi(T) {
+  const { s, u, t, d } = (stanje = kje(T));
+  // kamera počasi kroži; ob menjavi prizora rahel sunek bližje
+  const a = 0.55 + 0.13 * T, R = 13.4 - 0.5 * Math.sin(cl(t / 0.5) * PI), h = 5.2; kam.position.set(R * Math.sin(a), h, R * Math.cos(a)); kam.lookAt(0, 1.95, 0);
+  const jeK = s <= 3 || (s === 4 && u < 0.34), jeO = s === 4 && u >= 0.34 && u < 0.67, jeV = s === 4 && u >= 0.67, jeS = s === 5;
+  skatla.visible = jeK; krogla.visible = jeO; valj.visible = jeV; skleda.visible = pokrov.visible = jeS;
+  const vsk = (tt, o) => o.scale.setScalar(Math.max(0.001, pop(tt / 0.45)));
+  if (jeO) vsk(t - 0.34 * d, krogla); if (jeV) vsk(t - 0.67 * d, valj); if (jeS) vsk(t, skleda); if (s === 4 && u < 0.34) vsk(t + 1, skatla); else skatla.scale.setScalar(1);
+  pregMat.opacity = s === 2 ? 0.34 * ramp(u, 0.1, 0.2) * (1 - ramp(u, 0.86, 0.97)) : 0; pregrade.forEach((p) => (p.visible = pregMat.opacity > 0.01));
+  if (jeS) { const tl = t - 0.78 * d, rob = CY + 0.25 + 0.04; let y = rob + 9; if (tl > 0) { const k = cl(tl / 0.45); y = rob + 9 * (1 - k * k); if (k >= 1) y = rob + 0.3 * Math.abs(Math.sin((tl - 0.45) * 11)) * Math.exp(-(tl - 0.45) * 6); } pokrov.position.set(0, y, 0); }
+  izvirM.emissiveIntensity = 2 + 0.8 * Math.sin(T * 7); izvir.scale.setScalar(1 + 0.08 * Math.sin(T * 7));
+  K.forEach((k, i) => { if (!k.ziv) { tmp.scale.setScalar(0.0001); tmp.position.set(0, -5, 0); } else { tmp.position.copy(k.p); tmp.scale.setScalar(cl(k.st * 8) * cl((5.2 - k.st) * 3)); } tmp.updateMatrix(); kap.setMatrixAt(i, tmp.matrix); }); kap.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- 2D napisi ----------
+function txt(s, x, y, v = 48, b = BEL, a = 'center', w = 800) { c.font = `${w} ${v}px ${F}`; c.fillStyle = b; c.textAlign = a; c.textBaseline = 'middle'; c.fillText(s, x, y); return c.measureText(s).width; }
+function okv(x, y, w, h, r, polni, rob, lw = 3) { c.beginPath(); c.roundRect(x, y, w, h, r); if (polni) { c.fillStyle = polni; c.fill(); } if (rob) { c.strokeStyle = rob; c.lineWidth = lw; c.stroke(); } }
+const al = (a, f) => { c.save(); c.globalAlpha *= cl(a); f(); c.restore(); };
+function naslov(v1, v2, k) { // velik naslov v dveh barvah, z odskokom
+  c.save(); c.translate(540, 400); c.scale(pop(k), pop(k)); c.globalAlpha = cl(k * 3); c.lineJoin = 'round';
+  const ris = (s, y, v, b) => { c.font = `900 ${v}px ${F}`; while (c.measureText(s).width > 980) { v -= 3; c.font = `900 ${v}px ${F}`; } c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 0; c.shadowOffsetY = 9; c.strokeStyle = 'rgba(8,10,16,.9)'; c.lineWidth = 16; c.strokeText(s, 0, y); c.fillStyle = b; c.fillText(s, 0, y); c.shadowOffsetY = 0; };
+  if (v2) { ris(v1, -52, 104, BEL); ris(v2, 62, 92, RUM); } else ris(v1, 0, 112, BEL); c.restore(); }
+function integral(x, y, v, n, b, sklenjen) { c.font = `400 ${v}px ${F}`; c.fillStyle = b; c.textAlign = 'center'; c.textBaseline = 'middle'; const d = v * 0.26; for (let i = 0; i < n; i++) c.fillText('∫', x + (i - (n - 1) / 2) * d, y); if (sklenjen) { c.strokeStyle = b; c.lineWidth = v * 0.045; c.beginPath(); c.ellipse(x, y + v * 0.02, d * (n - 1) / 2 + v * 0.2, v * 0.17, 0, 0, 7); c.stroke(); } }
+function kartica(y, h, a) { al(a, () => okv(70, y, 940, h, 40, 'rgba(8,11,18,.86)', 'rgba(255,255,255,.14)', 3)); }
+function stevec(x, ime, n, b, k) { al(k, () => { okv(x - 215, 1232, 430, 170, 36, 'rgba(8,11,18,.86)', b, 5); txt(ime, x, 1276, 34, '#aab6cc', 'center', 700); txt(String(n), x, 1348, 84, b, 'center', 900); }); }
+function podnapis(pr, t) { // 2–3 besede naenkrat, velike; trenutna beseda rumena
+  const b = pr.b, sk = []; let v = [], dol = 0;
+  for (let i = 0; i < b.length; i++) { v.push(i); dol += b[i][2].length + 1; if (dol > 13 || v.length === 3 || /[.?!:,]$/.test(b[i][2]) || i === b.length - 1) { sk.push(v); v = []; dol = 0; } }
+  let ak = sk.findIndex((q) => t < b[q[q.length - 1]][1] + 0.12); if (ak < 0) ak = sk.length - 1; const q = sk[ak]; if (t < b[q[0]][0] - 0.25) return;
+  const k = pop((t - b[q[0]][0] + 0.1) / 0.22); c.save(); c.translate(540, 1560); c.scale(k, k); c.font = `900 82px ${F}`; c.lineJoin = 'round'; c.textBaseline = 'middle'; c.textAlign = 'left';
+  const bes = q.map((i) => b[i][2].replace(/[.,:]$/, '').toUpperCase()), sir = bes.map((s) => c.measureText(s + ' ').width), vs = sir.reduce((a, x) => a + x, 0) - c.measureText(' ').width; let x = -vs / 2;
+  q.forEach((i, j) => { c.strokeStyle = '#0a0d14'; c.lineWidth = 18; c.strokeText(bes[j], x, 0); c.fillStyle = t >= b[i][0] - 0.04 && t < b[i][1] + 0.1 ? RUM : BEL; c.fillText(bes[j], x, 0); x += sir[j]; }); c.restore(); }
+
+const NAS = [['KAJ JE V ŠKATLI?', 'NE SMEŠ JE ODPRETI'], ['ŠTEJ,', 'KAR PRIDE VEN'], ['PREGRADE', 'SE IZNIČIJO'], ['GAUSSOV IZREK', null], ['PRIMER', 'v = (x, y, z)'], ['NA IZPITU', 'POGOJI']];
+function napisi(T) {
+  const { s, u, t } = stanje; const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(10,13,20,.9)'); g.addColorStop(1, 'rgba(10,13,20,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 640);
+  const g2 = c.createLinearGradient(0, 1380, 0, H); g2.addColorStop(0, 'rgba(10,13,20,0)'); g2.addColorStop(1, 'rgba(10,13,20,.85)'); c.fillStyle = g2; c.fillRect(0, 1380, W, H - 1380);
+  // značka serije
+  c.font = `800 32px ${F}`; const oz = 'UČILNICA · MAT III · 12', wo = c.measureText(oz).width; okv(540 - wo / 2 - 30, 196, wo + 60, 64, 32, '#f2f4f8'); txt(oz, 540, 229, 32, '#12161f', 'center', 800);
+  naslov(NAS[s][0], NAS[s][1], t / 0.4);
+  if (s === 0) al(ramp(u, 0.55, 0.65), () => { okv(380, 1232, 320, 170, 36, 'rgba(8,11,18,.86)', MOD, 5); txt('izvira notri', 540, 1276, 34, '#aab6cc', 'center', 700); txt('?', 540, 1348, 96, MOD, 'center', 900); });
+  if (s === 1 || s === 2) { stevec(300, 'izvrlo notri', izvrlo, MOD, 1); stevec(780, 'prišlo ven', prislo, RUM, s === 1 ? ramp(u, 0.25, 0.35) : 1); }
+  if (s === 2) al(ramp(u, 0.42, 0.5) * (1 - ramp(u, 0.86, 0.95)), () => { okv(330, 1090, 420, 110, 34, 'rgba(8,11,18,.9)'); txt('+1', 420, 1146, 64, ZEL, 'center', 900); txt('−1', 540, 1146, 64, RDE, 'center', 900); txt('= 0', 670, 1146, 64, BEL, 'center', 900); });
+  if (s === 3) { const a = ramp(u, 0.16, 0.26); kartica(1150, 270, a); al(a, () => { const y = 1262, v = 70; let x = 150; integral(x, y, v * 1.5, 2, RUM, true); txt('S', x + 4, y + v * 1.02, v * 0.42, RUM, 'center', 700); x += v * 0.75; x += txt('v · dS', x, y, v, RUM, 'left', 800) + v * 0.4; x += txt('=', x, y, v, BEL, 'left', 800) + v * 0.75; integral(x, y, v * 1.5, 3, MOD); txt('V', x, y + v * 1.02, v * 0.42, MOD, 'center', 700); x += v * 0.75; txt('div v dV', x, y, v, MOD, 'left', 800);
+      txt('pretok skozi ploskev', 300, 1378, 32, RUM, 'center', 700); txt('vsi izviri znotraj', 790, 1378, 32, MOD, 'center', 700); }); }
+  if (s === 4) { const a = ramp(u, 0.2, 0.28); kartica(1150, 270, a); al(a, () => txt('div v = 1 + 1 + 1 = 3', 540, 1222, 60, MOD, 'center', 800)); al(ramp(u, 0.45, 0.53), () => txt('pretok = 3 · prostornina', 540, 1302, 60, RUM, 'center', 800)); al(ramp(u, 0.75, 0.83), () => { integral(250, 1378, 60, 2, ZEL, true); txt('vol(V) = ⅓      (x, y, z) · dS', 560, 1378, 40, ZEL, 'center', 800); }); }
+  if (s === 5) [['območje omejeno', 0.12], ['rob: sklenjena, odsekoma gladka ploskev', 0.26], ['v zvezno odvedljivo', 0.48], ['normala navzven', 0.62]].forEach(([n, k], i) => al(ramp(u, k, k + 0.06), () => { const y = 1150 + i * 86; okv(110, y - 36, 860, 72, 24, 'rgba(8,11,18,.88)', 'rgba(255,255,255,.14)', 2); txt('✓', 160, y + 2, 42, ZEL, 'center', 900); txt(n, 205, y + 2, 38, BEL, 'left', 700); }));
+  // napredek
+  const n = CAS.prizori.length, sir = (W - 120 - (n - 1) * 12) / n; for (let i = 0; i < n; i++) { okv(60 + i * (sir + 12), 140, sir, 8, 4, 'rgba(255,255,255,.2)'); const k = i < s ? 1 : i === s ? u : 0; if (k > 0) okv(60 + i * (sir + 12), 140, sir * k, 8, 4, RUM); }
+  podnapis(CAS.prizori[s], t);
+}
+function frame(T) { if (T < simT - 1e-6) ponastavi(); while (simT < T - 1e-6) korak(1 / FPS); postavi(T); gl.render(sc, kam); c.drawImage(gl.domElement, 0, 0); napisi(T); }
+window.nalozi = async (cas) => { CAS = cas; await document.fonts.load(`900 60px Inter`); await document.fonts.load(`400 60px Inter`); await document.fonts.load(`700 60px Inter`); ponastavi(); return 1; };
+window.slika = (T) => { frame(T); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
+window.pripravljen = 1;
+</script></body></html>

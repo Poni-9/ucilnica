@@ -118,6 +118,7 @@ body.reel header.top{display:none}
 <main id="app"></main>
 <nav class="dno">
   <button data-v="danes"><b>◉</b>Danes</button>
+  <button data-v="trener"><b>💬</b>Trener</button>
   <button data-v="reeli"><b>▶</b>Video</button>
   <button data-v="knjiznica"><b>☰</b>Knjižnica</button>
   <button data-v="nast"><b>⚙</b>Nastavitve</button>
@@ -365,6 +366,7 @@ function narisi() {
   const akt = (v) => document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === v));
   if (h.has('k')) { document.body.classList.remove('reel'); akt('danes'); LK.prikaziLekcijo(app, h.get('k')); glava(); window.scrollTo(0, 0); return; }
   if (pogled === 'danes' && !h.has('r') && !h.has('video')) { document.body.classList.remove('reel'); akt('danes'); LK.prikaziDanes(app); glava(); window.scrollTo(0, 0); return; }
+  if (pogled === 'trener') { document.body.classList.remove('reel'); akt('trener'); LK.prikaziTrenerja(app); glava(); window.scrollTo(0, 0); return; }
   if (pogled === 'reeli' || h.has('video')) { document.body.classList.add('reel'); akt('reeli'); VF.prikazi(app, { naNacrt: () => { location.hash = ''; } }); return; }
   if (pogled === 'knjiznica') { document.body.classList.remove('reel'); document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === 'knjiznica')); knjiznica(); glava(); return; }
   const t0 = danesIdx();

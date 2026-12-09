@@ -1,0 +1,12 @@
+{"koncept":"MAT18","predmet":"MAT III","naslov":"Izrek o residuih",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, poglavje Kompleksna analiza, razdelek »Teorija residuov«: izrek 33 (izrek o residuih) in formula za residuum v polu 1. reda, Res f(z) = lim (z − z0) f(z); definicija residuuma kot koeficienta a₋₁ Laurentove vrste.",
+ "zamenjave":{"ze":"z"},
+ "prizori":[
+  {"g":"Napeta opna nad kompleksno ravnino. Dva drogova jo dvigata v nebo. Okoli enega položiš vrv. Koliko je integral po tej zanki?"},
+  {"g":"Po vrvi pošlji kroglico. Na vsakem koraku sešteva vrednost funkcije krat premik. Ko sklene krog, dobiš pi."},
+  {"g":"Zdaj vrv premakni in raztegni. Dokler ne prečka droga, se števec ne spremeni. Šteje samo, kateri drog objame."},
+  {"g":"To je izrek o residuih. Integral po sklenjeni krivulji je dva pi i krat vsota residuov v polih znotraj nje."},
+  {"g":"Primer. Ena skozi ze kvadrat plus ena ima pola i in minus i. Residuum v polu i je ena skozi dva i. Krat dva pi i je pi."},
+  {"g":"Zajemi še drugi drog. Števec skoči. Njegov residuum je nasproten, zato ostane nič."},
+  {"g":"Na izpitu povej. Funkcija je analitična, razen v končno mnogo točkah znotraj krivulje. Krivulja je sklenjena, odsekoma gladka in pozitivno usmerjena."}
+ ]}

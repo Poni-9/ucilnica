@@ -1,0 +1,12 @@
+{"koncept":"MAT06","predmet":"MAT III","naslov":"Nove spremenljivke v dvojnem integralu, Jacobijeva determinanta",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelek »UVEDBA NOVIH SPREMENLJIVK V DVOJNI INTEGRAL«: Jacobijeva determinanta J(u,v) = ∂(x,y)/∂(u,v), polarne koordinate (J = r), pogoj bijektivnosti skoraj povsod in formula ∬_D f(x,y) dxdy = ∬_Δ f(x(u,v),y(u,v)) |J(u,v)| dudv",
+ "zamenjave":{"de":"d","er.":"r.","er,":"r,","er":"r","fi.":"φ.","fi":"φ","delta.":"Δ.","iks":"x","ipsilon":"y"},
+ "prizori":[
+  {"g":"Pico razrežeš s krogi in žarki. Vsi koščki imajo enak kot in enako širino. Zakaj so zunanji večji?"},
+  {"g":"Košček je skoraj pravokotnik. Ena stranica je de er. Druga je lok, dolg er krat de fi. Dlje od središča je daljši."},
+  {"g":"Ploščina koščka je er krat de er krat de fi. Seštej vse koščke in dobiš ploščino pice."},
+  {"g":"Zdaj si misli, da je pica iz gume. Odvij jo. V ravnini er, fi so vsi koščki enaki. Faktor raztega ploščine je Jacobijeva determinanta."},
+  {"g":"To je uvedba novih spremenljivk. Integral po območju de je enak integralu po območju delta. Funkcijo pomnožiš z absolutno vrednostjo Jacobijeve determinante."},
+  {"g":"Primer. Funkcijo e na minus iks kvadrat minus ipsilon kvadrat integriraj po krogu. V polarnih dobiš e na minus er kvadrat krat er. Tisti er reši integral."},
+  {"g":"Na izpitu povej. Preslikava je bijektivna skoraj povsod. Funkciji iks in ipsilon sta zvezno odvedljivi. Determinanto vzameš po absolutni vrednosti."}
+ ]}

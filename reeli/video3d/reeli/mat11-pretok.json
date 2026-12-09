@@ -1,0 +1,12 @@
+{"koncept":"MAT11","predmet":"MAT III","naslov":"Pretok skozi ploskev",
+ "vir":"MAT3_zbirka_definicij_in_izrekov, poglavje Ploskovni integral, razdelek Ploskovni integral 2. vrste (ploskovni integral vektorskega polja = pretok; zveza z dvojnim integralom) – v zbirki brez številke definicije, stoji tik pred izrekom 17",
+ "zamenjave":{"er.":"R.","er":"R"},
+ "prizori":[
+  {"g":"Dežuje. Pod oblak postaviš obroč. Koliko kapljic gre skozenj vsako sekundo?"},
+  {"g":"Preštej jih. Rumena puščica je normala. Kaže pravokotno iz obroča. Zdaj je vzporedna z dežjem in obroč ujame največ."},
+  {"g":"Obroč nagni. Kapljic je manj. Ko ga obrneš na rob, ne ujame nobene. Šteje samo tisti del dežja, ki kaže v smeri normale."},
+  {"g":"To je pretok. Hitrost dežja skalarno pomnožiš z normalo in s ploščino. Dobiš hitrost krat ploščina krat kosinus kota."},
+  {"g":"Kaj pa ukrivljena mreža? Razreži jo na majhne ploščice. Vsaka ima svojo normalo. Pretoke vseh ploščic seštej."},
+  {"g":"Dobiš ploskovni integral vektorskega polja. Ploskev opišeš z dvema parametroma. Vektorski produkt obeh odvodov ti da normalo in ploščino hkrati."},
+  {"g":"Primer. Dež s hitrostjo ena pada skozi polsfero s polmerom er. Pretok je pi er na kvadrat, enako kot skozi raven krog. Na izpitu povej, katero stran ploskve si izbral. Obrnjena normala zamenja predznak."}
+ ]}

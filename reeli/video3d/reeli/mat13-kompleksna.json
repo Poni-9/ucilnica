@@ -1,0 +1,12 @@
+{"koncept":"MAT13","predmet":"MAT III","naslov":"Kompleksna števila: množenje je vrtenje",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, poglavje Kompleksna analiza, razdelek »Elementarne kompleksne funkcije – eksponentna funkcija«: e^(z+w) = e^z · e^w, Eulerjeva formula e^(iy) = cos y + i sin y, |e^(iy)| = 1, polarni zapis z = |z|(cos φ + i sin φ) = |z|e^(iφ), e^(2πi) = 1. Pravilo za množenje, potenco in korene (de Moivre) v zbirki ni zapisano posebej; sledi iz polarnega zapisa in e^(z+w) = e^z · e^w.",
+ "zamenjave":{},
+ "prizori":[
+  {"g":"Na plošči leži kazalec. Kaže na število ena. Kaj se zgodi, ko ga pomnožiš z i?"},
+  {"g":"Zavrti se za četrt obrata. Pomnoži še enkrat. Zdaj kaže na minus ena. Zato je i na kvadrat minus ena."},
+  {"g":"Vsako kompleksno število je tak kazalec. Ima dolžino in kot. Pri množenju se dolžini zmnožita, kota pa seštejeta."},
+  {"g":"Kazalec dolžine ena pri kotu fi je e na i fi. To je Eulerjeva formula: kosinus fi plus i krat sinus fi."},
+  {"g":"Naj se kazalec enakomerno vrti. Njegova senca na steni riše sinusoido. Tak kazalec je napetost v vtičnici. Zavrti se petdesetkrat na sekundo."},
+  {"g":"Primer. Tretji koreni iz minus osem. Dolžina je tretji koren iz osem, torej dva. Prvi kot je šestdeset stopinj, naslednja sta sto dvajset stopinj naprej."},
+  {"g":"Na izpitu povej. Pri potenci gre dolžina na potenco, kot pa se pomnoži. Korenov je toliko, kolikor je stopnja korena. Ležijo na krožnici, enakomerno razmaknjeni."}
+ ]}

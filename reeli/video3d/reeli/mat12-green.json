@@ -1,0 +1,12 @@
+{"koncept":"MAT12","predmet":"MAT III","naslov":"Greenova formula",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelek »GREENOVA FORMULA«: izrek 12 (Greenova formula) in posledica pl(D) = ½∮(x dy − y dx) tik za izrekom",
+ "zamenjave":{"ef,":"f,","ef":"f","ge":"g","iks":"x","ipsilon.":"y.","ipsilon":"y","pi":"π","be.":"b."},
+ "prizori":[
+  {"g":"Na zemljevidu je jezero. Kolikšna je njegova ploščina? Meriš lahko samo po obali."},
+  {"g":"Geodeti so imeli za to planimeter. S konico obkrožiš obalo v pozitivni smeri. Števec na koncu pokaže ploščino."},
+  {"g":"Zakaj to deluje? Jezero razdeli na majhne celice. Vsako obkroži posebej in prispevke seštej."},
+  {"g":"Sosednji celici si delita rob. Ena ga obhodi v eno smer, druga v nasprotno. Notranji robovi se izničijo. Ostane samo obala."},
+  {"g":"To je Greenova formula. Krivuljni integral polja ef, ge po sklenjenem robu je enak dvojnemu integralu razlike odvodov ge po iks minus ef po ipsilon."},
+  {"g":"Primer. Izberi ef enako minus ipsilon polovic in ge enako iks polovic. Razlika odvodov je ena. Rob elipse zato da ploščino pi a be."},
+  {"g":"Na izpitu povej pogoje. Območje je zaprto in omejeno. Rob je sklenjen in odsekoma gladek. Funkciji sta zvezno parcialno odvedljivi. V napačni smeri dobiš minus."}
+ ]}

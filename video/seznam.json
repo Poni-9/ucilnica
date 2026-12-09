@@ -1,5 +1,50 @@
 [
  {
+  "id": "mat08-divrot",
+  "koncept": "MAT08",
+  "predmet": "MAT III",
+  "naslov": "Divergenca in rotor",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelka DIVERGENCA VEKTORSKEGA POLJA in ROTOR VEKTORSKEGA POLJA (definiciji div v = ∇·v, rot v = ∇×v ter trditvi rot(grad f) = 0 in div(rot v) = 0; v zbirki nista oštevilčeni)",
+  "trajanje": 59,
+  "mb": 11.1
+ },
+ {
+  "id": "mat08-gradient",
+  "koncept": "MAT08",
+  "predmet": "MAT III",
+  "naslov": "Gradient in smerni odvod",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, poglavje Vektorska analiza: definicija »Gradient skalarnega polja« in »Uporaba gradienta – smerni odvod skalarnega polja« (formula df/db(r0) = grad f(r0) · b za enotski b; polje se najhitreje spreminja v smeri gradienta)",
+  "trajanje": 61,
+  "mb": 10.6
+ },
+ {
+  "id": "mat09-potencial",
+  "koncept": "MAT09",
+  "predmet": "MAT III",
+  "naslov": "Potencialno polje in neodvisnost krivuljnega integrala od poti",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelek NEODVISNOST KRIVULJNEGA INTEGRALA OD POTI: izrek 14 (v = grad u potencialno polje, integral = u(Q) − u(P)), izrek 13 (neodvisnost od poti natanko tedaj, ko je integral po vsaki sklenjeni krivulji 0), izreka 15 in 16 (rot v = 0; obrat velja na enostavno povezanem območju); definicija potencialnega vektorskega polja",
+  "trajanje": 54,
+  "mb": 10.5
+ },
+ {
+  "id": "mat10-delo",
+  "koncept": "MAT10",
+  "predmet": "MAT III",
+  "naslov": "Krivuljni integral vektorskega polja = delo sile",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelek KRIVULJNI INTEGRAL 2. VRSTE: definicija krivuljnega integrala vektorskega polja in zveza z določenim integralom (definicija v zbirki nima številke; stoji tik pred izrekom 12), primer uporabe: delo sile; cirkulacija po sklenjeni krivulji",
+  "trajanje": 54,
+  "mb": 14.0
+ },
+ {
+  "id": "mat11-pretok",
+  "koncept": "MAT11",
+  "predmet": "MAT III",
+  "naslov": "Pretok skozi ploskev",
+  "vir": "MAT3_zbirka_definicij_in_izrekov, poglavje Ploskovni integral, razdelek Ploskovni integral 2. vrste (ploskovni integral vektorskega polja = pretok; zveza z dvojnim integralom) – v zbirki brez številke definicije, stoji tik pred izrekom 17",
+  "trajanje": 61,
+  "mb": 15.3
+ },
+ {
   "id": "mat12-gauss",
   "koncept": "MAT12",
   "predmet": "MAT III",
@@ -7,5 +52,14 @@
   "vir": "Zbirka_definicij_in_izrekov.pdf, izrek 17 (Gaussov ali divergenčni izrek)",
   "trajanje": 62,
   "mb": 15.1
+ },
+ {
+  "id": "mat12-stokes",
+  "koncept": "MAT12",
+  "predmet": "MAT III",
+  "naslov": "Stokesov izrek",
+  "vir": "MAT3_zbirka_definicij_in_izrekov, izrek 18 (Stokesov izrek) in pravilo za orientacijo krivulje C tik za izrekom",
+  "trajanje": 56,
+  "mb": 12.2
  }
 ]

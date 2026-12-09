@@ -1,0 +1,12 @@
+{"koncept":"MAT07","predmet":"MAT III","naslov":"Trojni integral: masa in težišče",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelka »Uvedba novih spremenljivk v trojni integral« (cilindrične koordinate J = r, sferične koordinate J = r² sin ϑ) in »Uporaba trojnega integrala (v mehaniki)« (masa telesa m = ∭ρ dxdydz, težišče telesa v prostoru); razdelka nimata številke izreka",
+ "zamenjave":{"er":"r","er,":"r,","de":"d","teta,":"theta,","teta.":"theta.","ze":"z"},
+ "prizori":[
+  {"g":"Leseno polkroglo obesiš na žebelj za rob. Ko jo spustiš, zaniha in obmiruje postrani. Zakaj ravno tako?"},
+  {"g":"Ker težišče vedno obvisi točno pod žebljem. Svinčnica gre skozenj. Kje na osi je, pa pove trojni integral."},
+  {"g":"Polkroglo razreži na koščke v sferičnih koordinatah. Košček dlje od središča je večji. Njegova prostornina je er kvadrat sinus teta, krat de er, de teta, de fi."},
+  {"g":"Masa je trojni integral gostote. Seštej gostoto krat prostornino za vse koščke."},
+  {"g":"Za težišče vsak košček pomnoži še z njegovo višino ze in vsoto deli z maso. Homogena polkrogla: tri osmine polmera."},
+  {"g":"Preverimo. Tangens nagiba je tri osmine. To je dvajset celih šest stopinje. Kotomer kaže enako."},
+  {"g":"Na izpitu ne pozabi Jacobijeve determinante. V cilindričnih koordinatah je er, v sferičnih er kvadrat sinus teta. In težišče vedno deli z maso."}
+ ]}

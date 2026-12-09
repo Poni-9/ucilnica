@@ -1,0 +1,12 @@
+{"koncept":"MAT10","predmet":"MAT III","naslov":"Krivuljni integral vektorskega polja = delo sile",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelek KRIVULJNI INTEGRAL 2. VRSTE: definicija krivuljnega integrala vektorskega polja in zveza z določenim integralom (definicija v zbirki nima številke; stoji tik pred izrekom 12), primer uporabe: delo sile; cirkulacija po sklenjeni krivulji",
+ "zamenjave":{"ipsilon,":"y,","iks.":"x.","te,":"t,","te.":"t.","te":"t","dva":"2","nič":"0","ena,":"1,","ena.":"1.","ena":"1"},
+ "prizori":[
+  {"g":"Voziček pelje po ukrivljeni progi. Z leve mu piha ventilator. Koliko dela opravi veter?"},
+  {"g":"Veter piha ves čas enako. A šteje samo del sile vzdolž proge. Prečni del vozička le pritiska ob tirnico."},
+  {"g":"Zato seštevaj po koščkih. Sila vzdolž proge krat košček poti. Ko voziček zavije proti vetru, delo pada."},
+  {"g":"To je krivuljni integral vektorskega polja. Polje skalarno pomnožiš s tangento in integriraš po parametru te."},
+  {"g":"Kaj pa nazaj po isti progi? Vsak košček kaže v nasprotno smer. Delo je enako veliko, predznak pa se obrne."},
+  {"g":"Primer. Polje ipsilon, iks. Pot je daljica od izhodišča do točke ena, ena. Vstaviš te, te. Integral dva te od nič do ena je ena."},
+  {"g":"Na izpitu povej: polje je zvezno, krivulja ima smer. Rezultat je število. Po sklenjeni krivulji mu rečemo cirkulacija."}
+ ]}

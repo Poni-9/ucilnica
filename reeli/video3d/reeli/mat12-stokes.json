@@ -1,0 +1,12 @@
+{"koncept":"MAT12","predmet":"MAT III","naslov":"Stokesov izrek",
+ "vir":"MAT3_zbirka_definicij_in_izrekov, izrek 18 (Stokesov izrek) in pravilo za orientacijo krivulje C tik za izrekom",
+ "zamenjave":{"ipsilon,":"y,","iks,":"x,","er":"R"},
+ "prizori":[
+  {"g":"V vrtincu leži žičnata zanka. Čeznjo napneš milno opno. Je vseeno, kako jo napihneš?"},
+  {"g":"Najprej rob. Kroglica obkroži zanko in sešteva, koliko jo tok potiska naprej. To je kroženje polja po robu."},
+  {"g":"Zdaj opno razdeli na majhne celice. V vsaki se vrti vodno kolesce. Njegovo vrtenje meri rotor polja."},
+  {"g":"Sosednji celici si delita rob. Ena ga obhodi v eno smer, druga v nasprotno. Notranji robovi se izničijo. Ostane samo zunanji rob."},
+  {"g":"To je Stokesov izrek. Kroženje polja po robu je enako pretoku rotorja skozi ploskev, napeto na ta rob."},
+  {"g":"Zato opno lahko napihneš. Ravna ali mehurček? Rob je isti, zato je pretok rotorja isti."},
+  {"g":"Primer. Polje minus ipsilon, iks, nič ima rotor dva. Krat ploščina kroga je dva pi er na kvadrat. Na izpitu povej orientacijo. Hodiš po robu z glavo v smeri normale, ploskev je na levi."}
+ ]}

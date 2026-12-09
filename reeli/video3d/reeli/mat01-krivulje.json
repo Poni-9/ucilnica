@@ -1,0 +1,12 @@
+{"koncept":"MAT01","predmet":"MAT III","naslov":"Krivulje: tangenta, dolžina loka, naravni parameter",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelki »Krivulje v prostoru« (vektorsko podajanje r(t)), »Ločna dolžina krivulje v prostoru« (dolžina krivulje l = ∫ₐᵇ √(ẋ² + ẏ² + ż²) dt, ob izreku 2), »Naravna parametrizacija krivulje« (x′(s)² + y′(s)² + z′(s)² = 1) in »Tangenta na krivuljo« (r(t₀) + λ ṙ(t₀), pogoj ṙ(t₀) ≠ 0)",
+ "zamenjave":{"te":"t","te,":"t,","te.":"t.","be":"b","be,":"b,","es.":"s.","es":"s"},
+ "prizori":[
+  {"g":"Vzmet je zvita iz ene same žice. Koliko žice je v njej? Ravnilo izmeri samo razdaljo med koncema."},
+  {"g":"Po žici pošlji kroglico. Ob času te je v točki a kosinus te, a sinus te, be te. To je parametrizacija krivulje."},
+  {"g":"Odvod po te je hitrost kroglice. Puščica leži na tangenti. Njena dolžina je koren iz a kvadrat plus be kvadrat."},
+  {"g":"Dolžina loka je integral velikosti hitrosti. Od začetka do konca sešteješ vse drobne korake kroglice."},
+  {"g":"Primer. Polmer dvanajst, be je pet, dva ovoja. Hitrost je trinajst. Dolžina je trinajst krat štiri pi, to je dvainpetdeset pi. Raztegni žico in preveri."},
+  {"g":"Zdaj štej kar prevoženo pot es. To je naravni parameter. Namesto te vstaviš es trinajstin. Hitrost je točno ena."},
+  {"g":"Na izpitu povej: tangenta obstaja, kjer odvod ni nič. Dolžina je integral velikosti odvoda. Pri naravnem parametru je ta velikost ena."}
+ ]}

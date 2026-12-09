@@ -1,0 +1,12 @@
+{"koncept":"MAT09","predmet":"MAT III","naslov":"Potencialno polje in neodvisnost krivuljnega integrala od poti",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelek NEODVISNOST KRIVULJNEGA INTEGRALA OD POTI: izrek 14 (v = grad u potencialno polje, integral = u(Q) − u(P)), izrek 13 (neodvisnost od poti natanko tedaj, ko je integral po vsaki sklenjeni krivulji 0), izreka 15 in 16 (rot v = 0; obrat velja na enostavno povezanem območju); definicija potencialnega vektorskega polja",
+ "zamenjave":{},
+ "prizori":[
+  {"g":"Dve enaki žogi rineš iz doline na vrh hriba. Prvo po strmi bližnjici, drugo po serpentinah. Kje opraviš več dela?"},
+  {"g":"Na bližnjici rineš močno, a po kratki poti. Po serpentinah rahlo, a dolgo. Na vrhu sta števca enaka!"},
+  {"g":"Zakaj? Teža je potencialno polje. Delo je masa krat težni pospešek krat višinska razlika. Pot ni pomembna."},
+  {"g":"Zdaj modro žogo spusti po bližnjici nazaj. Pot je sklenjena. Kar si vložil, dobiš nazaj. Skupno delo je nič."},
+  {"g":"To je izrek. Če je polje gradient potenciala, je krivuljni integral razlika potenciala na koncu in na začetku. Po sklenjeni krivulji je nič."},
+  {"g":"Vrtinec vetra ni tak. Žogo pelji en krog okoli hriba. Veter jo ves čas potiska. Delo ni nič, potenciala ni."},
+  {"g":"Na izpitu povej: rotor nič je potreben pogoj. Zadosten je šele na enostavno povezanem območju."}
+ ]}

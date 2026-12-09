@@ -107,6 +107,7 @@ body.reel header.top{display:none}
 .pike i.a{background:var(--acc);height:16px}
 .r button.glavni{margin-top:22px}
 .r .viri{margin-top:6px}
+.pills{display:none}
 </style>
 </head>
 <body>
@@ -116,15 +117,19 @@ body.reel header.top{display:none}
 </header>
 <main id="app"></main>
 <nav class="dno">
-  <button data-v="danes"><b>▶</b>Reeli</button>
+  <button data-v="danes"><b>◉</b>Danes</button>
+  <button data-v="reeli"><b>▶</b>Video</button>
   <button data-v="knjiznica"><b>☰</b>Knjižnica</button>
   <button data-v="nast"><b>⚙</b>Nastavitve</button>
 </nav>
 
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
 import { zgradiNacrt, danesISO, indeksDneva, FAZE, NTFY_TOPIC, APP_URL, START } from './plan.js';
 import { simZa, montiraj } from './sims.js';
 import * as VF from './videofeed.js';
+import * as LK from './lekcije.js';
+document.head.append(Object.assign(document.createElement('style'), { textContent: LK.CSS }));
 document.head.append(Object.assign(document.createElement('style'), { textContent: VF.CSS }));
 const PLAN_OD = '2027-02-07'; // do takrat velja Blažev lastni razpored (StudyLock); moj dnevni načrt je izklopljen
 
@@ -355,9 +360,12 @@ function narisi() {
   }
   const pogled = h.has('d') ? 'dan' : h.has('r') ? 'danes' : (h.get('v') || 'danes');
   if (pogled === 'nacrt' && danesISO() < PLAN_OD) { location.hash = 'v=knjiznica'; return; }
-  pocisti.forEach((f) => f()); pocisti = []; VF.ustavi();
+  pocisti.forEach((f) => f()); pocisti = []; VF.ustavi(); LK.ustavi();
   app.innerHTML = '';
-  if (pogled === 'danes' && !h.has('r')) { document.body.classList.add('reel'); document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === 'danes')); VF.prikazi(app, { naNacrt: () => { location.hash = 'v=knjiznica'; } }); return; }
+  const akt = (v) => document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === v));
+  if (h.has('k')) { document.body.classList.remove('reel'); akt('danes'); LK.prikaziLekcijo(app, h.get('k')); glava(); window.scrollTo(0, 0); return; }
+  if (pogled === 'danes' && !h.has('r') && !h.has('video')) { document.body.classList.remove('reel'); akt('danes'); LK.prikaziDanes(app); glava(); window.scrollTo(0, 0); return; }
+  if (pogled === 'reeli' || h.has('video')) { document.body.classList.add('reel'); akt('reeli'); VF.prikazi(app, { naNacrt: () => { location.hash = ''; } }); return; }
   if (pogled === 'knjiznica') { document.body.classList.remove('reel'); document.querySelectorAll('nav.dno button').forEach((b) => b.classList.toggle('akt', b.dataset.v === 'knjiznica')); knjiznica(); glava(); return; }
   const t0 = danesIdx();
   const jeReel = pogled === 'danes' && t0 >= 0 && t0 < DNEVI.length || h.has('r');

@@ -1,6 +1,6 @@
 // Najprej omrežje (da so posodobitve takoj vidne), brez povezave pa iz predpomnilnika.
-const CACHE = 'ucilnica-v3';
-const DATOTEKE = ['./', 'index.html', 'plan.js', 'sims.js', 'videofeed.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'ucilnica-v4';
+const DATOTEKE = ['./', 'index.html', 'plan.js', 'sims.js', 'videofeed.js', 'lekcije.js', 'lekcije/lib.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATOTEKE))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', (e) => {

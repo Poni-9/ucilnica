@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Reel #1 (OE1): Električno polje. Deterministično: frame(t) nariše sliko ob času t [s].
+const W=1080,H=1920,TRAJANJE=30,cv=document.getElementById('c'),c=cv.getContext('2d');
+const F='Inter, system-ui, sans-serif';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=(x)=>{x=cl(x);return x*x*(3-2*x)};
+const ramp=(t,a,b)=>ease((t-a)/(b-a));          // 0→1 med a in b
+const okno=(t,a,b,f=0.5)=>ramp(t,a,a+f)*(1-ramp(t,b-f,b)); // viden med a in b
+const lerp=(a,b,k)=>a+(b-a)*k;
+const CY=1010;
+
+function stanje(t){
+  // položaj prvega naboja: levo → sredina (prizor 2) → levo
+  const sred=ramp(t,3.5,5)*(1-ramp(t,11,12.5));
+  const x1=lerp(330,540,sred);
+  const a2=1-ramp(t,3.5,4.6)+ramp(t,11.3,12.5);   // vidnost drugega naboja
+  const q2=lerp(-1,1,ramp(t,19.4,21.6));           // predznak drugega
+  const polje=ramp(t,4.6,6)*(1-0.55*ramp(t,26,27.5));
+  return {x1,x2:750,a2:cl(a2),q2,polje};
+}
+function E(x,y,s){
+  let ex=0,ey=0;
+  for(const [qx,q] of [[s.x1,1],[s.x2,s.q2*s.a2]]){ if(!q) continue; const dx=x-qx,dy=y-CY,r2=dx*dx+dy*dy+1,r=Math.sqrt(r2); ex+=q*dx/(r2*r); ey+=q*dy/(r2*r); }
+  return [ex,ey];
+}
+function silnice(s){
+  const L=[]; const izv=[[s.x1,1,18,0.17]];
+  const qe=s.q2*s.a2; if(qe>0.05) izv.push([s.x2,qe,Math.round(18*qe),Math.PI+0.17]);
+  for(const [qx,,n,f0] of izv) for(let k=0;k<n;k++){
+    const a=f0+k/n*2*Math.PI; let x=qx+48*Math.cos(a),y=CY+48*Math.sin(a); const p=[[x,y]];
+    for(let i=0;i<700;i++){
+      const [ex,ey]=E(x,y,s),m=Math.hypot(ex,ey); if(m<1e-12) break;
+      x+=7*ex/m; y+=7*ey/m; p.push([x,y]);
+      if(x<-150||x>W+150||y<-150||y>H+150) break;
+      if(qe<-0.05&&Math.hypot(x-s.x2,y-CY)<46) break;
+    }
+    L.push(p);
+  }
+  return L;
+}
+function naboj(x,y,q,alfa,t){
+  if(alfa<=0.01) return;
+  const k=cl(Math.abs(q)),poz=q>=0,b=poz?[255,107,107]:[110,168,255];
+  const r=44*(0.55+0.45*k)+2*Math.sin(t*3);
+  c.save(); c.globalAlpha=alfa;
+  const g=c.createRadialGradient(x,y,r*0.2,x,y,r*3.4); g.addColorStop(0,`rgba(${b},0.55)`); g.addColorStop(1,`rgba(${b},0)`);
+  c.fillStyle=g; c.beginPath(); c.arc(x,y,r*3.4,0,7); c.fill();
+  const g2=c.createRadialGradient(x-r*0.3,y-r*0.3,2,x,y,r); g2.addColorStop(0,'#fff'); g2.addColorStop(0.35,`rgb(${b})`); g2.addColorStop(1,`rgb(${b.map(v=>v*0.55|0)})`);
+  c.fillStyle=g2; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+  c.strokeStyle='#0b1019'; c.lineWidth=8*k; c.lineCap='round'; c.beginPath(); c.moveTo(x-18*k,y); c.lineTo(x+18*k,y);
+  if(poz){c.moveTo(x,y-18*k); c.lineTo(x,y+18*k);} c.stroke(); c.restore();
+}
+function besedilo(vrstice,y,alfa,{v=76,barva='#fff',teza=800,razmik=1.16,dy=24}={}){
+  if(alfa<=0.01) return; c.save(); c.globalAlpha=alfa; c.textAlign='center'; c.textBaseline='middle';
+  c.font=`${teza} ${v}px ${F}`; c.shadowColor='rgba(0,0,0,.75)'; c.shadowBlur=24;
+  vrstice.forEach((s,i)=>{ const yy=y+i*v*razmik+(1-alfa)*dy; let x=W/2;
+    // deli v [[]] so poudarjeni z oranžno
+    const deli=s.split(/(\[\[.*?\]\])/).filter(Boolean).map(d=>d.startsWith('[[')?[d.slice(2,-2),'#ffb020']:[d,barva]);
+    const sir=deli.reduce((a,[d])=>a+c.measureText(d).width,0); x=W/2-sir/2; c.textAlign='left';
+    for(const [d,b] of deli){ c.fillStyle=b; c.fillText(d,x,yy); x+=c.measureText(d).width; } });
+  c.restore();
+}
+function puscica(x0,y0,x1,y1,barva,w){ const a=Math.atan2(y1-y0,x1-x0),h=w*3.2; c.strokeStyle=c.fillStyle=barva; c.lineWidth=w; c.lineCap='round';
+  c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1-h*0.6*Math.cos(a),y1-h*0.6*Math.sin(a)); c.stroke();
+  c.beginPath(); c.moveTo(x1,y1); c.lineTo(x1-h*Math.cos(a-0.45),y1-h*Math.sin(a-0.45)); c.lineTo(x1-h*Math.cos(a+0.45),y1-h*Math.sin(a+0.45)); c.fill(); }
+
+function frame(t){
+  const s=stanje(t);
+  // ozadje
+  const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0b1220'); bg.addColorStop(0.55,'#0e1626'); bg.addColorStop(1,'#080c15');
+  c.fillStyle=bg; c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(140,165,210,0.10)'; for(let x=60;x<W;x+=80) for(let y=40;y<H;y+=80){ c.beginPath(); c.arc(x,y,2,0,7); c.fill(); }
+
+  // silnice + tok delcev
+  if(s.polje>0.01){
+    const L=silnice(s);
+    c.lineCap='round'; c.lineJoin='round';
+    for(const p of L){ c.strokeStyle=`rgba(150,185,255,${0.30*s.polje})`; c.lineWidth=3; c.beginPath(); p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); }
+    const korak=7, raz=154, hitrost=150, off=(t*hitrost)%raz;
+    for(const p of L) for(let d=off;d<p.length*korak;d+=raz) for(let j=0;j<5;j++){
+      const i=Math.floor((d-j*9)/korak); if(i<1||i>=p.length) continue; const [x,y]=p[i];
+      c.fillStyle=`rgba(255,${176+j*12},${32+j*30},${(0.95-j*0.19)*s.polje})`; c.beginPath(); c.arc(x,y,7.5-j*1.1,0,7); c.fill(); }
+  }
+
+  // prizor 1: vprašaj med nabojema
+  const a1=okno(t,0.3,3.5,0.4);
+  if(a1>0.01){ c.save(); c.globalAlpha=a1*0.9; c.setLineDash([4,22]); c.lineCap='round'; c.strokeStyle='#93a1b8'; c.lineWidth=6; c.beginPath(); c.moveTo(s.x1+70,CY); c.lineTo(s.x2-70,CY); c.stroke(); c.setLineDash([]);
+    c.font=`800 ${120+10*Math.sin(t*4)}px ${F}`; c.fillStyle='#ffb020'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('?',540,CY-110); c.restore(); }
+
+  // prizor 2: 1/r² — dva vektorja na istem žarku
+  const a2=okno(t,7.2,11,0.5);
+  if(a2>0.01){ c.save(); c.globalAlpha=a2;
+        for(const [r,dol,nap,kot] of [[170,200,'r',-0.62],[340,50,'2r',Math.PI+0.62]]){ const ux=Math.cos(kot),uy=Math.sin(kot); c.strokeStyle='rgba(255,255,255,.28)'; c.lineWidth=2.5; c.setLineDash([8,12]); c.beginPath(); c.arc(s.x1,CY,r,0,7); c.stroke(); c.setLineDash([]);
+      const px=s.x1+r*ux,py=CY+r*uy; const kk=0.15+0.85*ramp(t,7.6,8.6); puscica(px,py,px+dol*ux*kk,py+dol*uy*kk,'#fff',11);
+      c.font=`700 40px ${F}`; c.fillStyle='#93a1b8'; c.textAlign='center'; c.fillText(nap,s.x1-r*0.72,CY+r*0.72+14); }
+    c.restore(); }
+
+  // prizor 3: testni naboj potuje po silnici
+  const a3=okno(t,14.6,19.2,0.4);
+  if(a3>0.01){ const L=silnice(s),p=L[15]||L[0],k=cl((t-14.8)/4.2),i=Math.min(p.length-2,Math.floor(k*(p.length-1))),[x,y]=p[i],[xn,yn]=p[i+1];
+    const a=Math.atan2(yn-y,xn-x); c.save(); c.globalAlpha=a3;
+    puscica(x,y,x+120*Math.cos(a),y+120*Math.sin(a),'#3ecf8e',10);
+    c.fillStyle='#fff'; c.beginPath(); c.arc(x,y,22,0,7); c.fill(); c.strokeStyle='#0b1019'; c.lineWidth=5; c.beginPath(); c.moveTo(x-10,y); c.lineTo(x+10,y); c.moveTo(x,y-10); c.lineTo(x,y+10); c.stroke(); c.restore(); }
+
+  // prizor 4: ničelna točka
+  const a4=okno(t,22.4,26,0.4);
+  if(a4>0.01){ const mx=(s.x1+s.x2)/2,r=46+8*Math.sin(t*5); c.save(); c.globalAlpha=a4; c.strokeStyle='#3ecf8e'; c.lineWidth=7; c.beginPath(); c.arc(mx,CY,r,0,7); c.stroke();
+    c.font=`800 54px ${F}`; c.fillStyle='#3ecf8e'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('E = 0',mx,CY+r+58); c.restore(); }
+
+  naboj(s.x1,CY,1,1,t); naboj(s.x2,CY,s.q2,s.a2,t+1);
+
+  { const g=c.createLinearGradient(0,0,0,620); g.addColorStop(0,'rgba(8,12,21,.92)'); g.addColorStop(0.7,'rgba(8,12,21,.55)'); g.addColorStop(1,'rgba(8,12,21,0)'); c.fillStyle=g; c.fillRect(0,0,W,620); }
+  // napisi (varno območje za IG: 250–1500 px)
+  besedilo(['Dva naboja se','[[ne dotikata.]]'],330,okno(t,0.2,3.5,0.45));
+  besedilo(['Kako eden »ve« za drugega?'],1420,okno(t,1.3,3.5,0.45),{v:58,teza:600,barva:'#c9d4e6'});
+  besedilo(['Vsak naboj okoli sebe','ustvari [[polje.]]'],330,okno(t,4.4,11,0.45));
+  besedilo(['E = Q / (4πε₀ r²)'],1480,okno(t,7.2,11,0.45),{v:66,teza:700,barva:'#ffd27a'});
+  besedilo(['2× dlje → 4× šibkejše'],1580,okno(t,8.4,11,0.45),{v:52,teza:600,barva:'#c9d4e6'});
+  besedilo(['Dodaj negativnega:','silnice tečejo [[od + k −]]'],330,okno(t,11.8,14.9,0.45),{v:70});
+  besedilo(['Polje pove, kam bi potisnilo','[[pozitiven]] naboj.'],330,okno(t,14.9,19.3,0.45),{v:66});
+  besedilo(['Zamenjaj predznak:','polji se [[odrivata.]]'],330,okno(t,19.5,22.5,0.45),{v:72});
+  besedilo(['Na sredini se sili','[[izničita.]]'],330,okno(t,22.5,26,0.45),{v:72});
+  besedilo(['Isto polje je med vodniki','daljnovoda, v kondenzatorju','in tik pred [[strelo.]]'],310,ramp(t,26.2,26.8),{v:62});
+  besedilo(['Osnove elektrotehnike 1 · #1'],1470,ramp(t,27,27.6),{v:44,teza:700,barva:'#93a1b8'});
+  besedilo(['Naslednjič: [[napetost]]'],1550,ramp(t,27.4,28),{v:56,teza:800});
+
+  // napredek
+  c.fillStyle='rgba(255,255,255,.12)'; c.fillRect(60,150,W-120,6); c.fillStyle='#ffb020'; c.fillRect(60,150,(W-120)*t/TRAJANJE,6);
+}
+document.fonts.load(`800 60px Inter`).then(()=>{ window.pripravljen=true; frame(+(new URLSearchParams(location.search).get('t')||0)); });
+window.slika=(t)=>{ frame(t); return cv.toDataURL('image/jpeg',0.92).slice(23); };
+</script></body></html>

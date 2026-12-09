@@ -54,6 +54,15 @@
   "mb": 15.1
  },
  {
+  "id": "mat12-green",
+  "koncept": "MAT12",
+  "predmet": "MAT III",
+  "naslov": "Greenova formula",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelek »GREENOVA FORMULA«: izrek 12 (Greenova formula) in posledica pl(D) = ½∮(x dy − y dx) tik za izrekom",
+  "trajanje": 60,
+  "mb": 11.7
+ },
+ {
   "id": "mat12-stokes",
   "koncept": "MAT12",
   "predmet": "MAT III",

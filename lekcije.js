@@ -37,10 +37,10 @@ async function nalozi() {
     fetch('lekcije/kartice.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ dnevi: {}, karte: {} })),
     fetch(API).then((r) => r.json()).catch(() => null),
     fetch('lekcije/modeli.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => [])]);
-  const karte = { ...posnetek.karte }; for (const k of ziv?.new_cards || []) karte[k.id] = k;
+  const karte = { ...posnetek.karte }; for (const k of [...(ziv?.new_cards || []), ...(ziv?.trener?.cards || [])]) karte[k.id] = { ...karte[k.id], ...k };
   const dnevi = { ...posnetek.dnevi }; if (ziv?.date) dnevi[ziv.date] = { ...(dnevi[ziv.date] || {}), karte: (ziv.new_cards || []).map((k) => k.id), nlm: ziv.notebooklm };
   const prvic = {}; for (const d of Object.keys(dnevi).sort()) for (const id of dnevi[d].karte || []) if (!prvic[id]) prvic[id] = d;
-  return (podatki = { karte, dnevi, prvic, modeli: new Set(modeli), roki: ziv?.exams || {} });
+  return (podatki = { karte, dnevi, prvic, modeli: new Set(modeli), roki: ziv?.exams || {}, trener: ziv?.trener || null, datum: ziv?.date || null, nlm: ziv?.notebooklm || null });
 }
 const opravljena = (id) => st[id]?.ocena != null && st[id].ocena >= 0.99;
 
@@ -62,6 +62,23 @@ export async function prikaziDanes(app) {
     <div class="bar" style="margin-top:14px"><div style="width:${100 * nar / (vse.length || 1)}%"></div></div><p class="mali" style="margin:6px 0 0">${nar} od ${vse.length} kartic opravljenih za 10</p></section>
     ${zamujene.length ? `<section class="card"><div class="lbl" style="margin-top:0">Še odprte · ${zamujene.length}</div><ul class="seznam">${zamujene.map((id) => vrsta(id, ' · ' + lepDatum(P.prvic[id]))).join('')}</ul></section>` : ''}
     ${Object.keys(naprej).sort().map((dd) => `<details><summary><div>${lepDatum(dd)}</div><span>${naprej[dd].length} ${naprej[dd].length === 1 ? 'kartica' : 'kartic'}</span></summary><ul class="seznam">${naprej[dd].map((id) => vrsta(id)).join('')}</ul></details>`).join('')}</div>`));
+  app.querySelectorAll('[data-k]').forEach((li) => (li.onclick = () => { location.hash = 'k=' + li.dataset.k; }));
+}
+
+// Trener: iste kartice in isti vrstni red kot današnji izbor v Ustnem trenerju, s sporočilom dneva.
+export async function prikaziTrenerja(app) {
+  ustavi(); const P = await nalozi(), T = P.trener;
+  if (!T) { app.append($('<section class="card"><h2>Trener</h2><p class="mali">Današnjega izbora trenutno ni mogoče naložiti. Preveri povezavo in poskusi znova.</p></section>')); return; }
+  const nove = T.cards.filter((k) => k.nova).length, odg = T.cards.filter((k) => k.odgovorjeno_danes).length;
+  const vrsta = (k, i) => { const s = st[k.id]; return `<li data-k="${esc(k.id)}"><span class="kljuk ${k.odgovorjeno_danes ? 'da' : ''}">${k.odgovorjeno_danes ? '✓' : i + 1}</span><div><div>${esc(k.question)}</div><small>${k.nova ? 'NOVA' : 'ponovitev'}${P.modeli.has(k.id) ? ' · interaktivni model' : ''}${s?.ocena != null ? ' · samoocena ' + Math.round(s.ocena * 100) + ' %' : ''}</small></div></li>`; };
+  app.append($(`<div><section class="card"><div class="lbl" style="margin-top:0">Trener · ${lepDatum(P.datum || danes())}</div>
+      <p style="margin:6px 0 4px;font-size:17px">💬 ${esc(T.message)}</p>
+      <p class="mali" style="margin:0">${nove} novih + ${T.cards.length - nove} ponovitev · v Ustnem trenerju odgovorjeno danes ${odg}/${T.cards.length}</p>
+      <div class="bar" style="margin-top:12px"><div style="width:${100 * odg / (T.cards.length || 1)}%"></div></div></section>
+    <section class="card"><div class="lbl" style="margin-top:0">Iste kartice kot v trenerju</div><p class="mali" style="margin-top:0">Tapni kartico za razlago, model in korake. Oceno za 10 pa daš v Ustnem trenerju.</p>
+      ${T.cards.length ? `<ul class="seznam">${T.cards.map(vrsta).join('')}</ul>` : '<p class="mali">Danes ni kartic.</p>'}</section>
+    <section class="card"><a class="vir" href="https://poni-9.github.io/ustni-trener/" target="_blank" rel="noopener" style="display:block;padding:12px 14px;border-radius:12px;background:#1c2638;color:#e8edf5;text-decoration:none">Odpri Ustni trener ↗<small style="display:block;color:#93a1b8">tam kartice poveš na glas in dobiš oceno</small></a>
+      ${P.nlm ? `<a href="${esc(P.nlm)}" target="_blank" rel="noopener" style="display:block;margin-top:8px;padding:12px 14px;border-radius:12px;background:#1c2638;color:#e8edf5;text-decoration:none">🎧 NotebookLM za danes ↗<small style="display:block;color:#93a1b8">podcast, video, kartice, kviz</small></a>` : ''}</section></div>`));
   app.querySelectorAll('[data-k]').forEach((li) => (li.onclick = () => { location.hash = 'k=' + li.dataset.k; }));
 }
 

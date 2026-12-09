@@ -1,5 +1,14 @@
 [
  {
+  "id": "mat01-krivulje",
+  "koncept": "MAT01",
+  "predmet": "MAT III",
+  "naslov": "Krivulje: tangenta, dolžina loka, naravni parameter",
+  "vir": "MAT3_zbirka_definicij_in_izrekov.txt, razdelki »Krivulje v prostoru« (vektorsko podajanje r(t)), »Ločna dolžina krivulje v prostoru« (dolžina krivulje l = ∫ₐᵇ √(ẋ² + ẏ² + ż²) dt, ob izreku 2), »Naravna parametrizacija krivulje« (x′(s)² + y′(s)² + z′(s)² = 1) in »Tangenta na krivuljo« (r(t₀) + λ ṙ(t₀), pogoj ṙ(t₀) ≠ 0)",
+  "trajanje": 59,
+  "mb": 9.9
+ },
+ {
   "id": "mat06-jacobi",
   "koncept": "MAT06",
   "predmet": "MAT III",

@@ -1,0 +1,12 @@
+{"koncept":"MAT04","predmet":"MAT III","naslov":"Integral s parametrom: odvajanje pod integralskim znakom",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelek INTEGRALI S PARAMETROM: definicija, izrek 4 (zveznost), izrek 5 (odvajanje pod integralom), izrek 6 (spremenljivi meji u(y), v(y)); za neskončno mejo izrek 11 (enakomerna konvergenca)",
+ "zamenjave":{"iks":"x","iks.":"x.","ipsilon":"y","ipsilon.":"y.","ipsilon,":"y,"},
+ "prizori":[
+  {"g":"Pod napeto ponjavo je voda. Premakneš ročico, ponjava se povesi in voda odteče v valj. Kako hitro odteka?"},
+  {"g":"Količina vode je ploščina pod ponjavo. To je integral po iks. Odvisna je samo še od ročice, od ipsilon. Temu rečeš integral s parametrom."},
+  {"g":"Razreži vodo na stebričke. Ko premakneš ročico, se vsak stebriček zniža po svoje. Njegova hitrost je parcialni odvod po ipsilon. Seštej vse hitrosti."},
+  {"g":"To je izrek o odvajanju integrala s parametrom. Odvod integrala je integral parcialnega odvoda. Odvajanje in integriranje smeš zamenjati."},
+  {"g":"Primer. Integral od nič do ena, iks na ipsilon. Dobiš ena skozi ipsilon plus ena. Odvajaš pod integralom in dobiš isti odvod."},
+  {"g":"Kaj pa, če se premika tudi stena? Takrat dodaš robna člena. Višina vode ob steni krat hitrost stene."},
+  {"g":"Na izpitu naštej pogoje. Funkcija je zvezna. Parcialni odvod po ipsilon obstaja in je zvezen. Premični meji sta odvedljivi. Pri neskončni meji zahtevaj enakomerno konvergenco."}
+ ]}

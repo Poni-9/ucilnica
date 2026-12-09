@@ -1,0 +1,12 @@
+{"koncept":"MAT05","predmet":"MAT III","naslov":"Dvojni integral: prevedba na dvakratnega (Fubini)",
+ "vir":"MAT3_zbirka_definicij_in_izrekov.txt, razdelek DVOJNI INTEGRAL – »Prevedba dvojnega integrala na dvakratnega« (obe formuli za območje med g(x), h(x) oziroma p(y), q(y)); za pravokotnik izrek 7 (zamenjava vrstnega reda integriranja). Zbirka imena Fubini ne uporablja.",
+ "zamenjave":{"Iks":"x","iks":"x","ipsilon":"y","ipsilon,":"y,"},
+ "prizori":[
+  {"g":"Pred tabo je hlebec kruha. Koliko kruha je v njem? Merilne posode nimaš. Imaš pa nož."},
+  {"g":"Razreži ga počez na rezine. Vsaka rezina ima svojo ploščino reza. Ploščina krat debelina je prostornina rezine. Rezine sešteješ."},
+  {"g":"Zdaj hlebec sestavi nazaj in ga razreži po dolgem. Rezine so čisto drugačne. Vsota pa je ista. Kruha je enako."},
+  {"g":"Hlebec ni pravokoten. Na sredini je rez dolg, ob robu kratek. Meji notranjega integrala sta zato odvisni od tega, kje režeš."},
+  {"g":"To je prevedba dvojnega integrala na dvakratnega. Najprej integriraš vzdolž reza, od spodnje do zgornje meje. Nato sešteješ vse reze."},
+  {"g":"Primer. Iks krat ipsilon, območje med parabolo in premico. V prvem vrstnem redu dobiš eno štiriindvajsetino. V drugem prav tako."},
+  {"g":"Na izpitu povej: funkcija mora biti zvezna. Rob območja opišeš z dvema funkcijama. Ko zamenjaš vrstni red, določiš meje na novo. Najprej nariši območje!"}
+ ]}

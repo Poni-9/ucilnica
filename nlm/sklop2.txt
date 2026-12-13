@@ -1,0 +1,78 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 2: Integrali s parametrom
+Predavanja L05–L06, kartic: 4
+
+=== KARTICA 1: Integrali odvisni od parametra ===
+Poglavje: L05 Integrali s parametrom
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj je integral po eni spremenljivki lahko funkcija druge spremenljivke in kdaj je ta funkcija zvezna?
+Odgovor za 10: Definiraj integral s parametrom → navedi zveznost na pravokotniku → oceni razliko integralov → pojasni enakomerno zveznost in povezavo z vrstnim redom.
+Ne pozabi: Med integriranjem parameter držiš konstanten; pomemben je kompakten pravokotnik.
+Točke za oceno 10:
+1. Naj bo \(f(x,y)\) zvezna na pravokotniku \([a,b]\times[c,d]\).
+2. Integral s parametrom je funkcija \(F(y)=\int_a^b f(x,y)\,dx\), kjer pri integriranju po x držimo y konstanten, zato v rezultatu ostane odvisnost od y.
+3. Zaradi linearnosti integrala velja \(F(y)-F(y_0)=\int_a^b(f(x,y)-f(x,y_0))\,dx\).
+4. Absolutno vrednost razlike lahko ocenimo z \(|F(y)-F(y_0)|\le(b-a)\max_{x\in[a,b]}|f(x,y)-f(x,y_0)|\).
+5. Ker je f zvezna na kompaktnem pravokotniku, je enakomerno zvezna, zato desna stran pri \(y\to y_0\) teži proti nič in je F zvezna.
+6. Podobno je zvezna tudi funkcija \(G(x)=\int_c^d f(x,y)\,dy\), zato lahko oba integrala s parametrom še enkrat integriramo.
+7. Izrek o zamenjavi vrstnega reda za zvezno funkcijo na pravokotniku daje \(\int_c^d\int_a^b f(x,y)\,dx\,dy=\int_a^b\int_c^d f(x,y)\,dy\,dx\). Integral s parametrom je tako povezan z enakomerno zveznostjo, odvodom integrala in izračunom dvakratnih integralov, pri katerih je notranji integral funkcija zunanje spremenljivke.
+Razlaga:
+Integral s parametrom je kot računanje ploščine pod grafom, katerega oblika se spreminja z nastavitvijo druge spremenljivke. Naj bo \(f(x,y)\) zvezna na pravokotniku \([a,b]\times[c,d]\). Definiramo \(F(y)=\int_a^b f(x,y)\,dx\), kjer med integriranjem po x vrednost y obravnavamo kot konstanto. Rezultat je zato funkcija y, ne več funkcija x. Zveznost F utemeljimo z razliko \(F(y)-F(y_0)=\int_a^b(f(x,y)-f(x,y_0))\,dx\). Absolutna vrednost te razlike je največ \((b-a)\max_{x\in[a,b]}|f(x,y)-f(x,y_0)|\). Ker je f zvezna na kompaktnem pravokotniku, je enakomerno zvezna in maksimum razlike pri \(y\to y_0\) teži proti nič. Zato je \(F(y)\to F(y_0)\), kar dokazuje zveznost integrala s parametrom. Za primer vzemimo \(f(x,y)=xy\) na enotskem kvadratu. Dobimo \(F(y)=y[x^2/2]_0^1=y/2\), zato je \(\int_0^1 F(y)\,dy=1/4\). Če najprej integriramo po y, dobimo \(G(x)=x/2\) in nato prav tako \(1/4\), kar ponazori izrek o zamenjavi vrstnega reda pri zvezni funkciji na pravokotniku. Možno podvprašanje je, zakaj pri prvem integriranju y ne odvajamo ali integriramo: ni integracijska spremenljivka. Ne zamenjaj integrala s parametrom z že izračunanim dvakratnim integralom in ne prenesi izreka o zveznosti na neskončne meje brez dodatnih pogojev.
+Iz gradiva (merged.pdf, PDF-strani 40–41, 44–45; MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 7–8, Q05.):
+Integral s parametrom je \(F(y)=\int_a^b f(x,y)\,dx\). Za zvezno funkcijo na pravokotniku je F zvezna in vrstni red integriranja lahko zamenjamo.
+
+=== KARTICA 2: Odvod integrala s parametrom ===
+Poglavje: L05 Integrali s parametrom
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako odvajaš integral, če se spreminja parameter v integrandu ali v mejah?
+Odgovor za 10: Navedi pogoje → izpelji odvajanje pod integralom pri stalnih mejah → z verižnim pravilom dodaj prispevka spremenljivih mej.
+Ne pozabi: Zvezen parcialni odvod; zgornja meja prispeva plus, spodnja minus, obe z odvodom meje.
+Točke za oceno 10:
+1. Naj bo \(f(x,y)\) zvezna na pravokotniku in naj bo njen parcialni odvod \(f_y\) zvezen na pravokotniku, kar je zadosten pogoj za odvajanje pod integralom.
+2. Za konstantni meji definiramo \(F(y)=\int_a^b f(x,y)\,dx\), zato je zaradi linearnosti integrala \(\frac{F(y+h)-F(y)}h=\int_a^b\frac{f(x,y+h)-f(x,y)}h\,dx\).
+3. Lagrangeov izrek po y in enakomerna zveznost parcialnega odvoda omogočita, da diferenčni kvocient integranda enakomerno teži k \(f_y(x,y)\), zato smemo preiti v limito pod integralom.
+4. Dobimo \(F'(y)=\int_a^b f_y(x,y)\,dx\), torej pri stalnih mejah odvajamo samo integrand po parametru.
+5. Če sta meji \(u(y)\) in \(v(y)\) odvedljivi, uvedemo \(H(z,y)=\int_a^z f(x,y)\,dx\) in zapišemo \(F(y)=H(v(y),y)-H(u(y),y)\).
+6. Po osnovnem izreku integralnega računa je \(H_z(z,y)=f(z,y)\), po pravilu za stalni meji pri parcialnem odvajanju po y pa \(H_y(z,y)=\int_a^z f_y(x,y)\,dx\).
+7. Z verižnim pravilom zato dobimo \(F'(y)=\int_{u(y)}^{v(y)} f_y(x,y)\,dx+f(v(y),y)v'(y)-f(u(y),y)u'(y)\). Mejna člena izvirata iz spreminjanja območja integriranja, osnovni izrek integralnega računa pa je poseben primer tega pravila pri integrandu brez parametra in spremenljivi zgornji meji, kot pri odvajanju ločne dolžine.
+Razlaga:
+Integral s parametrom si predstavljaj kot ploščino, ki se spreminja, ker se spreminja višina grafa ali širina območja. Naj bosta \(f(x,y)\) in njen parcialni odvod \(f_y\) zvezna na ustreznem pravokotniku, kar je zadosten pogoj za odvajanje pod integralom. Za stalni meji definiramo \(F(y)=\int_a^b f(x,y)\,dx\). Diferenčni kvocient je \((F(y+h)-F(y))/h=\int_a^b (f(x,y+h)-f(x,y))/h\,dx\), ker sta meji enaki in je integral linearen. Lagrangeov izrek po y ter enakomerna zveznost parcialnega odvoda na kompaktnem območju omogočita, da ta kvocient integranda enakomerno teži k \(f_y\). Tako lahko limitni prehod izvedemo pod integralom in dobimo \(F'(y)=\int_a^b f_y(x,y)\,dx\). Če sta meji odvisni od y, uvedemo \(H(z,y)=\int_a^z f(x,y)\,dx\), kjer je \(H_z(z,y)=f(z,y)\). Zapišemo \(F(y)=H(v(y),y)-H(u(y),y)\) in uporabimo verižno pravilo. Sledi \(F'(y)=\int_{u(y)}^{v(y)}f_y(x,y)\,dx+f(v(y),y)v'(y)-f(u(y),y)u'(y)\). Za primer \(F(y)=\int_0^y xy\,dx\) je neposredni rezultat \(y^3/2\). Po Leibnizovem pravilu je \(F'(y)=\int_0^y x\,dx+y^2\cdot1=y^2/2+y^2=3y^2/2\), kar se ujema z neposrednim odvodom. Možno podvprašanje je, zakaj je pri spodnji meji minus: njen premik odšteva del integracijskega območja. Pazi na parcialni odvod po parametru, predznaka mejnih členov in odvoda obeh mej.
+Iz gradiva (merged.pdf, PDF-strani 42–43; MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizična str. 8, Q06.):
+Pri stalnih mejah lahko odvajamo pod integralom. Pri odvisnih mejah dodamo \(f(v(y),y)v'(y)-f(u(y),y)u'(y)\).
+
+=== KARTICA 3: Definiraj enakomerno konvergenco posplošenega integrala s parametrom in izreci zadostni pogoj zanjo. ===
+Poglavje: L06 Posplošeni integrali s parametrom
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj pomeni, da neskončni integral konvergira enako dobro za vse vrednosti parametra?
+Odgovor za 10: Definiraj enakomerno konvergenco z repom integrala → navedi kriterij z majoranto → oceni rep z njenim integralom → povej sklep o zveznosti.
+Ne pozabi: Ista meja mora veljati za vse parametre; majoranta mora imeti konvergenten integral.
+Točke za oceno 10:
+1. Naj bo \(f(x,y)\) zvezna za \(x\ge a\) in \(y\in[c,d]\), ter naj obstajajo posplošeni integrali \(F(y)=\int_a^\infty f(x,y)\,dx\).
+2. Integral konvergira enakomerno na \([c,d]\), če za vsak \(\varepsilon>0\) obstaja \(M>0\), da za vse \(m\ge M\) in vse \(y\in[c,d]\) velja \(\left|\int_m^\infty f(x,y)\,dx\right|<\varepsilon\).
+3. Pri navadni konvergenci je lahko M odvisen od y, pri enakomerni pa mora ista meja nadzorovati rep integrala za vse parametre.
+4. Zadosten pogoj je obstoj nenegativne funkcije \(\varphi(x)\), ki za vsak x in y iz obravnavanega območja izpolnjuje \(|f(x,y)|\le\varphi(x)\), in konvergenca \(\int_a^\infty\varphi(x)\,dx\).
+5. Zaradi monotonosti in ocene absolutne vrednosti integrala velja \(\left|\int_m^\infty f(x,y)\,dx\right|\le\int_m^\infty |f(x,y)|\,dx\le\int_m^\infty\varphi(x)\,dx\).
+6. Zadnji integral je rep konvergentne majorante in teži proti nič neodvisno od y, zato lahko izberemo isto mejo M za vse parametre in s tem dokažemo enakomerno konvergenco.
+7. F je tedaj zvezna, saj je enakomerna limita zveznih končnih integralov \(F_m(y)=\int_a^m f(x,y)\,dx\). Enakomerna konvergenca je zato povezana z zveznostjo posplošenega integrala in upravičuje prehod v limito pri zamenjavi vrstnega reda integriranja; majoranta je zadosten in ne nujno potreben pogoj.
+Razlaga:
+Pri integralu do neskončnosti si predstavljaj, da odrežeš zelo oddaljeni rep grafa in želiš nadzorovati napako za vse nastavitve parametra. Naj bo \(f(x,y)\) zvezna za \(x\ge a\) in \(y\in[c,d]\), integral \(F(y)=\int_a^\infty f(x,y)\,dx\) pa konvergenten. Enakomerna konvergenca pomeni, da za vsak \(\varepsilon>0\) obstaja ista meja M, neodvisna od y, tako da je \(\left|\int_m^\infty f(x,y)\,dx\right|<\varepsilon\) za vse \(m\ge M\) in vse y iz intervala. Pri navadni konvergenci sme biti potrebna meja odvisna od y. Enakomerna konvergenca je pomembna, ker daje skupen nadzor napake pri prehodu v limito. Zadosten pogoj iz predavanj je nenegativna majoranta \(\varphi(x)\) z \(|f(x,y)|\le\varphi(x)\) za vse x in y. Če \(\int_a^\infty\varphi(x)\,dx\) konvergira, velja ocena \(\left|\int_m^\infty f(x,y)\,dx\right|\le\int_m^\infty|f(x,y)|\,dx\le\int_m^\infty\varphi(x)\,dx\). Zadnja meja ni odvisna od y in teži proti nič, zato dobimo zahtevano enakomerno konvergenco. Za primer \(f(x,y)=ye^{-x}\), \(x\ge0\), \(y\in[0,1]\), izberemo \(\varphi(x)=e^{-x}\), katere integral je ena. Rep majorante je \(e^{-m}\), zato za \(\varepsilon=0{,}01\) zadošča \(M=5\), saj je \(e^{-5}\approx0{,}00674\). Enakomerna limita zveznih končnih integralov je zvezna, zato je tudi F zvezna. Možno podvprašanje je, ali je majoranta nujen pogoj: navedeni izrek daje zadostni pogoj. Ne izberi majorante, ki je odvisna od y, in ne zamenjaj konvergence vsakega posameznega integrala z enakomerno konvergenco.
+Iz gradiva (merged.pdf, PDF-strani 46–49, 51–52):
+Enakomerna konvergenca zahteva isto mejo M za vse parametre y. Konvergentna integrabilna majoranta \(\varphi(x)\ge|f(x,y)|\) je zadosten pogoj.
+
+=== KARTICA 4: Pod katerimi pogoji smemo pri posplošenem integralu s parametrom zamenjati vrstni red integriranja in odvajanja? ===
+Poglavje: L06 Posplošeni integrali s parametrom
+Kaj v resnici sprašujejo:
+Sprašujejo: Kdaj lahko pri neskončnem integralu zamenjaš vrstni red integriranja ali odvajanje z integriranjem?
+Odgovor za 10: Najprej uporabi pravila na končnem območju → navedi enakomerno konvergenco → utemelji prehod v limito → ločeno povej pogoje za odvajanje.
+Ne pozabi: Pri odvajanju potrebuješ enakomerno konvergenco integrala parcialnega odvoda, ne le prvotnega integrala.
+Točke za oceno 10:
+1. Naj bo \(f(x,y)\) zvezna na \([a,\infty)\times[c,d]\) in \(F_M(y)=\int_a^M f(x,y)\,dx\).
+2. Na vsakem končnem pravokotniku lahko zaradi zveznosti zamenjamo vrstni red integriranja po x in y.
+3. Če \(F_M\) enakomerno konvergira k \(F(y)=\int_a^\infty f(x,y)\,dx\), napako po integriranju po y ocenimo z \((d-c)\max_{y\in[c,d]}|F_M(y)-F(y)|\), kar teži proti nič.
+4. Zato lahko preidemo v limito in dobimo \(\int_a^\infty\int_c^d f(x,y)\,dy\,dx=\int_c^d\int_a^\infty f(x,y)\,dx\,dy\).
+5. Za odvajanje pod posplošenim integralom naj prvotni integral konvergira, parcialni odvod \(f_y\) naj bo zvezen na vsakem končnem pravokotniku, integral \(\int_a^\infty f_y(x,y)\,dx\) pa naj enakomerno konvergira na \([c,d]\).
+6. Pri končni zgornji meji uporabimo izrek o odvajanju integrala s parametrom in dobimo \(F_M'(y)=\int_a^M f_y(x,y)\,dx\).
+7. Enakomerna konvergenca teh odvodov in konvergenca vrednosti integrala omogočata limitni prehod, zato velja \(F'(y)=\int_a^\infty f_y(x,y)\,dx\). Oba izreka se opirata na pravila za končne integrale in enakomerno konvergenco, pri odvajanju pa je pomemben enakomerno konvergenten integral parcialnega odvoda, ne zgolj konvergenca prvotnega integrala.
+Razlaga:
+Pri neskončnem integralu moramo paziti, ali smemo najprej izračunati eno operacijo in šele nato poslati zgornjo mejo proti neskončnosti. Naj bo \(f(x,y)\) zvezna za \(x\ge a\) in \(y\in[c,d]\), ter \(F_M(y)=\int_a^M f(x,y)\,dx\). Za vsak končni M lahko zaradi zveznosti na pravokotniku zamenjamo vrstni red integriranja. Če \(F_M\to F\) enakomerno, je napaka po integriranju po y največ \((d-c)\max_y|F_M(y)-F(y)|\), kar teži proti nič. Zato velja \(\int_a^\infty\int_c^d f(x,y)\,dy\,dx=\int_c^d\int_a^\infty f(x,y)\,dx\,dy\). Pri odvajanju po parametru naj obstaja zvezni parcialni odvod \(f_y\), prvotni integral naj konvergira, integral odvoda pa naj konvergira enakomerno. Na končnem intervalu je \(F_M'(y)=\int_a^M f_y(x,y)\,dx\). Enakomerna konvergenca teh odvodov in konvergenca vrednosti integrala omogočita prehod v limito ter dasta \(F'(y)=\int_a^\infty f_y(x,y)\,dx\). Pri \(F(y)=\int_0^\infty ye^{-x}\,dx\) je \(F(y)=y\) za \(y\in[0,1]\). Integral parcialnega odvoda je \(\int_0^\infty e^{-x}\,dx=1\), enakomerno konvergira in se ujema z \(F'(y)=1\). Če integriramo F še po y od nič do ena, dobimo \(1/2\), isti rezultat pa dobimo z obratnim vrstnim redom. Možno podvprašanje je, kateri integral mora konvergirati enakomerno pri odvajanju: integral parcialnega odvoda. Ne zamenjaj pogojev obeh izrekov in ne uporabi pravil za končni integral neposredno pri neskončni meji.
+Iz gradiva (merged.pdf, PDF-strani 51–54):
+Enakomerna konvergenca F omogoča zamenjavo integracij. Enakomerna konvergenca integrala parcialnega odvoda ob obstoju F omogoča odvajanje pod integralom.

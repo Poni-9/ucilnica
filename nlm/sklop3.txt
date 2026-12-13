@@ -1,0 +1,161 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 3: Dvojni in trojni integral
+Predavanja L07–L12, kartic: 9
+
+=== KARTICA 1: Dvojni integral ===
+Poglavje: L07 Dvojni integral: definicija
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz seštevanja majhnih delov območja nastane dvojni integral?
+Odgovor za 10: Razdeli območje na parcele → sestavi spodnjo, zgornjo in izbrano vsoto → z enakomerno zveznostjo pokaži skupno limito → razloži geometrijski pomen.
+Ne pozabi: Zvezna funkcija na omejenem območju z dobro definirano ploščino; rezultat ni odvisen od izbire točk.
+Točke za oceno 10:
+1. Naj bo \(f(x,y)\) zvezna na omejenem območju D z robom in dobro definirano ploščino; pri nenegativni funkciji želimo izračunati prostornino pod njenim grafom.
+2. Območje razdelimo na parcele \(D_i\) s ploščinami \(w_i\), v vsaki izberemo točko \((x_i,y_i)\) ter označimo minimum in maksimum funkcije z \(m_i\) in \(M_i\).
+3. Ker je \(m_i\le f(x_i,y_i)\le M_i\) in \(w_i\ge0\), velja za integralsko vsoto ocena \(\sum_i m_iw_i\le\sum_i f(x_i,y_i)w_i\le\sum_i M_iw_i\).
+4. Pri zaporednem drobljenju parcel spodnje vsote naraščajo, zgornje pa padajo, saj na manjših parcelah minimum ne pade in maksimum ne naraste.
+5. Enakomerna zveznost zagotavlja, da razlika \(M_i-m_i\) postaja poljubno majhna, ko največji premer parcel teži proti nič, razlika zgornje in spodnje vsote pa je največ \(\max_i(M_i-m_i)\mathrm{pl}(D)\).
+6. Po izreku o stiskanju vse tri vsote težijo k isti limiti, zato definiramo dvojni integral \(\iint_D f(x,y)\,dx\,dy=\lim\sum_i f(x_i,y_i)w_i\), ki ni odvisen od izbire delitve in točk.
+7. Iz ocen vsot dobimo \(m\,\mathrm{pl}(D)\le\iint_D f\,dx\,dy\le M\,\mathrm{pl}(D)\), zato je \(\iint_D1\,dx\,dy=\mathrm{pl}(D)\), pri nenegativni funkciji pa integral predstavlja prostornino. Linearnost integralskih vsot in seštevanje parcel omogočata aditivnost glede na funkcijo in območje, kar uporabimo pri prevedbi dvojnega integrala na dvakratnega in pri razdelitvi zapletenih območij.
+Razlaga:
+Dvojni integral si predstavljaj kot seštevanje prostornin zelo majhnih stolpcev pod ploskvijo. Naj bo \(f(x,y)\) zvezna na omejenem območju D z robom in dobro definirano ploščino \(\mathrm{pl}(D)\). Območje razdelimo na majhne parcele \(D_i\) s ploščinami \(w_i\). Na vsaki parceli izberemo točko \((x_i,y_i)\), zato je približek prispevka \(f(x_i,y_i)w_i\). Naj bosta \(m_i,M_i\) najmanjša in največja vrednost funkcije na parceli z robom. Ker je \(m_i\le f(x_i,y_i)\le M_i\) in so ploščine nenegativne, velja \(\sum_i m_iw_i\le\sum_i f(x_i,y_i)w_i\le\sum_i M_iw_i\). Pri drobljenju parcel se spodnje vsote povečujejo, zgornje pa zmanjšujejo. Enakomerna zveznost na kompaktnem območju zagotavlja, da razlika \(M_i-m_i\) postaja majhna; razlika celotnih vsot je omejena z \(\max_i(M_i-m_i)\mathrm{pl}(D)\). Ko največji premer parcel teži proti nič, obe vsoti in vmesna integralska vsota težijo k isti limiti. To je \(\iint_D f(x,y)\,dx\,dy\), neodvisna od izbire delitve in točk. Če je \(f\ge0\), pomeni prostornino pod grafom, če ima f oba predznaka, pa predznačeno prostornino. Pri \(f=2\) na enotskem kvadratu je vsota \(2\sum_iw_i=2\), zato je integral 2. Možno podvprašanje je, zakaj \(\iint_D1\,dx\,dy=\mathrm{pl}(D)\) in zakaj velja \(m\mathrm{pl}(D)\le\iint_D f\le M\mathrm{pl}(D)\): oba rezultata sledita neposredno iz ocen vsot. Ne zamenjaj ploščine posamezne parcele s celotno ploščino in ne predpostavljaj, da zgolj povečanje števila parcel brez drobljenja zadošča.
+Iz gradiva (merged.pdf, PDF-strani 56–67; MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizični str. 8–9, Q07.):
+Dvojni integral je limita integralskih vsot \(\sum_i f(x_i,y_i)w_i\). Za nenegativni integrand pomeni prostornino, pri integrandu 1 pa ploščino območja.
+
+=== KARTICA 2: Prevedba dvojnega integrala na dvakratnega ===
+Poglavje: L08 Dvakratni integral in vrstni red
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako dvojni integral spremeniš v dva navadna integrala, da ga lahko izračunaš?
+Odgovor za 10: Pojasni izhodišče z integralskimi vsotami → opiši navpične in vodoravne trakove → zapiši notranje in zunanje meje → po potrebi razdeli območje.
+Ne pozabi: Notranje meje opisujejo prerez pri fiksni zunanji spremenljivki.
+Točke za oceno 10:
+1. Pri zvezni funkciji \(f(x,y)\) na območju D želimo dvojni integral, definiran kot limita integralskih vsot, izračunati z dvema zaporednima enojnima integraloma.
+2. Za pravokotnik \(D=[a,b]\times[c,d]\) in ločljiv integrand \(f(x,y)=f_1(x)f_2(y)\) razdelimo območje na pravokotne parcele s ploščinami \(\Delta x_i\Delta y_j\).
+3. Dvojna integralska vsota se tedaj razcepi v produkt \((\sum_i f_1(x_i)\Delta x_i)(\sum_j f_2(y_j)\Delta y_j)\), zato v limiti dobimo produkt enojnih integralov oziroma dvakratni integral.
+4. Za splošno zvezno funkcijo na območju \(D=\{(x,y):a\le x\le b,\ g(x)\le y\le h(x)\}\) ob fiksnem x notranji integral \(\int_{g(x)}^{h(x)}f(x,y)\,dy\) opiše prispevek prereza.
+5. Z integriranjem teh prispevkov po x dobimo \(\iint_D f\,dx\,dy=\int_a^b\int_{g(x)}^{h(x)}f(x,y)\,dy\,dx\), ker seštejemo vse navpične trakove območja.
+6. Če je \(D=\{(x,y):c\le y\le d,\ p(y)\le x\le q(y)\}\), uporabimo vodoravne trakove in dobimo \(\iint_D f\,dx\,dy=\int_c^d\int_{p(y)}^{q(y)}f(x,y)\,dx\,dy\).
+7. Kadar območja ne moremo opisati z enim parom enoličnih robnih funkcij, ga zaradi aditivnosti dvojnega integrala razdelimo na enostavnejša območja in prispevke seštejemo. Prevedba se opira na definicijo dvojnega integrala, integral s parametrom in opis območja s trakovi, uporabimo pa jo za računanje ploščin in prostornin.
+Razlaga:
+Dvojni integral si predstavljaj kot seštevanje prispevkov vzdolž ozkih trakov, ki prekrijejo celotno območje. Če je f zvezna na območju \(D=\{(x,y):a\le x\le b,\ g(x)\le y\le h(x)\}\), ga lahko razdelimo na navpične trakove. Pri določenem x se y spreminja od spodnjega roba g(x) do zgornjega roba h(x). Notranji integral \(A(x)=\int_{g(x)}^{h(x)}f(x,y)\,dy\) predstavlja predznačeno ploščino prereza pri tem x. Seštevanje prispevkov vseh trakov širine dx da \(\iint_D f\,dx\,dy=\int_a^b A(x)\,dx\). Zato je formula \(\int_a^b\int_{g(x)}^{h(x)} f(x,y)\,dy\,dx\). Če D opišemo z vodoravnimi trakovi \(c\le y\le d,\ p(y)\le x\le q(y)\), enako dobimo \(\int_c^d\int_{p(y)}^{q(y)} f(x,y)\,dx\,dy\). Pri pravokotnem območju s stalnimi mejami in ločljivem integrandu \(f(x,y)=f_1(x)f_2(y)\) se dvojna vsota celo razcepi na produkt dveh enojnih vsot, zato se tudi integral razcepi na produkt enojnih integralov. Za trikotnik \(0\le x\le1,\ 0\le y\le x\) in f=1 je notranji integral x. Zunanji integral je \(\int_0^1x\,dx=1/2\), kar je ploščina trikotnika. Če območje ne dopušča enega para robnih funkcij, ga razdelimo na enostavnejša območja in prispevke seštejemo. Možno podvprašanje je, zakaj notranje meje smejo biti odvisne od zunanje spremenljivke, zunanje pa so pri tem zapisu konstante. Ne zamenjaj vrstnega reda diferencialov z vrstnim redom mej in ne izpusti delitve zapletenega območja.
+Iz gradiva (merged.pdf, PDF-strani 68–76; MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizični str. 9–10, Q08.):
+Dvojni integral prevedemo na dvakratnega z opisom območja z navpičnimi ali vodoravnimi trakovi. Pri zapletenem robu območje razdelimo na enostavnejše dele.
+
+=== KARTICA 3: Zamenjava vrstnega reda integriranja ===
+Poglavje: L08 Dvakratni integral in vrstni red
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako isto območje integriraš najprej po drugi koordinati?
+Odgovor za 10: Preberi prvotne meje → nariši območje → določi novo projekcijo in robne funkcije → zapiši integral v obratnem vrstnem redu.
+Ne pozabi: Ne zamenjaj samo diferencialov; meje moraš na novo določiti, včasih razdeliti območje.
+Točke za oceno 10:
+1. Za zvezno funkcijo na pravokotniku velja izrek o zamenjavi vrstnega reda, \(\int_a^b\int_c^d f(x,y)\,dy\,dx=\int_c^d\int_a^b f(x,y)\,dx\,dy\).
+2. Na splošnem območju zamenjava pomeni drugačen opis iste množice točk, ne zgolj zamenjavo diferencialov.
+3. Iz prvotnega zapisa \(\int_a^b\int_{g(x)}^{h(x)}f(x,y)\,dy\,dx\) preberemo območje \(a\le x\le b,\ g(x)\le y\le h(x)\).
+4. Iz skice določimo projekcijo območja na os y, \([c,d]\), ker bo y nova zunanja spremenljivka.
+5. Pri vsakem fiksnem y določimo levi rob \(p(y)\) in desni rob \(q(y)\), torej \(p(y)\le x\le q(y)\).
+6. Po izreku o prevedbi dvojnega integrala na dvakratnega je novi integral \(\int_c^d\int_{p(y)}^{q(y)} f(x,y)\,dx\,dy\) enak prvotnemu, saj oba predstavljata isti dvojni integral.
+7. Če območja z vodoravnimi trakovi ne moremo opisati z enim parom robnih funkcij, ga razdelimo in integrale seštejemo zaradi aditivnosti. Zamenjava vrstnega reda je povezana z integralom s parametrom in geometrijo območja, uporabimo pa jo, kadar je v drugi smeri notranji integral lažje izračunati.
+Razlaga:
+Zamenjavo vrstnega reda si predstavljaj kot pokrivanje istega zemljišča enkrat z navpičnimi, drugič z vodoravnimi trakovi. Za zvezno funkcijo na pravokotniku je zamenjava vrstnega reda dovoljena, pri splošnem primerno razdeljivem območju pa moramo ohraniti isto množico točk. Če začnemo z \(\int_a^b\int_{g(x)}^{h(x)}f(x,y)\,dy\,dx\), najprej preberemo neenačbe \(a\le x\le b,\ g(x)\le y\le h(x)\). Skiciramo območje in določimo njegov celotni razpon po y, ki bo nova zunanja meja \([c,d]\). Pri vsakem fiksnem y določimo levi rob p(y) in desni rob q(y), tako da \(p(y)\le x\le q(y)\). Novi integral je \(\int_c^d\int_{p(y)}^{q(y)}f(x,y)\,dx\,dy\), ker sešteva isto funkcijo na istem območju. Če en vodoravni trak ne more opisati vsega območja z enim intervalom ali se rob spremeni, območje ustrezno razdelimo. Za primer vzemimo \(\int_0^1\int_0^x x\,dy\,dx\), kjer je območje trikotnik \(0\le y\le x\le1\). Prvotni izračun je \(\int_0^1x^2\,dx=1/3\). Po zamenjavi je \(0\le y\le1,\ y\le x\le1\), zato dobimo \(\int_0^1\int_y^1 x\,dx\,dy=\int_0^1(1-y^2)/2\,dy=1/3\). Enak rezultat ni naključje, saj sta obe parametrizaciji opis istega integracijskega območja. Možno podvprašanje je, kdaj je treba razdeliti območje pri zamenjavi: kadar en sam par mejnih funkcij ne zadošča. Najpogostejša nevarnost pri računu je zamenjati samo dx in dy ter pustiti stare meje, s čimer spremenimo območje.
+Iz gradiva (merged.pdf, PDF-strani 44–45, 73–76; MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizična str. 10, Q09.):
+Pri zamenjavi vrstnega reda obdržimo isto integracijsko območje, a na novo določimo zunanje in notranje meje. Po potrebi območje razdelimo na več delov.
+
+=== KARTICA 4: Uvedba novih spremenljivk v dvojni integral ===
+Poglavje: L09 Menjava spremenljivk
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako pri dvojnem integralu zamenjaš koordinate, ne da bi spremenil njegovo vrednost?
+Odgovor za 10: Povej pogoje preslikave → vstavi nove koordinate in Jacobijev faktor → razloži spremembo ploščine → pokaži polarni primer.
+Ne pozabi: Absolutna vrednost |J|; v polarnih koordinatah je faktor r.
+Točke za oceno 10:
+1. T preslika novo območje E na prvotno območje D in je v običajnem izreku injektivna ter razreda C¹ z neničelno determinanto v notranjosti.
+2. V integrand vstavimo f∘T in ga pomnožimo z |det DT|.
+3. Determinanta opiše razmerje ploščin pri linearizaciji, absolutna vrednost odstrani vpliv orientacije.
+4. Pri x=r cos φ in y=r sin φ je Jacobijev faktor r.
+5. Za krog integriramo r od 0 do a in kot od 0 do 2π ter dobimo πa².
+Razlaga:
+Najprej iz prvotnega območja D določi novo območje E. Zapiši obe sestavljeni funkciji x(u,v) in y(u,v). Odvod preslikave sestavljajo njuni parcialni odvodi. Majhen pravokotnik se v prvem približku preslika v paralelogram, katerega ploščina je prvotna ploščina krat absolutna determinanta odvoda. To pojasni faktor v integralu. Pri polarnih koordinatah odvoda po r in φ tvorita dva pravokotna vektorja, dolga ena in r. Zato je Jacobijev faktor r in za krog dobimo 2π krat a²/2. Na polarnem robu pri r=0 se parametrizacija sesede, kar ne vpliva na integral, saj gre za množico ploščine nič. Na ustnem loči še lokalno obrnljivost zaradi neničelne determinante od zahtevane globalne enoličnosti na izbranem območju.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizični str. 10–11 (Q10); merged.pdf, str. 81–86.):
+Pri menjavi koordinat se spremenita območje in integrand. Jacobijev faktor pretvori majhno ploščino v novih koordinatah v ploščino v prvotnih koordinatah.
+
+=== KARTICA 5: Posplošeni dvojni integral ===
+Poglavje: L10 Posplošeni dvojni integral in uporaba
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako integriraš, če je območje neskončno ali ima funkcija singularnost?
+Odgovor za 10: Loči oba primera → opiši omejena območja oziroma izrez okolice → zapiši limitni prehod → povej pogoje konvergence.
+Ne pozabi: Pri predznačenem integrandu absolutna integrabilnost zagotavlja neodvisnost od načina izčrpavanja.
+Točke za oceno 10:
+1. Posplošitev je potrebna pri neomejenem območju ali pri neomejenem integrandu.
+2. Na omejenih območjih D_R, ki izčrpajo D, vzamem limito za R→∞.
+3. Pri singularnosti integral vzamem po D brez ε-okolice in nato ε→0.
+4. Za nenegativen integrand večje območje pomeni večji ali enak integral.
+5. Absolutna integrabilnost zagotovi neodvisnost od izčrpavanja pri predznačenem integrandu.
+Razlaga:
+Navadni dvojni integral na omejenem območju lahko opišemo prek vsot prispevkov majhnih podobmočij. Pri neskončnem območju najprej izračunamo končen odrez in odrez nato večamo. Pri singularnosti izrežemo okolico točke, da na preostanku lahko integriramo običajno. Velikost luknje nato zmanjšujemo, da ugotovimo, ali meja ostane končna. Za nenegativno funkcijo vsak nov del k rezultatu nekaj prišteje ali ga ohrani. Majhna okolica ima lahko še vedno velik prispevek, če se integrand v njej prehitro povečuje. Na enotskem krogu je pri f=1/r polarna ploščinska mera r dr dφ, tako da ostane integral enice. Izrez r≥ε da vrednost 2π(1−ε), zato je limita 2π. Pri f=1/r² ostane radialni integral 1/r in ta divergira.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 12, Q12; merged.pdf, fizične str. 88–90):
+Posplošeni dvojni integral uporabim, če je območje neomejeno ali če je integrand neomejen pri singularnosti. V prvem primeru vzamem omejena območja D_R, ki izčrpajo D, in pošljem R proti neskončnosti
+
+=== KARTICA 6: Uporaba dvojnega integrala v geometriji ===
+Poglavje: L10 Posplošeni dvojni integral in uporaba
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako z dvojnim integralom izračunaš ploščino, prostornino ali površino ploskve?
+Odgovor za 10: Loči vse tri količine → povej, kaj integriraš → izpelji površinski faktor iz projekcije → podaj še parametrično obliko.
+Ne pozabi: Pri prostornini odšteješ spodnji graf od zgornjega; površina ni isto kot ploščina projekcije.
+Točke za oceno 10:
+1. Ploščina D je ∬_D 1 dx dy.
+2. Prostornina pod nenegativnim grafom je ∬_D f dx dy, med grafoma pa ∬_D(f₁−f₂) dx dy.
+3. Za C¹ graf je površinski element √(1+fₓ²+fᵧ²) dx dy.
+4. Faktor dobimo iz razmerja med ploščino tangentne ploskvice in njene projekcije na xy.
+5. Pri regularni parametrizaciji je faktor ‖rᵤ×rᵥ‖ = √(EG−F²).
+Razlaga:
+Dvojni integral sešteva prispevke majhnih ravninskih ploskvic. Če je prispevek enak ena krat ploščina, dobimo ploščino D. Pri prostornini je prispevek višina krat ploščina osnovne ploskvice. Če sta podana oba grafa, je višina razlika zgornje in spodnje vrednosti. Za površino pa potrebujemo ploščino na grafu, ki se lokalno obnaša kakor tangentna ravnina. Njena normala je sorazmerna z vektorjem (−fₓ,−fᵧ,1), zato je projekcijski faktor 1/√(1+fₓ²+fᵧ²). Pri obratu projekcije z njim delimo in dobimo površinski element. Pri splošni parametrizaciji dobimo faktor neposredno iz vektorskega produkta tangentnih vektorjev. Za graf z=2 nad enotskim kvadratom sta zato prostornina 2 in površina zgornje ploskve 1.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 11, Q11; merged.pdf, fizične str. 92–99):
+Za omejeno ravninsko območje D dobim ploščino z dvojnim integralom funkcije 1. Če je f zvezna in nenegativna, je prostornina pod grafom z=f(x,y) integral višine f po D
+
+=== KARTICA 7: Uvedba novih koordinat v trojni integral ===
+Poglavje: L11 Trojni integral in koordinate
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako preideš iz kartezičnih koordinat v druge koordinate pri trojnem integralu?
+Odgovor za 10: Navedi pogoje preslikave → zapiši novo obliko integrala → pojasni prostorninski faktor → podaj cilindrične in sferične koordinate.
+Ne pozabi: Uporabi |J|; pri sferičnih koordinatah povej, od kod meriš kot.
+Točke za oceno 10:
+1. T preslika W na V, je enolična in razreda C¹ z neničelno determinanto v notranjosti.
+2. V integralu po W je integrand (f∘T)|det DT|, novi element pa du dv dw.
+3. Matrika DT vsebuje parcialne odvode, njena absolutna determinanta pa poda faktor prostornine lokalnega paralelepipeda, podobno kot v dvojnem integralu faktor ploščine.
+4. V cilindričnih koordinatah je x=r cos φ, y=r sin φ, z ostane isti in |J|=r.
+5. V sferičnih koordinatah je |J|=r² sin θ za kot od osi z oziroma r² cos ϑ za kot od ravnine xy.
+Razlaga:
+Začni z območjem V in zapiši, kako njegove točke izraziš z novimi koordinatami. Tako dobiš preslikavo T iz območja W. Pri enolični parametrizaciji točke v notranjosti ne prešteješ dvakrat. Stolpci matrike DT so trije parcialni odvodi preslikave in povedo, kako se preslikajo trije robovi majhne škatle. Njihov mešani produkt da predznačeno prostornino paralelepipeda, zato v integralu vzameš absolutno vrednost. To je prostorska različica lokalne spremembe ploščine pri dvojnem integralu. Pri cilindričnih koordinatah je smer spremembe kota dolga r na radian, višinska smer pa ostane nespremenjena. Zato ima valj z radijem 2 in višino 3 prostornino 2π · 2 · 3 = 12π, saj je integral r od 0 do 2 enak 2. Pri sferičnih koordinatah vedno povej, od kod meriš kot, saj se s konvencijo spremeni zapis faktorja. Če te vprašajo o osi r=0, pojasni, da koordinatna posebnost leži na množici prostornine nič.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 12–13, Q14; merged.pdf, fizične str. 104–107):
+Jacobijev faktor pove, kolikokrat sprememba koordinat lokalno poveča prostornino. Pri cilindričnih koordinatah je enak razdalji od osi z, pri sferičnih pa je odvisen tudi od konvencije kota.
+
+=== KARTICA 8: Trojni integral ===
+Poglavje: L11 Trojni integral in koordinate
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz seštevanja majhnih prostornin nastane trojni integral in kako ga izračunaš?
+Odgovor za 10: Razdeli telo → sestavi vsoto vrednosti krat prostornina → vzemi limito → opiši meje trikratnega integrala.
+Ne pozabi: Notranje meje so lahko odvisne od zunanjih spremenljivk; integral enice da prostornino.
+Točke za oceno 10:
+1. Telo V razdelimo na podobmočja Vᵢ in v vsakem izberemo točko Pᵢ.
+2. Integralska vsota je Σ f(Pᵢ) prostornina(Vᵢ).
+3. Trojni integral je limita vsot, ko največji premer podobmočij gre proti nič.
+4. Pri vrstnem redu dz dy dx sta meji za z lahko odvisni od x in y, meji za y od x.
+5. Vrstni red se spremeni z novim opisom meja istega telesa, integral enice pa je njegova prostornina.
+Razlaga:
+Trojni integral sešteva prostorninske prispevke, tako kot dvojni integral sešteva ploščinske. V majhnem koščku telesa je prispevek približno vrednost funkcije krat prostornina koščka. Pri zvezni funkciji se približek izboljšuje, ko se koščki manjšajo. Pri računu najprej izberi smer notranjega integrala. Za dz naj bosta x in y fiksna, z pa teče med spodnjo in zgornjo ploskvijo. Nato integriraj po projekciji telesa v ravnini xy, kar da še dva integrala. Zamenjava vrstnega reda zahteva nove meje, ki opišejo iste točke. Za kvader stranic 2, 3 in 4 dobimo pri f=1 prostornino 24. Če je f=2 konstantna gostota, je masa 48.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 12, Q13; merged.pdf, fizične str. 101–103):
+Naj bo f zvezna na omejenem telesu V z razumno gladko mejo. Telo razdelim na drobna podobmočja in v vsakem izberem točko
+
+=== KARTICA 9: Uporaba trojnega integrala v mehaniki ===
+Poglavje: L12 Masa, težišče in vztrajnostni moment
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz gostote telesa izračunaš maso, težišče in vztrajnostni moment?
+Odgovor za 10: Zapiši maso → iz uteženega povprečja izpelji težišče → iz kinetične energije izpelji vztrajnostni moment → navedi izraze za osi.
+Ne pozabi: Pri težišču deli z maso; pri vztrajnostnem momentu uporabi kvadrat pravokotne razdalje do osi.
+Točke za oceno 10:
+1. dm = ρ dV in m = ∭_V ρ dV.
+2. Za m > 0 velja r_T = (1/m)∭_V rρ dV.
+3. Iz formule za diskretno masno uteženo povprečje dobimo integralno formulo; konstantna ρ se pokrajša.
+4. J = ∭_V r_⊥²ρ dV; okoli osi z velja r_⊥² = x²+y².
+5. Iz v = ωr_⊥ in Wₖ = ½∫v² dm sledi Wₖ = ½ω²J.
+Razlaga:
+Gostota pove, koliko mase je v enoti prostornine. Telo miselno razreži na majhne dele in v vsakem gostoto približaj s konstanto. Vsota mas teh delov v limiti postane trojni integral. Če želiš težišče, vsak položaj pomnoži z maso njegovega dela, te prispevke seštej in deli s celotno maso. Pri homogenem telesu zato težišče določa oblika telesa. Pri vrtenju je točka bolj oddaljena od osi hitrejša, čeprav imajo vse točke isto kotno hitrost. Ker v energiji nastopa kvadrat hitrosti, vztrajnostni moment uteži maso s kvadratom oddaljenosti od osi. V homogeni kocki [0,1]³ z gostoto 2 je masa 2, težišče pa zaradi simetrije (1/2,1/2,1/2). Za isto kocko je okoli koordinatne osi z vztrajnostni moment 2(1/3 + 1/3) = 4/3. Če spremeniš os, moraš na novo določiti pravokotno razdaljo.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, Q15, str. 13–14; Mat3-2022-P11, str. 2–5.):
+Masa je ∭ρdV, težišče masno uteženo povprečje krajevnega vektorja, vztrajnostni moment pa integral kvadrata pravokotne razdalje do osi krat dm. Za os z je razdalja²=x²+y².

@@ -1,0 +1,112 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 6: Kompleksne funkcije in analitičnost
+Predavanja L25–L27, kartic: 6
+
+=== KARTICA 1: Definiraj kompleksno funkcijo, njeno limito in zveznost. ===
+Poglavje: L25 Kompleksne funkcije in limita
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj pomeni kompleksna funkcija in kako preveriš njeno limito ali zveznost?
+Odgovor za 10: Zapiši realni in imaginarni del → definiraj okolico točke → podaj definicijo limite → podaj zveznost in povezavo s komponentama.
+Ne pozabi: Limita mora biti enaka po vseh poteh; pri zveznosti se mora ujemati z vrednostjo funkcije.
+Točke za oceno 10:
+1. f:D→ℂ, f(x+iy)=u(x,y)+iv(x,y)
+2. Definicija limite uporablja 0<
+3. z−z₀
+4. <δ in 
+5. f(z)−L
+6. <ε
+7. z se približuje po vseh poteh v D
+8. Limita je ekvivalentna limitama obeh komponent po neenakostih za modul
+9. Zveznost v z₀ pomeni ujemanje limite in f(z₀)
+Razlaga:
+Vsako kompleksno število lahko bereš kot točko v ravnini. Funkcijo zato razdeliš na dve realni funkciji dveh realnih spremenljivk. V definiciji limite δ meri razdaljo vhoda do z₀, ε pa največjo sprejemljivo razdaljo izhoda do L. Vrednost funkcije v z₀ za obstoj limite ni potrebna. Odmik vsake komponente je največ toliko kot modul kompleksne razlike. V nasprotno smer je modul največ vsota obeh absolutnih odmikov. To pojasni ekvivalenco limit. Za f(z)=z² se z nenehnim približevanjem z₀ tudi z² približuje z₀², ker z²−z₀²=(z−z₀)(z+z₀). Pri zveznosti je ravno f(z₀) zahtevana vrednost limite.
+Iz gradiva (Faks/merged.pdf, fizične str. 235–241.):
+Kompleksno limito obravnavamo kot limito dveh realnih komponent. Pri zveznosti se ob približevanju z₀ vrednosti približujejo dejanski vrednosti f(z₀).
+
+=== KARTICA 2: Analitična funkcija ===
+Poglavje: L26 Odvedljivost in analitičnost
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj pomeni, da je kompleksna funkcija analitična, in kako to preverjaš?
+Odgovor za 10: Definiraj kompleksni odvod → loči odvedljivost od analitičnosti → primerjaj vodoravno in navpično limito → izpelji Cauchy-Riemannova pogoja.
+Ne pozabi: Odvedljivost v eni točki še ni analitičnost; zahtevana je okolica točke.
+Točke za oceno 10:
+1. Δf/Δz ima isto limito po vseh poteh
+2. z₀ je notranja točka
+3. Analitičnost v z₀ zahteva odvedljivost v vsej okolici
+4. Polinom z² ima povsod odvod 2z
+5. Odvedljivost 
+6. z
+7. ² v 0 ne zagotavlja analitičnosti v 0
+Razlaga:
+Pri kompleksnem odvodu se točki lahko približaš po poljubni poti v ravnini. Zato ujemanje dveh izbranih smeri še ne zadošča za obstoj limite. Zapiši diferenčni količnik z neničelnim Δz. Za z² razvij kvadrat in skrajšaj Δz. Ostane 2z+Δz, zato imaš odvod pri vsakem z. Pri |z|² v izhodišču je količnik |Δz|²/Δz enak kompleksno konjugiranemu Δz, ki gre proti nič. Zunaj izhodišča pa ne veljata obe Cauchy-Riemannovi enačbi. Odvod v izhodišču zato obstaja, analitičnosti tam pa ni. Predel, kjer odvod obstaja povsod, je domena, na kateri lahko uporabiš izreke o analitičnih funkcijah.
+Iz gradiva (Faks/merged.pdf, fizične str. 243–247; uradni seznam 46, Q32, str. 21–22.):
+Analitičnost v točki pomeni kompleksno odvedljivost na odprti okolici. Kompleksni odvod je limita istega diferenčnega količnika po vseh poteh.
+
+=== KARTICA 3: Cauchy-Riemannovi enačbi ===
+Poglavje: L26 Odvedljivost in analitičnost
+Kaj v resnici sprašujejo:
+Sprašujejo: Kateri enačbi morata povezovati realni in imaginarni del analitične funkcije in zakaj?
+Odgovor za 10: Zapiši obe enačbi → izpelji ju iz dveh smeri približevanja → navedi natančen izrek s pogoji → povej izraz za odvod.
+Ne pozabi: Zvezen parcialni odvod in veljavnost enačb v okolici; pazi na minus v drugi enačbi.
+Točke za oceno 10:
+1. Realna smer da uₓ+ivₓ
+2. Imaginarna smer da vᵧ−iuᵧ
+3. uₓ=vᵧ in uᵧ=−vₓ
+4. Ob C¹ zadostujeta v točki za obstoj odvoda
+5. Ob C¹ in veljavnosti v okolici sledi analitičnost
+Razlaga:
+Razcepi f na realno in imaginarno komponento. Pri Δz=Δx se spremeni samo x. Pri Δz=iΔy se spremeni samo y, deljenje z i pa je množenje z −i. Ker odvod ne sme biti odvisen od smeri, enačimo realna in imaginarna dela obeh dobljenih izrazov. Tako dobimo potreben pogoj. Za zadostnost uporabi linearna približka u in v z ostankoma o(|Δz|). Enačbi združita oba linearna člena v (uₓ+ivₓ)Δz. Po deljenju z Δz gre ostanek proti nič. Za f(z)=z² je u=x²−y² in v=2xy. Tako sta uₓ=vᵧ=2x in uᵧ=−vₓ=−2y pri vsakem z.
+Iz gradiva (Faks/merged.pdf, fizične str. 248–252; uradni seznam 46, Q33, str. 22.):
+Enačbi dobimo z izenačenjem limit količnika iz realne in imaginarne smeri. Za sklep o analitičnosti morata ob pogoju zveznih parcialnih odvodov veljati po vsej okolici.
+
+=== KARTICA 4: Konstrukcija funkcije e^z ===
+Poglavje: L27 Harmoničnost in elementarne funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz običajne eksponentne funkcije zgradiš eksponentno funkcijo kompleksnega števila?
+Odgovor za 10: Navedi tri zahteve → razdeli funkcijo na realni in imaginarni del → uporabi Cauchy-Riemannovi enačbi → reši diferencialno enačbo → navedi lastnosti.
+Ne pozabi: Uporabi pogoj na realni osi; kompleksna eksponentna funkcija je periodična.
+Točke za oceno 10:
+1. z=x+iy in eᶻ=eˣeⁱʸ
+2. eⁱʸ=cos y+i sin y
+3. Iz potenčne vrste: sodi členi dajo kosinus in lihi i sinus
+4. Modul je eˣ in argument y modulo 2π
+5. Perioda 2πi; ničel ni
+Razlaga:
+Začni z znano realno eksponentno funkcijo. Imaginarni prirastek naj predstavlja vrtenje na enotski krožnici. V vrsto za eksponent vstavi iy. Uporabi zaporedje potenc i: 1, i, −1, −i. Sodi členi sestavijo kosinus in lihi členi imaginarni sinus. Realni del eksponenta nato prinese faktor eˣ. Zato za z=ln 2+iπ/2 dobiš 2i. Povečanje y za 2π ne spremeni vrednosti. Ker je modul eˣ strogo pozitiven, noben kompleksni eksponent ne da ničle.
+Iz gradiva (Faks/merged.pdf, fizične str. 256–257; uradni seznam 46, Q35, str. 22–23.):
+Kompleksna eksponentna funkcija pomnoži modul z eˣ in zavrti fazo za y. Formula eᶻ=eˣ(cos y+i sin y) neposredno pokaže periodo 2πi.
+
+=== KARTICA 5: Funkcije cos z, sin z, coshz, sinhz in log z ===
+Poglavje: L27 Harmoničnost in elementarne funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako definiraš kompleksne trigonometrične funkcije in zakaj kompleksni logaritem ni enoličen?
+Odgovor za 10: Z eksponentno funkcijo definiraj sinus, kosinus in hiperbolični funkciji → reši enačbo za logaritem → pojasni izbiro veje → poveži s potenciranjem.
+Ne pozabi: Logaritem zahteva neničeln argument; zaradi periode ima več vrednosti.
+Točke za oceno 10:
+1. cos z=(eⁱᶻ+e⁻ⁱᶻ)/2 in sin z=(eⁱᶻ−e⁻ⁱᶻ)/(2i)
+2. cosh z=(eᶻ+e⁻ᶻ)/2 in sinh z=(eᶻ−e⁻ᶻ)/2
+3. Vse štiri so analitične na celotni ℂ
+4. log z=ln
+5. z
+6. +i(φ+2kπ) za z≠0
+7. k∈ℤ izhaja iz periode 2πi; enolično vejo določi izbira argumenta
+Razlaga:
+Spomni se Eulerjeve zveze za eⁱᶻ in za e⁻ⁱᶻ. Njuna vsota izloči sinusna člena in ob deljenju z 2 da kosinus. Njuna razlika izloči kosinusna člena in ob deljenju z 2i da sinus. Pri hiperboličnih funkcijah vzemi eksponenta z in −z brez faktorja i. Vsota in razlika analitičnih funkcij sta spet analitični, zato so vse štiri funkcije cele. Logaritem poišči kot rešitev enačbe eʷ=z. Primerjava modulov da realni del ln|z|. Primerjava argumentov da imaginarni del φ+2kπ. Na primer log(−1) ima vrednosti i(π+2kπ). Za enolično analitično vejo omeji dovoljeni argument na primerno razrezani domeni. V izhodišču logaritem ni definiran.
+Iz gradiva (Faks/merged.pdf, fizične str. 258–263; uradni seznam 46, Q36, str. 24.):
+Sinus, kosinus in hiperbolični funkciji izrazimo z eksponenti. Kompleksni logaritem je večvredni inverz eksponentne funkcije, dokler ne izberemo veje argumenta.
+
+=== KARTICA 6: Harmonična funkcija ===
+Poglavje: L27 Harmoničnost in elementarne funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj sta realni in imaginarni del analitične funkcije harmonična?
+Odgovor za 10: Definiraj harmonično funkcijo → navedi posledico analitičnosti → odvajaj Cauchy-Riemannovi enačbi → pokaži izničenje mešanih odvodov.
+Ne pozabi: Pri izpeljavi potrebuješ enakost mešanih drugih odvodov; pokaži rezultat za oba dela.
+Točke za oceno 10:
+1. u je C²
+2. Δu=uₓₓ+uᵧᵧ=0
+3. Iz CR sledi uₓₓ=vᵧₓ in uᵧᵧ=−vₓᵧ
+4. Mešana parcialna odvoda sta enaka
+5. Analogno je Δv=0; za x²−y² je 2−2=0
+Razlaga:
+Laplaceov operator v ravnini sešteje drugo spremembo v smereh x in y. Preden ga uporabiš, povej, da sta druga odvoda zvezna. Iz Cauchy-Riemannovih enačb najprej izberi obliko za uₓ in uᵧ. Prvo enačbo odvajaj po x. Drugo odvajaj po y. Dobljena mešana odvoda funkcije v se izničita, ker sta enaka. Nato ponovi postopek z zamenjano vlogo u in v. Pri u=x²−y² izračun neposredno da 2−2=0. Drugi del z² je 2xy in oba njegova čista druga odvoda sta nič.
+Iz gradiva (Faks/merged.pdf, fizične str. 250–255; uradni seznam 46, Q34, str. 22.):
+Harmonična funkcija ima Laplaceov operator enak nič. Za komponenti analitične funkcije to sledi iz Cauchy-Riemannovih enačb in zamenljivosti mešanih odvodov.

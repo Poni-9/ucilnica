@@ -1,0 +1,142 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 5: Krivuljni in ploskovni integrali, Green, Gauss, Stokes
+Predavanja L17–L24, kartic: 9
+
+=== KARTICA 1: Krivuljni integral 1. vrste ===
+Poglavje: L17 Krivuljni integral prve vrste
+Kaj v resnici sprašujejo:
+Povej, kaj sešteva krivuljni integral prve vrste in kako ga izračunaš iz parametrizacije. Razloži orientacijo in uporabi primer nehomogene žice.
+Točke za oceno 10:
+1. Integrira se skalarno polje f glede na ločno dolžino po gladki ali po delih gladki krivulji.
+2. Definicija je limita vsot f(r(tᵢ)) Δsᵢ.
+3. Velja ds = ‖r′(t)‖ dt iz odvoda ločne dolžine po parametru.
+4. Velja ∫_C f ds = ∫ od a do b f(r(t)) ‖r′(t)‖ dt.
+5. Orientacija vrednosti ne spremeni; pri linearni gostoti je rezultat masa.
+Razlaga:
+Krivuljni integral prve vrste sešteva vrednosti skalarnega polja ob krivulji. Razdeliš jo na majhne loke. Prispevek vsakega loka je približno vrednost polja v eni točki loka krat dolžina loka. Z vedno krajšimi loki vsota preide v integral. Če parameter meri ločno dolžino, je prirastek parametra kar dolžina loka. Pri splošnem parametru prirastek pomnožiš z normo odvoda parametrizacije. Norma je hitrost, s katero se nabira dolžina, zato pri obratu smeri prispevki ostanejo pozitivne dolžine. Pri r(t) = (2t, 0, 0), 0 ≤ t ≤ 1, in f(x,y,z) = x je f(r(t)) = 2t. Norma odvoda je 2, zato je rezultat integral 4t od 0 do 1, torej 2. Pri konstantnem f = 1 integral vrne dolžino krivulje.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 16–17, Q23; merged.pdf, fizične str. 169–175, 178–180):
+Krivuljni integral prve vrste je limita vsot vrednosti skalarnega polja, pomnoženih z dolžinami kratkih lokov. Pri parametrizaciji dolžinski element zapišemo kot ds = ‖r′(t)‖ dt.
+
+=== KARTICA 2: Krivuljni integral 2. vrste ===
+Poglavje: L18 Krivuljni integral druge vrste
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako izračunaš delo vektorskega polja vzdolž izbrane poti?
+Odgovor za 10: Definiraj integral vektorskega polja po usmerjeni krivulji → vstavi parametrizacijo → razpiši skalarni produkt → pojasni delo in cirkulacijo.
+Ne pozabi: Prispeva tangencialna komponenta; ob obratu smeri se predznak spremeni.
+Točke za oceno 10:
+1. Za gladko usmerjeno krivuljo r(t), t∈[t₀,t₁], in zvezno vektorsko polje v na C zapiše ∫_C v·dr.
+2. Zapiše dr=r′(t)dt=(dx,dy,dz) in razloži, da nastopa tangencialna komponenta polja.
+3. Izpelje ∫_C(v₁dx+v₂dy+v₃dz)=∫_{t₀}^{t₁}(v₁x′+v₂y′+v₃z′)dt.
+4. Pojasni usmerjenost integrala, spremembo predznaka pri obratu smeri, delo sile po poti in izraz cirkulacija pri sklenjeni krivulji.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 17, Q24; merged.pdf, fizične str. 182–185):
+Krivuljni integral druge vrste je integral vektorskega polja vzdolž usmerjene gladke krivulje. S skalarnim produktom v·r′(t) dobimo določeni integral; fizični pomen je delo sile po poti, na sklenjeni krivulji cirkulacija.
+
+=== KARTICA 3: Greenova formula ===
+Poglavje: L19 Greenova formula
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako integral okoli roba ravninskega območja pretvoriš v dvojni integral po notranjosti?
+Odgovor za 10: Navedi pogoje in Greenovo formulo → izpelji prispevek prvega parcialnega odvoda → analogno drugega → združi rezultata.
+Ne pozabi: Pozitivna orientacija roba; pravilni vrstni red odvodov in minus.
+Točke za oceno 10:
+1. Navede pogoje: C je odsekoma gladka sklenjena pozitivno orientirana meja omejenega ravninskega območja D; f in g sta zvezno parcialno odvedljivi na D z robom.
+2. Zapiše ∮_C(f dx+g dy)=∬_D(gₓ−fᵧ)dxdy.
+3. Za območje med grafoma u(x) in v(x) z integriranjem po y izpelje ∬_D fᵧ dxdy=∫[f(x,v(x))−f(x,u(x))]dx=−∮_C f dx; navpični robovi ne prispevajo.
+4. Analogno z integriranjem po x izpelje ∬_D gₓ dxdy=∮_C g dy.
+5. Združi obe identiteti in pojasni pozitivno orientacijo (območje na levi).
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 17–18, Q25; merged.pdf, fizične str. 186–193):
+Greenova formula poveže krivuljni integral druge vrste po pozitivno orientiranem odsekoma gladkem sklenjenem robu C omejenega ravninskega območja D z dvojnim integralom gₓ−fᵧ; f in g sta zvezno parcialno odvedljivi. Dokaz za preprosta območja uporabi osnovni izrek integralnega računa po vsaki koordinati.
+
+=== KARTICA 4: Neodvisnost krivuljnega integrala od poti ===
+Poglavje: L20 Neodvisnost integrala od poti
+Kaj v resnici sprašujejo:
+Sprašujejo: Kdaj je delo po poti odvisno samo od začetne in končne točke?
+Odgovor za 10: Definiraj neodvisnost → poveži s potencialom → utemelji obe smeri → poveži z ničelnim integralom po vsaki sklenjeni poti.
+Ne pozabi: Primerjaj poti z istima krajiščema; pri združevanju eno obrni.
+Točke za oceno 10:
+1. Definira neodvisnost integrala druge vrste od poti: za enaki začetno in končno točko v območju D imajo vse odsekoma gladke poti enako vrednost integrala.
+2. Za zvezno vektorsko polje v na območju D izreče ekvivalenco: neodvisnost od poti ⇔ obstaja potencial u z v=grad u.
+3. Za potencialno polje z verižnim pravilom pokaže v·dr=du in ∫_A^B v·dr=u(B)−u(A); pri obratni smeri definira u(T) kot integral od fiksne točke do T in s kratkim koordinatnim odsekom dobi parcialne odvode v.
+4. Navede drugo ekvivalenco: neodvisnost od poti ⇔ integral po vsaki sklenjeni krivulji v D je nič.
+5. Utemelji zadnjo ekvivalenco z združitvijo poti C₁ in obrnjene C₂, tako da je integral po sklenjeni poti razlika integralov po obeh poteh.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 18–19, Q26; merged.pdf, fizične str. 194–202):
+Za zvezno vektorsko polje na območju je neodvisnost krivuljnega integrala od poti enakovredna obstoju potenciala in ničelnemu integralu po vsaki sklenjeni poti. Če v=grad u, je integral enak u(B)−u(A). Obratno definiramo potencial z integralom od fiksne točke.
+
+=== KARTICA 5: Ploskovni integral 1. vrste ===
+Poglavje: L21 Ploskovni integral prve vrste
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako sešteješ skalarne vrednosti po ukrivljeni površini, na primer za izračun mase?
+Odgovor za 10: Razdeli ploskev na parcele → definiraj limito vsot → parametriziraj → izpelji površinski faktor → povej primer površine ali mase.
+Ne pozabi: Regularna parametrizacija; uporabi normo vektorskega produkta, orientacija ni pomembna.
+Točke za oceno 10:
+1. Za gladko ploskev S in zvezno skalarno polje f na S razdeli ploskev na majhne parcele Sᵢ ter izbere vzorčne točke Tᵢ.
+2. Definira integral kot limito vsot Σ f(Tᵢ) pl(Sᵢ), neodvisno od izbire delitve in točk pri drobljenju parcel.
+3. Za regularno parametrizacijo r(u,v) nad D zapiše E=rᵤ·rᵤ, F=rᵤ·rᵥ, G=rᵥ·rᵥ in dS=√(EG−F²)dudv.
+4. Zapiše ∬_S f dS=∬_D f(r(u,v))√(EG−F²)dudv in utemelji faktor površine z normo vektorskega produkta rᵤ×rᵥ.
+5. Pojasni, da pri f=1 dobimo površino, pri površinski gostoti maso; integral prve vrste ni odvisen od izbire strani ploskve.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 19–20, Q27; merged.pdf, fizične str. 203–209):
+Ploskovni integral prve vrste je limita vsot skalarne vrednosti krat površina parcele. Za gladko regularno parametrizirano ploskev in zvezno polje velja dS=|rᵤ×rᵥ|dudv=√(EG−F²)dudv.
+
+=== KARTICA 6: Ploskovni integral 2. vrste ===
+Poglavje: L22 Ploskovni integral druge vrste
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako izračunaš, koliko vektorskega polja gre skozi izbrano stran ploskve?
+Odgovor za 10: Definiraj pretok → pojasni normalno komponento → parametriziraj ploskev → pokrajšaj faktorja normale in površine → obravnavaj graf.
+Ne pozabi: Izberi pravo stran ploskve; ob obratu normale se predznak spremeni.
+Točke za oceno 10:
+1. Za gladko orientabilno ploskev S z izbrano stranjo in zvezno vektorsko polje v definira pretok ∬_S v·ν dS, kjer je ν enotska normala.
+2. Pojasni, da prispeva le pravokotna komponenta polja; sprememba orientacije spremeni predznak.
+3. Za regularno parametrizacijo r(u,v) izbere ν=(rᵤ×rᵥ)/|rᵤ×rᵥ| skladno z orientacijo ter uporabi dS=|rᵤ×rᵥ|dudv.
+4. Izpelje ∬_S v·dS⃗=∬_D v(r(u,v))·(rᵤ×rᵥ)dudv (s predznakom glede na orientacijo).
+5. Za graf z=h(x,y) poda nenormalizirano normalo (−hₓ,−hᵧ,1) za zgornjo oziroma (hₓ,hᵧ,−1) za spodnjo stran in ustrezen dvojni integral.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 20, Q28; merged.pdf, fizične str. 210–217):
+Pretok skozi orientirano gladko ploskev je integral normalne komponente vektorskega polja. Pri regularni parametrizaciji se norma vektorskega produkta iz dS pokrajša z imenovalcem enotske normale; ostane usmerjeni vektorski produkt.
+
+=== KARTICA 7: Gaussov izrek ===
+Poglavje: L23 Gaussov izrek
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako pretok skozi zaprto površino povežeš z izvori in ponori v njeni notranjosti?
+Odgovor za 10: Navedi pogoje in Gaussov izrek → izpelji prispevek ene komponente z integriranjem po koordinati → seštej vse tri → povej posledico za ničelno divergenco.
+Ne pozabi: Ploskev mora biti sklenjena in normala zunanja; polje zvezno parcialno odvedljivo.
+Točke za oceno 10:
+1. Zaprt rob S je odsekoma gladek in orientiran navzven
+2. F je C¹ na okolici telesa in roba
+3. ∯ₛ F·n dS = ∭ᵥ div F dV
+4. div F je vsota treh koordinatnih parcialnih odvodov
+5. Notranji pretoki se paroma izničijo zaradi nasprotnih normal
+Razlaga:
+Najprej označi telo V in njegov celotni rob S. Če imaš samo odprto ploskev, moraš rob telesa dopolniti in odšteti pretok skozi dodani kos. Na nasprotnih ploskvah majhne pravokotne celice prispevata posamezni komponenti polja z nasprotnim predznakom. Njuna razlika je približno ustrezni parcialni odvod, pomnožen s prostornino celice. Vsota za tri smeri da divergenco. Ko sešteješ sosednje celice, pretok na notranjih ploskvah izgine in ostane zunanji rob. Za F=(x,y,z) je div F=3. Prostornina enotske krogle je 4π/3, zato je pretok 4π. Če normalo obrneš, se spremeni predznak integrala po ploskvi.
+Iz gradiva (Faks/merged.pdf, fizični str. 220–221; uradni seznam 46, Q29, str. 20.):
+Na zaprti ploskvi izberi navzven usmerjeno normalo. Pretok je enak vsoti izvorov v notranjosti, ki jih meri divergenca.
+
+=== KARTICA 8: Stoeksov izrek ===
+Poglavje: L24 Stokesov izrek in povezave
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako kroženje polja po robu ploskve povežeš z vrtinčenjem na ploskvi?
+Odgovor za 10: Navedi pogoje in Stokesov izrek → razloži skladno orientacijo → opiši dokaz s projekcijami in Greenovo formulo → povej pomen.
+Ne pozabi: Rob mora biti sklenjen; smer hoje po robu je usklajena z normalo.
+Točke za oceno 10:
+1. S je orientirana odsekoma gladka ploskev z robom C
+2. F je C¹ v okolici S
+3. C je orientiran po pravilu desne roke glede na n
+4. ∮꜀ F·dr = ∬ₛ (rot F)·n dS
+5. Notranji robovi se pri seštevanju izničijo, zato ostane zunanji rob
+Razlaga:
+Najprej določi rob C in izberi normalo na ploskev S. Palec desne roke naj kaže v smer normale, skrčeni prsti pa dajo smer obhoda v ravninskem primeru. Na vsakem majhnem delu ploskve normalna komponenta rotorja opisuje lokalno vrtenje. Seštej prispevke vseh delov. Sosednja dela prehodita svoj skupni rob v nasprotnih smereh, zato tam nič ne ostane. Na zunanjem robu je integrand tangencialna komponenta polja. Na enotskem disku za F=(−y/2,x/2,0) dobiš rot F=(0,0,1). Integral je ploščina π. Če smer roba obrneš, obrni tudi normalo.
+Iz gradiva (Faks/merged.pdf, fizične str. 225–230; uradni seznam 46, Q30, str. 21.):
+Stokesov izrek pretvori cirkulacijo ob robu ploskve v pretok rotorja skozi ploskev. Normalo in smer roba zveže pravilo desne roke.
+
+=== KARTICA 9: Zveza med Stokesovim izrekom in Greenovo formulo ===
+Poglavje: L24 Stokesov izrek in povezave
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj je Greenova formula le poseben primer Stokesovega izreka?
+Odgovor za 10: Izberi ploskev v ravnini xy in polje brez tretje komponente → izračunaj rotor → vzemi njegovo normalno komponento → vstavi v Stokesov izrek.
+Ne pozabi: Navzgor usmerjena normala in pozitivno orientiran rob; ne zamenjaj predznaka odvodov.
+Točke za oceno 10:
+1. D leži v ravnini xy in n=(0,0,1)
+2. F=(P,Q,0) je C¹
+3. Zunanji rob ima pozitivno orientacijo v nasprotni smeri urinega kazalca
+4. (rot F)·n=Qₓ−Pᵧ
+5. F·dr=P dx+Q dy in dS=dxdy, kar da Greenovo formulo
+Razlaga:
+Področje D vstavi v prostor kot ploskev z=0. Izberi normalo navzgor. Zaradi pravila desne roke se zunanji rob tedaj obhaja v nasprotni smeri urinega kazalca. Polju (P,Q) dodaj ničelno tretjo komponento. Prvi dve komponenti rotorja izgineta, ker P in Q nista odvisna od z. Tretja komponenta je Qₓ−Pᵧ. Na robu se premikaš samo v smereh x in y, zato je F·dr=P dx+Q dy. Skrček dS je v tej parametrizaciji enak dxdy. Z vstavljanjem v Stokesovo formulo dobiš Greenovo. Za P=−y/2 in Q=x/2 je integrand 1, zato rezultat meri ploščino D.
+Iz gradiva (Faks/merged.pdf, fizični str. 225 in 232; uradni seznam 46, Q31, str. 21.):
+Greenova formula sledi tako, da v Stokesovem izreku vzamemo ravninski D. Rotor prispeva le komponento Qₓ−Pᵧ.

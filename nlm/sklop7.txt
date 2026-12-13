@@ -1,0 +1,165 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 7: Kompleksni integral, vrste, residui, konformnost
+Predavanja L28–L36, kartic: 11
+
+=== KARTICA 1: Cauchy-jeva integralska formula ===
+Poglavje: L28 Kompleksni integral in Cauchy
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz vrednosti analitične funkcije na robu izračunaš njeno vrednost v notranjosti?
+Odgovor za 10: Navedi pogoje in Cauchyjevo formulo → skrči rob na majhno krožnico → loči konstantni člen → z oceno pokaži, da preostanek izgine.
+Ne pozabi: Točka mora biti znotraj roba, orientacija pozitivna; funkcija analitična na območju z robom.
+Točke za oceno 10:
+1. Navede pogoje CIF iz predavanj: f je analitična na zaprtem omejenem enostavno povezanem območju D z odsekoma gladkim sklenjenim robom C; z₀ je notranja točka, C je pozitivno orientirana.
+2. Zapiše f(z₀)=(1/2πi)∮_C f(z)/(z−z₀) dz in pojasni določanje notranje vrednosti iz robnih vrednosti.
+3. Navede Cauchyjev izrek (integral analitične funkcije po takem robu je nič) in pojasni deformacijo C v majhno krožnico C₀ okoli z₀, saj je količnik analitičen med robovoma.
+4. Razcepi f(z)=f(z₀)+[f(z)−f(z₀)] in uporabi ∮_{C₀}dz/(z−z₀)=2πi.
+5. Z zveznostjo f in oceno integrala pokaže, da je absolutna vrednost preostalega integrala na dovolj majhni krožnici največ 2πε, zato v limiti izgine.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 26–27, Q39; merged.pdf, fizične str. 271–274):
+Cauchyjeva formula določa vrednost analitične funkcije v notranji točki enostavno povezanega območja iz integrala po pozitivno orientiranem odsekoma gladkem sklenjenem robu. Dokaz deformira rob v krožnico, loči konstantni člen f(z₀) in z oceno 2πε odstrani preostanek.
+
+=== KARTICA 2: Integral funkcije 1/(z−z₀)^n ===
+Poglavje: L28 Kompleksni integral in Cauchy
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj je integral negativne potence po krožnici večinoma nič in kdaj ni?
+Odgovor za 10: Parametriziraj pozitivno orientirano krožnico → vstavi parameter in diferencial → loči primer eksponenta ena od preostalih → uporabi periodičnost.
+Ne pozabi: Pri n=1 je rezultat 2πi; n mora biti celo število.
+Točke za oceno 10:
+1. Za celo število n in pozitivno orientirano krožnico C₀ s središčem z₀ in polmerom r>0 zapiše integral ∮ dz/(z−z₀)^n.
+2. Uporabi parametrizacijo z=z₀+r e^{iφ}, φ∈[0,2π], in dz=i r e^{iφ}dφ.
+3. Po vstavitvi dobi i r^{1−n}∫₀^{2π}e^{i(1−n)φ}dφ.
+4. Pri n=1 dobi 2πi; pri n≠1 integral eksponentne funkcije s celoštevilsko neničelno frekvenco izgine zaradi periodičnosti.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 25–26, Q38; merged.pdf, fizične str. 270):
+Na pozitivno orientirani krožnici z−z₀=r e^{iφ} je dz=i r e^{iφ}dφ. Za celoštevilski n je integral 1/(z−z₀)^n enak 2πi pri n=1 in nič sicer. Rezultat se uporabi pri Cauchyjevi formuli in residuih.
+
+=== KARTICA 3: Integracija v kompleksni ravnini ne nujno analitičnih funkcij ===
+Poglavje: L28 Kompleksni integral in Cauchy
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako računaš integral kompleksne funkcije po krivulji, tudi če ni analitična?
+Odgovor za 10: Definiraj limito integralskih vsot → razpiši realni in imaginarni del → parametriziraj krivuljo → navedi lastnosti in oceno integrala.
+Ne pozabi: Pazi na minus v realnem delu; pri obratu smeri se predznak spremeni.
+Točke za oceno 10:
+1. Za gladko usmerjeno krivuljo C in zvezno kompleksno funkcijo f na C definira integral kot limito vsot Σ f(ξₖ)Δzₖ pri drobljenju delitve.
+2. Z z=x+iy in f=u+iv pravilno razpiše f dz=(u dx−v dy)+i(v dx+u dy).
+3. Za parametrizacijo z(t)=x(t)+iy(t), t∈[a,b], izpelje ∫_C f(z)dz=∫ₐᵇ f(z(t))z′(t)dt oziroma dva realna krivuljna integrala druge vrste.
+4. Navede linearnost, aditivnost po delih in spremembo predznaka pri obratu orientacije; analitičnost ni potrebna.
+5. Za |f|≤M na krivulji dolžine ℓ poda oceno |∫_C f dz|≤Mℓ.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 24–25, Q37; merged.pdf, fizične str. 266–269):
+Integral zvezne kompleksne funkcije vzdolž gladke krivulje definiramo kot limito integralskih vsot. Razpis produkta (u+iv)(dx+i dy) da dva realna krivuljna integrala druge vrste. Analitičnost ni nujna; za omejeno funkcijo na krivulji končne dolžine velja ocena Mℓ.
+
+=== KARTICA 4: Integracijska formula za f^(n)(z₀) ===
+Poglavje: L29 Odvodi in funkcijske vrste
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako lahko odvode vseh redov analitične funkcije dobiš iz integrala po robu?
+Odgovor za 10: Navedi pogoje in posplošeno Cauchyjevo formulo → vstavi navadno formulo v diferenčni kvocient → poenostavi in vzemi limito → razširi na višje odvode.
+Ne pozabi: Faktor n! in potenca imenovalca n+1; točka mora biti v notranjosti.
+Točke za oceno 10:
+1. Navede pogoje posplošene CIF: f analitična na zaprtem omejenem enostavno povezanem območju D z odsekoma gladkim sklenjenim pozitivno orientiranim robom C; z₀ v notranjosti.
+2. Za n∈N₀ zapiše f^(n)(z₀)=n!/(2πi)∮_C f(z)/(z−z₀)^{n+1}dz; pri n=0 je to CIF.
+3. Pri prvem odvodu vstavi CIF v diferenčni kvocient, združi ulomka in pokrajša Δz.
+4. Pri limitnem prehodu Δz→0 dobi imenovalec (z−z₀)²; ker je z₀ v notranjosti, ostane od roba oddaljen, zato je prehod pod integralom upravičen.
+5. Pojasni nadaljevanje po višjih odvodih in sklep, da ima analitična funkcija odvode vseh redov, ki so prav tako analitični.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 27, Q40; merged.pdf, fizične str. 279):
+Posplošena CIF pod enakimi pogoji kot CIF določa vse odvode s pomočjo robnega integrala. Razlika dveh Cauchyjevih formul v diferenčnem kvocientu da pri prvem odvodu kvadrat imenovalca; nadaljnje odvajanje da faktor n! in potenco n+1.
+
+=== KARTICA 5: Laurentova vrsta ===
+Poglavje: L30 Taylorjeva in Laurentova vrsta
+Kaj v resnici sprašujejo:
+Sprašujejo: Kdaj funkcijo razviješ v Taylorjevo in kdaj v Laurentovo vrsto ter kaj pomenijo njeni členi?
+Odgovor za 10: Pojasni konvergenco funkcijske vrste → navedi Taylorjev razvoj → navedi Laurentov izrek in pogoje → loči oba dela ter podaj koeficiente.
+Ne pozabi: Laurentova vrsta velja na kolobarju; koeficient pri negativni prvi potenci je residuum.
+Točke za oceno 10:
+1. Definira funkcijsko vrsto Σ fₙ(z) prek limite delnih vsot in pove, da konvergira natanko tedaj, ko konvergirata vrsti realnih in imaginarnih delov.
+2. Za f analitično na krogu okrog z₀ zapiše Taylorjevo vrsto Σ f^(n)(z₀)(z−z₀)^n/n! in poveže izpeljavo s CIF in geometrijsko vrsto za 1/(w−z).
+3. Navede pogoje Laurentovega izreka: f je analitična na dveh koncentričnih krožnicah in kolobarju med njima; v notranjosti kolobarja zapiše Σₙ₌₀^∞aₙ(z−z₀)^n+Σₙ₌₁^∞cₙ/(z−z₀)^n.
+4. Loči regularni in glavni del ter zapiše aₙ=(1/2πi)∮_C f(w)/(w−z₀)^{n+1}dw, cₙ=(1/2πi)∮_C f(w)(w−z₀)^{n−1}dw, kjer je C pozitivno orientirana sklenjena krivulja v kolobarju, ki enkrat objame z₀.
+5. Poda a₋ₙ=cₙ in Res_{z=z₀}f=a₋₁=c₁.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 27–28, Q41; merged.pdf, fizične str. 280–291):
+Funkcijska vrsta konvergira prek limite delnih vsot. Taylorjeva vrsta razvije analitično funkcijo v krogu; Laurentova vrsta analitično funkcijo na kolobarju med koncentričnima krožnicama razdeli na regularni in glavni del. Koeficiente določa robni integral po pozitivno orientirani krivulji v kolobarju okoli središča.
+
+=== KARTICA 6: Residuum, singularnosti vrste ===
+Poglavje: L31 Singularnosti in residuum
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako prepoznaš vrsto izolirane singularnosti in izračunaš residuum?
+Odgovor za 10: Definiraj singularnost in residuum → razvrsti tri vrste po glavnem delu Laurentove vrste → navedi formule za izračun pri posameznih vrstah.
+Ne pozabi: Red pola določa najvišja negativna potenca; formule za pol ne uporabi pri bistveni singularnosti.
+Točke za oceno 10:
+1. Definira izolirano singularnost: f je analitična v preluknjani okolici z₀, ne pa v z₀; residuum je koeficient a₋₁ pri (z−z₀)⁻¹ v Laurentovi vrsti.
+2. Zapiše Res f=(1/2πi)∮_C f(z)dz po pozitivno orientirani krožnici v preluknjani okolici.
+3. Razvrsti singularnosti po glavnem delu Laurentove vrste: odpravljiva (ničeln), pol reda m (končno mnogo neničelnih členov, najvišja negativna potenca −m), bistvena (neskončno mnogo).
+4. Poda residuum odpravljive singularnosti 0, pri enostavnem polu lim_{z→z₀}(z−z₀)f(z), pri polu reda m pa lim d^{m−1}[(z−z₀)^m f(z)]/dz^{m−1} deljeno z (m−1)!.
+5. Za bistveno singularnost pojasni uporabo Laurentove vrste ali integralske formule, ne formule za pol.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 29, Q42; merged.pdf, fizične str. 291, 293–298):
+Residuum je koeficient pri (z−z₀)⁻¹. Pri izolirani singularnosti razlikujemo ničeln, končen ali neskončen glavni del. Za pole veljajo limitne formule z odvodi, pri bistveni singularnosti residuum razberemo iz Laurentove vrste ali integrala.
+
+=== KARTICA 7: Izrek o residuih ===
+Poglavje: L32 Izrek o residuih
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako integral po sklenjeni krivulji izračunaš samo iz singularnosti v notranjosti?
+Odgovor za 10: Navedi pogoje in izrek → izreži okolice singularnosti → uporabi Cauchyjev izrek → seštej integrale po majhnih krožnicah.
+Ne pozabi: Upoštevaj le notranje singularnosti; nobena ne sme biti na robu, orientacija je pozitivna.
+Točke za oceno 10:
+1. Navede pogoje: zaprto omejeno enostavno povezano območje D z odsekoma gladkim sklenjenim robom C; f analitična povsod na D razen končno mnogo izoliranih notranjih singularnosti a₁,…,aₙ, nobena na robu.
+2. Zapiše ∮_C f(z)dz=2πi Σₖ Res_{z=aₖ} f(z) za pozitivno orientiran C.
+3. Pojasni idejo uporabe Cauchyjevega izreka na območju z izrezanimi majhnimi krožnicami okoli singularnosti: integral po zunanjem robu je vsota integralov po pozitivno orientiranih krožnicah.
+4. Uporabi ∮_{Cₖ} f dz=2πi Res_{aₖ} f iz koeficienta Laurentove vrste in sešteje prispevke.
+5. Pojasni, zakaj singularnosti zunaj roba ne prispevajo in zakaj izrek ni uporaben za splošno neanalitično funkcijo.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 29, Q43; merged.pdf, fizične str. 293, 299–300):
+Če je f analitična na zaprtem omejenem enostavno povezanem območju razen končno mnogo notranjih izoliranih singularnosti, je integral po pozitivno orientiranem odsekoma gladkem sklenjenem robu 2πi-krat vsota notranjih residuov.
+
+=== KARTICA 8: Računanje realnih integralov s pomočjo integracije v kompleksnem ===
+Poglavje: L33 Realni integrali z residui
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako s kompleksnimi integrali izračunaš nekatere težke realne integrale?
+Odgovor za 10: Loči trigonometrični integral po celem obdobju in racionalni integral po realni osi → uvedi enotsko krožnico oziroma polkrožnico → uporabi residue → utemelji izginotje loka.
+Ne pozabi: Brez polov na integracijski poti; pri racionalnem integralu po realni osi je razlika stopenj najmanj dve.
+Točke za oceno 10:
+1. Prepozna prvo družino ∫₀^{2π}R(cos φ,sin φ)dφ z racionalno funkcijo brez singularnosti na integracijski poti; uporabi z=e^{iφ}, cos φ=(z+z⁻¹)/2, sin φ=(z−z⁻¹)/(2i), dφ=dz/(iz).
+2. Pretvori prvi integral v integral po pozitivno orientirani enotski krožnici in uporabi vsoto residuov znotraj |z|<1.
+3. Prepozna drugo družino ∫_{−∞}^∞ f(x)dx za racionalno f brez polov na realni osi, s stopnjo imenovalca vsaj za dve večjo od stopnje števca.
+4. Izbere sklenjeno pot [−R,R] in zgornjo polkrožnico; uporabi izrek o residuih za singularnosti v notranjosti in razcepi integral na oba dela.
+5. Utemelji, da integral po polkrožnici pri R→∞ izgine (dolžina πR, f=O(R⁻²)), zato je realni integral 2πi-krat vsota residuov v zgornji polravnini.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 29–30, Q44; merged.pdf, fizične str. 303–309):
+Za racionalne trigonometrične integrale na [0,2π] uporabimo z=e^{iφ} in enotsko krožnico. Za racionalne integrale na vsej realni osi uporabimo zgornjo polkrožnico, če ni polov na realni osi in je razlika stopenj vsaj dve. Integral po loku v limiti izgine.
+
+=== KARTICA 9: Konformne preslikave ===
+Poglavje: L34 Konformnost
+Kaj v resnici sprašujejo:
+Sprašujejo: Kdaj kompleksna preslikava ohranja kote med krivuljami?
+Odgovor za 10: Definiraj konformnost in antikonformnost → navedi pogoj na odvod → razloži lokalni razteg in zasuk → podaj primere.
+Ne pozabi: Ohraniti mora tudi orientacijo; odvod analitične funkcije mora biti neničeln.
+Točke za oceno 10:
+1. Definira konformno preslikavo kot preslikavo, ki lokalno ohranja kote med tangentami krivulj in smisel vrtenja; loči antikonformno, ki orientacijo obrne.
+2. Izreče pogoj: analitična preslikava f je konformna v točkah, kjer f′(z)≠0.
+3. Pojasni geometrijski pomen neničelnega kompleksnega odvoda: lokalno množenje z istim kompleksnim faktorjem raztegne obe tangenti za |f′| in zavrti za arg f′, zato se kot ohrani.
+4. Navede primere translacije z+B, rotacije e^{iφ}z, raztega rz (r>0) in inverzije 1/z za z≠0; konjugiranje je antikonformno.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 30–31, Q45; merged.pdf, fizične str. 310–312, 315):
+Konformna preslikava ohranja kote in orientacijo. Analitična preslikava z neničelnim odvodom je konformna v dani točki; primeri so translacija, rotacija, razteg in inverzija na svoji domeni.
+
+=== KARTICA 10: Lomljena linearna transformacija ===
+Poglavje: L35 Möbiusove preslikave
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj je Möbiusova preslikava in zakaj z njo lahko preslikaš kroge in premice?
+Odgovor za 10: Definiraj lomljeno linearno transformacijo → pojasni pogoj determinante → izračunaj odvod → razstavi jo na osnovne preslikave → navedi lastnost premic in krožnic.
+Ne pozabi: Determinanta ad−bc ne sme biti nič; izključi ničlo imenovalca.
+Točke za oceno 10:
+1. Definira f(z)=(az+b)/(cz+d) z a,b,c,d∈C in ad−bc≠0; domena izključuje ničlo imenovalca.
+2. Pojasni pomen pogoja determinante: če je nič (ob smiselno definiranem količniku), sta vrstici odvisni in preslikava je konstantna.
+3. Izračuna f′(z)=(ad−bc)/(cz+d)², zato je konformna povsod, kjer je definirana.
+4. Za c≠0 razcepi f(z)=a/c+(bc−ad)/(c²(z+d/c)); pri c=0 je afina. Razloži kompozicijo translacije, inverzije, rotacije in raztega.
+5. Izreče, da Möbiusova preslikava preslika družino premic in krožnic v družino premic in krožnic (na razširjeni ravnini); omeni preslikavo kroga v krog ali polravnino.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 31, Q46; merged.pdf, fizične str. 316–321):
+Lomljena linearna transformacija ima obliko (az+b)/(cz+d) in pogoj ad−bc≠0. Je konformna povsod, kjer je definirana, sestavljena iz osnovnih konformnih preslikav; ohranja družino premic in krožnic.
+
+=== KARTICA 11: Poveži Greenov, Gaussov in Stokesov izrek s Cauchyjevim izrekom, Cauchyjevo formulo in izrekom o residuih. ===
+Poglavje: L36 Povezava celotne snovi
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako so glavni integralski izreki med seboj povezani in kaj z njimi računamo?
+Odgovor za 10: Primerjaj Greenov, Gaussov in Stokesov izrek → pokaži zvezo med Greenom in Stokesom → poveži Cauchyjev izrek s formulo → poveži Laurentovo vrsto z residui.
+Ne pozabi: Pri vsakem izreku navedi pogoje in orientacijo; analitičnost ter notranje singularnosti so ključne pri kompleksnih integralih.
+Točke za oceno 10:
+1. Navede Greenovo formulo in njene pogoje (pozitivno orientiran sklenjen odsekoma gladek ravninski rob, zvezno parcialno odvedljivi funkciji).
+2. Navede Gaussov izrek za zvezno parcialno odvedljivo polje na telesu s sklenjenim odsekoma gladkim orientabilnim robom in zunanjo normalo; poveže pretok z divergenco.
+3. Navede Stokesov izrek za odsekoma gladko orientabilno ploskev in usklajeno orientiran rob ter zvezno parcialno odvedljivo polje; razloži Greenovo formulo kot ravninski poseben primer.
+4. Poveže Cauchyjev izrek za analitično funkcijo na zaprtem omejenem območju s sklenjenim odsekoma gladkim robom z neodvisnostjo od poti na enostavno povezanem območju in s CIF za notranjo točko.
+5. Poveže Laurentov koeficient a₋₁ z izrekom o residuih pri končno mnogo izoliranih notranjih singularnostih, brez singularnosti na pozitivno orientiranem robu.
+Iz gradiva (merged.pdf, fizične str. 220–226, 229–232, 271–274, 279, 289–299):
+Dopolnilna sintezna kartica, sestavljena iz izrekov v predavanjih, ne samostojno vprašanje seznama 46. Green povezuje ravninski rob in območje, Gauss sklenjeno ploskev in prostornino, Stokes rob in pretok rotorja. Cauchyjevi izreki uporabijo analitičnost, izrek o residuih pa prispevke izoliranih singularnosti.

@@ -1,0 +1,218 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 1: Krivulje in ploskve
+Predavanja L01–L04, kartic: 12
+
+=== KARTICA 1: Kako z normo dokažeš obe smeri izreka o konvergenci vektorske funkcije po komponentah? ===
+Poglavje: L01 Vektorske funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj se vektor približuje cilju natanko takrat, ko se cilju približujejo vse njegove koordinate?
+Odgovor za 10: Zapiši obe oceni norme razlike → dokaži smer od norme k komponentam → dokaži obratno smer → povej sklep.
+Ne pozabi: Dokaži obe smeri, ne le ene; uporabi normo razlike vektorjev.
+Točke za oceno 10:
+1. navede obe ključni neenakosti
+2. dokaže obe smeri
+3. sklep poveže z normo razlike
+Razlaga:
+Predstavljaj si, da se konica puščice v prostoru približuje določeni točki. Vektor \(\vec v(t)=(v_1(t),v_2(t),v_3(t))\) se približuje vektorju \(\vec a=(a_1,a_2,a_3)\), če razdalja \(|\vec v(t)-\vec a|\) teži proti nič. Dokazati želimo, da je to enakovredno konvergenci vseh treh koordinat. Najprej razpišemo evklidsko normo \(|\vec v-\vec a|=\sqrt{\sum_{i=1}^3(v_i-a_i)^2}\). Ker so vsi kvadrati nenegativni, je vsak posamezni \(|v_i-a_i|\le|\vec v-\vec a|\). Če norma teži proti nič, torej tudi vsaka komponentna razlika teži proti nič po izreku o stiskanju. Za obratno smer uporabimo \(\sqrt{A^2+B^2+C^2}\le |A|+|B|+|C|\), kar sledi s kvadriranjem nenegativnih strani. Zato je \(|\vec v-\vec a|\le\sum_{i=1}^3|v_i-a_i|\). Če vse tri komponente konvergirajo k ustreznim komponentam a, desna stran teži proti nič in tudi norma teži proti nič. Pri \(\vec v(t)=(t,2t,t^2)\) in \(t\to0\) je norma \(\sqrt{5t^2+t^4}=|t|\sqrt{5+t^2}\to0\), zato je limita ničelni vektor. Obe smeri skupaj pomenita natanko tedaj, kadar, ne le enosmerne implikacije. Možno podvprašanje je, zakaj ne zadošča konvergenca dveh komponent; tretja lahko prepreči konvergenco vektorja. Ne zamenjaj norme razlike z razliko norm, saj enaki dolžini še ne pomenita enakih vektorjev.
+Iz gradiva (merged.pdf, PDF-stran 6):
+Vektorska limita je ekvivalentna komponentnim limitam. Uporabi |Δvᵢ| ≤ ‖Δv‖ in ‖Δv‖ ≤ |Δv₁|+|Δv₂|+|Δv₃|.
+
+=== KARTICA 2: Definiraj odvod vektorske funkcije in utemelji odvajanje po koordinatnih funkcijah. ===
+Poglavje: L01 Vektorske funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj pomeni odvod vektorja in zakaj lahko odvajaš vsako koordinato posebej?
+Odgovor za 10: Definiraj vektorsko funkcijo in odvod → razpiši diferenčni kvocient po koordinatah → pojasni limito → poveži s tangento.
+Ne pozabi: Notranja točka, obstoj vseh treh odvodov; tangento določa neničeln odvod.
+Točke za oceno 10:
+1. Vektorska funkcija \(\vec v:D\subseteq\mathbb R\to\mathbb R^3\) ima tri skalarne koordinatne funkcije \(\vec v(t)=(v_1(t),v_2(t),v_3(t))\).
+2. Odvod v notranji točki intervala definiranosti je limita diferenčnega kvocienta \(\vec v'(t)=\lim_{h\to0}\frac{\vec v(t+h)-\vec v(t)}{h}\), če obstaja.
+3. Odštevanje vektorjev in deljenje s skalarjem potekata po komponentah, zato je diferenčni kvocient sestavljen iz treh skalarnih diferenčnih kvocientov.
+4. Vektorska limita obstaja natanko tedaj, kadar obstajajo vse tri komponentne limite, saj je norma razlike omejena z vsoto absolutnih razlik komponent.
+5. Vsaka komponentna limita je po definiciji odvod pripadajoče skalarne funkcije, zato dobimo \(\vec v'(t)=(v_1'(t),v_2'(t),v_3'(t))\).
+6. Vektorska funkcija je torej odvedljiva natanko tedaj, kadar so odvedljive vse tri koordinatne funkcije.
+7. Če je \(\vec v=\vec r\) krajevni vektor krivulje, odvod opisuje spremembo lege in pri neničelnem odvodu določa smer tangente, njegova norma pa nastopa pri izračunu ločne dolžine.
+Razlaga:
+Vektorska funkcija lahko opisuje lego gibajoče se točke, njen odvod pa hitrost spremembe lege. Naj bo \(\vec v:D\subseteq\mathbb R\to\mathbb R^3\) in naj bo t notranja točka intervala definiranosti. Odvod definiramo kot \(\vec v'(t)=\lim_{h\to0}(\vec v(t+h)-\vec v(t))/h\), če limita obstaja. Razlika vektorjev pove spremembo vektorja, deljenje s h pa spremembo na enoto parametra. Vstavimo zapis \(\vec v(t)=(v_1(t),v_2(t),v_3(t))\). Zaradi komponentnega odštevanja in deljenja je diferenčni kvocient \(((v_1(t+h)-v_1(t))/h,(v_2(t+h)-v_2(t))/h,(v_3(t+h)-v_3(t))/h)\). Vektorska limita obstaja natanko tedaj, kadar obstajajo vse tri komponentne limite, zato lahko limitni prehod izvedemo po komponentah. Vsaka komponentna limita je po definiciji običajen skalarni odvod. Dobimo \(\vec v'(t)=(v_1'(t),v_2'(t),v_3'(t))\), s čimer smo utemeljili obe smeri izreka o odvedljivosti. Pri \(\vec v(t)=(t^2,3t,5)\) je diferenčni kvocient \((2t+h,3,0)\), ker je \((t+h)^2-t^2=2th+h^2\). Ko gre h proti nič, dobimo \((2t,3,0)\), pri \(t=2\) pa \((4,3,0)\). Možno podvprašanje je, zakaj odvedljivost zahteva vse tri odvode in kako se izvede odvod skalarnega produkta. Ne računaj odvoda norme, kadar je zahtevan odvod vektorja: prvi je skalar, drugi vektor.
+Iz gradiva (merged.pdf, fizične PDF-strani 3–6):
+Odvod vektorske funkcije je limita diferenčnega kvocienta. Ker se algebra vektorjev izvaja po komponentah in je vektorska limita ekvivalentna komponentnim limitam, velja v′(t₀)=(v₁′(t₀),v₂′(t₀),v₃′(t₀)), če obstajajo vsi trije odvodi.
+
+=== KARTICA 3: Dokaži, da je odvod vektorske funkcije s konstantno absolutno vrednostjo pravokoten na vektor. ===
+Poglavje: L01 Vektorske funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj je sprememba vektorja, ki ima stalno dolžino, pravokotna nanj?
+Odgovor za 10: Navedi pogoj → kvadrat dolžine zapiši kot skalarni produkt → odvajaj obe strani → sklepaš iz ničelnega produkta.
+Ne pozabi: Odvod konstante je nič; stalna dolžina še ne pomeni stalne smeri.
+Točke za oceno 10:
+1. Naj bo \(\vec v(t)\) odvedljiva vektorska funkcija s konstantno absolutno vrednostjo \(|\vec v(t)|=C\).
+2. Kvadrat norme lahko zapišemo kot skalarni produkt \(\vec v(t)\cdot\vec v(t)=C^2\), saj je skalarni produkt vektorja s samim seboj vsota kvadratov njegovih komponent.
+3. Obe strani odvajamo po t, odvod konstante \(C^2\) pa je nič.
+4. Produktno pravilo za skalarni produkt, ki sledi iz odvajanja vsote produktov koordinat, da \(\vec v'(t)\cdot\vec v(t)+\vec v(t)\cdot\vec v'(t)=0\).
+5. Ker je skalarni produkt komutativen, dobimo \(2\vec v(t)\cdot\vec v'(t)=0\).
+6. Sledi \(\vec v(t)\cdot\vec v'(t)=0\), kar je pogoj ortogonalnosti.
+7. Konstantna dolžina zato ne zahteva konstantnega vektorja, ampak dopušča spremembo smeri; to lastnost lahko uporabimo tudi za odvod enotskega tangentnega vektorja krivulje.
+Razlaga:
+Predstavljaj si konico puščice, ki kroži po sferi, medtem ko njena dolžina ostaja enaka. Dokazujemo, da je odvedljiv vektor \(\vec v(t)\) s konstantno normo \(|\vec v(t)|=C\) ortogonalen svojemu odvodu. Kvadrat norme je \(\vec v(t)\cdot\vec v(t)=C^2\), ker skalarni produkt vektorja s samim seboj sešteje kvadrate komponent. Obe strani odvajamo po t, saj sta enaki za vse obravnavane t. Na levi uporabimo produktno pravilo \((\vec u\cdot\vec v)'=\vec u'\cdot\vec v+\vec u\cdot\vec v'\), ki sledi iz običajnega odvajanja vsote produktov koordinat. Na desni je odvod konstante nič. Zato dobimo \(\vec v'\cdot\vec v+\vec v\cdot\vec v'=0\). Skalarni produkt je komutativen, zato sta člena enaka in velja \(2\vec v\cdot\vec v'=0\). Po deljenju z dva dobimo \(\vec v\cdot\vec v'=0\), kar je pogoj ortogonalnosti. Vzemimo \(\vec v(t)=(\cos t,\sin t,0)\), katere norma je ena zaradi \(\cos^2t+\sin^2t=1\). Odvod je \((-\sin t,\cos t,0)\), skalarni produkt pa \(-\cos t\sin t+\sin t\cos t=0\). Možno podvprašanje je, ali velja obrat na intervalu: če je skalarni produkt povsod nič, je odvod kvadrata norme nič in norma je konstantna. Pazi, da konstantna norma ne pomeni konstantnega vektorja; sprememba smeri je dovoljena, pri ničelnem odvodu pa ne govorimo o določenem geometrijskem kotu.
+Iz gradiva (merged.pdf, fizični PDF-strani 7–8):
+Za odvedljivo vektorsko funkcijo s konstantno dolžino velja \(\vec v\cdot\vec v=C^2\). Odvajanje skalarnega produkta da \(2\vec v\cdot\vec v'=0\), zato sta vektor in njegov odvod ortogonalna.
+
+=== KARTICA 4: Definiraj zveznost vektorske funkcije in izreci izrek o njeni zveznosti po komponentah. ===
+Poglavje: L01 Vektorske funkcije
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako preveriš, da se vektor spreminja brez skoka, če poznaš njegove koordinate?
+Odgovor za 10: Definiraj zveznost → z oceno norme pokaži zveznost vsake koordinate → v obratni smeri izberi skupno delto → skleni ekvivalenco.
+Ne pozabi: Točka mora biti v domeni; pri obratni smeri vzemi najmanjšo delto.
+Točke za oceno 10:
+1. Naj bo \(\vec v:D\subseteq\mathbb R\to\mathbb R^3\) in \(t_0\in D\).
+2. Funkcija je zvezna v \(t_0\), če za vsak \(\varepsilon>0\) obstaja \(\delta>0\), da za \(t\in D\) in \(|t-t_0|<\delta\) velja \(|\vec v(t)-\vec v(t_0)|<\varepsilon\).
+3. V limitni točki domene to pomeni \(\lim_{t\to t_0}\vec v(t)=\vec v(t_0)\), zato se mora vektor približevati svoji dejanski vrednosti v tej točki.
+4. Ker velja \(|v_i(t)-v_i(t_0)|\le|\vec v(t)-\vec v(t_0)|\), zveznost vektorja zagotavlja zveznost vsake koordinatne funkcije.
+5. Obratno pri zveznosti vseh treh koordinat zahtevamo, da je vsaka absolutna razlika manjša od \(\varepsilon/3\), in izberemo najmanjšo od treh pripadajočih delt.
+6. Iz ocene \(|\vec v(t)-\vec v(t_0)|\le\sum_{i=1}^3|v_i(t)-v_i(t_0)|<\varepsilon\) sledi zveznost vektorja.
+7. Vektorska funkcija je torej zvezna natanko tedaj, kadar so zvezne vse tri koordinatne funkcije; ista zveza med normo in komponentami se uporabi pri dokazu odvajanja po komponentah.
+Razlaga:
+Zveznost vektorske funkcije si predstavljaj kot premikanje konice puščice brez skoka pri izbrani vrednosti parametra. Naj bo \(\vec v:D\subseteq\mathbb R\to\mathbb R^3\) in \(t_0\in D\). Zveznost v \(t_0\) pomeni, da za vsak \(\varepsilon>0\) obstaja \(\delta>0\), tako da iz \(t\in D\) in \(|t-t_0|<\delta\) sledi \(|\vec v(t)-\vec v(t_0)|<\varepsilon\). Epsilon je dovoljena razdalja v prostoru, delta pa največja potrebna bližina parametra. Če je \(t_0\) limitna točka domene, je pogoj enakovreden \(\lim_{t\to t_0}\vec v(t)=\vec v(t_0)\), pri čemer ostajamo v domeni. Iz \(|v_i(t)-v_i(t_0)|\le|\vec v(t)-\vec v(t_0)|\) sledi, da zveznost vektorja zagotavlja zveznost vsake koordinate. Obratno za vsako zvezno koordinato zahtevamo razliko manjšo od \(\varepsilon/3\). Izberemo najmanjšo od treh pripadajočih delt, da vsi trije pogoji veljajo hkrati. Ker je norma razlike največ vsota absolutnih komponentnih razlik, je manjša od \(\varepsilon\). Tako je vektorska funkcija zvezna natanko tedaj, kadar so zvezne vse tri koordinatne funkcije. Primer \(\vec v(t)=(t,t^2,3)\) je zvezen pri \(t=1\), saj koordinatne limite dajo \((1,1,3)=\vec v(1)\). Možno podvprašanje je, ali je funkcija zvezna, če je limita različna od njene vrednosti: ni. Ne pozabi preveriti, da je vrednost v točki definirana, in ne izberi največje od treh delt.
+Iz gradiva (merged.pdf, PDF-strani 3–6):
+Vektorska funkcija je zvezna v \(t_0\), če se \(\vec v(t)\) približuje \(\vec v(t_0)\), ko se \(t\) približuje \(t_0\). To je enakovredno zveznosti vseh treh koordinatnih funkcij.
+
+=== KARTICA 5: Kako definiraš naravni parameter s(t), kdaj obstaja inverz t(s) in kako dobiš naravno parametrizacijo? ===
+Poglavje: L02 Krivulje in ločna dolžina
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako časovni parameter zamenjaš z dejansko prepotovano dolžino?
+Odgovor za 10: Definiraj s(t) → pojasni, zakaj narašča → uvedi inverz t(s) → sestavi novo parametrizacijo.
+Ne pozabi: Za regularno krivuljo je hitrost pozitivna; nova parametrizacija ima enotsko hitrost.
+Točke za oceno 10:
+1. zapiše s(t)
+2. navede pogoj pozitivne hitrosti
+3. utemelji strogo naraščanje
+4. zapiše r̃(s)=r(t(s))
+Razlaga:
+Pri vožnji čas pove, kako dolgo potuješ, naravni parameter pa, koliko poti si dejansko prepotoval. Za gladko krivuljo \(\vec r(t)\) na \([\alpha,\beta]\) definiramo \(s(t)=\int_\alpha^t|\dot{\vec r}(u)|\,du\). Spremenljivka u je pomožna integracijska spremenljivka, t pa zgornja meja. Pri \(t=\alpha\) je integral nič, zato \(s(\alpha)=0\). Po osnovnem izreku integralnega računa je \(s'(t)=|\dot{\vec r}(t)|\). Če je krivulja regularna, je norma odvoda strogo pozitivna, zato je s zvezna in strogo naraščajoča funkcija. Stroga monotonost zagotovi injektivnost, zveznost pa, da doseže vse vrednosti od 0 do celotne dolžine. Zato obstaja inverz \(t=t(s)\), ki vsakemu s pripiše prvotni parameter. Inverz vstavimo v vse tri koordinatne funkcije in dobimo \(\tilde{\vec r}(s)=\vec r(t(s))\). Ker je \(dt/ds=1/|\dot{\vec r}(t)|\), verižno pravilo pokaže, da je norma novega odvoda ena. Za \(\vec r(t)=(3t,4t,0)\) na \([0,2]\) je \(s(t)=5t\), zato \(t(s)=s/5\) in \(\tilde{\vec r}(s)=(3s/5,4s/5,0)\) za \(s\in[0,10]\). Možno podvprašanje je, kaj se zgodi pri mirovanju na intervalu: s je tam konstanten in inverz ni enoličen. Ne predpostavi, da je t že ločna dolžina, in ne izpusti pogoja regularnosti pri odvajanju inverza.
+Iz gradiva (merged.pdf, PDF-stran 22):
+Definiramo s(t)=∫‖r′(u)‖du. Če je hitrost pozitivna, je s strogo naraščajoča, zato obstaja inverz t(s), naravna parametrizacija pa je r̃(s)=r(t(s)).
+
+=== KARTICA 6: Dokaži, da ima regularna krivulja v naravni parametrizaciji enotsko hitrost. ===
+Poglavje: L02 Krivulje in ločna dolžina
+Kaj v resnici sprašujejo:
+Sprašujejo: Zakaj ima krivulja hitrost ena, če je njen parameter kar prepotovana dolžina?
+Odgovor za 10: Definiraj naravni parameter → odvajaj ga → uporabi odvod inverza in verižno pravilo → pokaži normo ena.
+Ne pozabi: Regularnost omogoča deljenje s hitrostjo; pokaži normo novega odvoda.
+Točke za oceno 10:
+1. Naj bo \(\vec r(t)\) gladka regularna krivulja, tako da je \(|\dot{\vec r}(t)|>0\).
+2. Naravni parameter je \(s(t)=\int_\alpha^t|\dot{\vec r}(u)|\,du\), ker meri prepotovano ločno dolžino.
+3. Po osnovnem izreku integralnega računa je \(ds/dt=|\dot{\vec r}(t)|>0\), zato je s strogo naraščajoča in ima inverz \(t(s)\).
+4. Iz odvajanja identitete \(s(t(s))=s\) dobimo \(dt/ds=1/|\dot{\vec r}(t(s))|\), pri čemer regularnost omogoča deljenje.
+5. Naravna parametrizacija je \(\tilde{\vec r}(s)=\vec r(t(s))\), zato verižno pravilo da \(\tilde{\vec r}'(s)=\dot{\vec r}(t(s))\,t'(s)\).
+6. Po vstavitvi odvoda inverza dobimo \(\tilde{\vec r}'(s)=\dot{\vec r}(t(s))/|\dot{\vec r}(t(s))|\), torej originalni tangentni vektor normaliziramo.
+7. Norma količnika je ena, zato velja \(|\tilde{\vec r}'(s)|=1\) oziroma \(x'(s)^2+y'(s)^2+z'(s)^2=1\).
+8. To je povezava med odvodom inverzne funkcije, verižnim pravilom in enotskim tangentnim vektorjem ter omogoča preverjanje naravne parametrizacije.
+Razlaga:
+Če kot parameter uporabljaš že prepotovano razdaljo, je povsem naravno, da enota parametra pomeni enoto dolžine poti. Matematično to izrazimo z enotsko normo odvoda pri naravni parametrizaciji. Naj bo \(\vec r(t)\) gladka in regularna, kar pomeni \(|\dot{\vec r}(t)|>0\). Definiramo \(s(t)=\int_\alpha^t|\dot{\vec r}(u)|\,du\), ki meri ločno dolžino od začetne točke. Po osnovnem izreku integralnega računa velja \(ds/dt=|\dot{\vec r}(t)|>0\). Ker je s strogo naraščajoča in ima neničeln odvod, obstaja odvedljiv inverz \(t(s)\) z \(dt/ds=1/(ds/dt)\). Krajevni vektor v novem parametru je \(\tilde{\vec r}(s)=\vec r(t(s))\). Verižno pravilo da \(\tilde{\vec r}'(s)=\dot{\vec r}(t(s))\,t'(s)\). Po vstavitvi odvoda inverza je \(\tilde{\vec r}'(s)=\dot{\vec r}(t(s))/|\dot{\vec r}(t(s))|\), torej originalni tangentni vektor delimo z njegovo normo. Njegova nova norma je zato \(|\tilde{\vec r}'(s)|=1\), oziroma \(x'(s)^2+y'(s)^2+z'(s)^2=1\). Pri \(\vec r(t)=(3t,4t,0)\) za \(t\ge0\) je \(s=5t\), novi odvod pa \((3/5,4/5,0)\), katerega norma je \(\sqrt{9/25+16/25}=1\). Možno podvprašanje je, kako izračunamo enotski tangentni vektor pri poljubnem parametru; uporabimo isto normalizacijo. Ne obrni odvoda inverza narobe in ne deli z ničelnim odvodom.
+Iz gradiva (merged.pdf, PDF-strani 19–23):
+Pri regularni krivulji velja \(ds/dt=|\dot{\vec r}(t)|>0\). Verižno pravilo pri prehodu v naravni parameter normalizira odvod na normo ena.
+
+=== KARTICA 7: Pod katerimi pogoji in s katero formulo izračunaš ločno dolžino prostorske krivulje? ===
+Poglavje: L02 Krivulje in ločna dolžina
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako izračunaš dejansko dolžino zavite poti v prostoru?
+Odgovor za 10: Navedi interval in gladkost → integriraj normo odvoda → razpiši tri koordinate → pojasni kosoma gladko krivuljo.
+Ne pozabi: Integriraš dolžino hitrostnega vektorja, ne vektorja samega; dolžine odsekov sešteješ.
+Točke za oceno 10:
+1. navede interval in gladkost
+2. zapiše integral norme odvoda
+3. razpiše komponente
+4. omeni kosoma gladek primer
+Razlaga:
+Ločna dolžina je dejanska dolžina poti, kakor bi jo izmeril z vrvico vzdolž krivulje. Naj bo \(\vec r(t)=(x(t),y(t),z(t))\), \(t\in[\alpha,\beta]\), s tremi zvezno odvedljivimi koordinatnimi funkcijami. Interval razdelimo na podintervale s krajišči \(t_k\), na krivulji pa označimo pripadajoče točke. Sosednje točke povežemo z ravnimi tetivami in seštejemo njihove dolžine. Dolžina k-te tetive je \(\sqrt{(\Delta x_k)^2+(\Delta y_k)^2+(\Delta z_k)^2}\), kar sledi iz prostorskega Pitagorovega izreka. Lagrangeov izrek za vsako koordinato izrazi njeno razliko kot odvod v neki vmesni točki, pomnožen z \(\Delta t_k\). Ker so podintervali urejeni naraščajoče, je \(\Delta t_k>0\), zato ga lahko izvlečemo iz korena. Ob drobljenju delitve se vmesne točke istega podintervala zbližujejo, zveznost odvodov pa upraviči prehod vsote v integral. Dobimo \(\ell=\int_\alpha^\beta\sqrt{\dot x^2+\dot y^2+\dot z^2}\,dt=\int_\alpha^\beta|\dot{\vec r}(t)|\,dt\). Integrand je norma hitrosti, zato se dolžina nabira ne glede na smer gibanja. Za \(\vec r(t)=(3t,4t,0)\) na \([0,2]\) je odvod \((3,4,0)\), norma \(5\) in \(\ell=\int_0^2 5\,dt=10\). Pri kosoma gladki krivulji izračunamo dolžino vsakega gladkega odseka posebej in rezultate seštejemo. Možno podvprašanje je, kako dobimo formulo za graf \(y=y(x)\): izberemo \(t=x\) in dobimo \(\int_a^b\sqrt{1+(y')^2}\,dx\). Ne zamenjaj dolžine loka z razdaljo med krajiščema in ne pozabi korena.
+Iz gradiva (merged.pdf, PDF-stran 17):
+Za gladko krivuljo r(t) je l=∫‖r′(t)‖dt. Norma hitrosti je √(x′²+y′²+z′²); pri kosoma gladki krivulji dolžine delov seštejemo.
+
+=== KARTICA 8: Pojasni obstoj inverzne funkcije naravnega parametra, če krivulja na podintervalu miruje. ===
+Poglavje: L02 Krivulje in ločna dolžina
+Kaj v resnici sprašujejo:
+Sprašujejo: Ali lahko iz prepotovane dolžine enolično določiš prvotni parameter, če krivulja nekaj časa miruje?
+Odgovor za 10: Definiraj naravni parameter → pokaži ničelni prirastek na mirujočem odseku → razloži izgubo injektivnosti → povej, kaj ostane definirano.
+Ne pozabi: Ločna dolžina še obstaja; ničelna hitrost le v eni točki ni isto kot mirovanje na intervalu.
+Točke za oceno 10:
+1. Ločno dolžino od začetne točke gladke krivulje podaja \(s(t)=\int_\alpha^t|\dot{\vec r}(u)|\,du\).
+2. Po osnovnem izreku integralnega računa velja \(\dot s(t)=|\dot{\vec r}(t)|\ge0\), zato s ne pada.
+3. Če je \(\dot{\vec r}(t)=\vec0\) na celotnem podintervalu \([a,b]\), kjer je \(a<b\), je tudi \(\dot s(t)=0\) na tem podintervalu.
+4. Iz formule za razliko integralov sledi \(s(b)-s(a)=\int_a^b|\dot{\vec r}(t)|\,dt=0\).
+5. Funkcija s je tam konstantna, zato različni vrednosti parametra t pripadata isti ločni dolžini in s ni injektivna.
+6. Ker je injektivnost pogoj za enolični inverz, na celotnem intervalu ne moremo določiti inverzne funkcije \(t(s)\) na običajen način.
+7. Ločna dolžina kljub temu obstaja, saj mirujoči odsek k integralu prispeva nič.
+8. Povezava z naravno parametrizacijo je v pogoju pozitivne hitrosti, ki zagotavlja strogo monotonost in omogoča izračun odvoda inverza; ničelna hitrost le v izolirani točki še ne pomeni nujno izgube injektivnosti.
+Razlaga:
+Predstavljaj si kolesarja, ki se za nekaj časa ustavi, medtem ko štoparica še vedno teče. Njegova prepotovana razdalja se v času mirovanja ne poveča. Za gladko krivuljo definiramo \(s(t)=\int_\alpha^t|\dot{\vec r}(u)|\,du\). Iz osnovnega izreka integralnega računa dobimo \(s'(t)=|\dot{\vec r}(t)|\ge0\), zato s ne pada. Če je hitrost \(\dot{\vec r}(t)=\vec0\) na celotnem podintervalu \([a,b]\), \(a<b\), je tam \(s'(t)=0\). Za poljubna \(t_1,t_2\) iz tega podintervala s \(t_1<t_2\) velja \(s(t_2)-s(t_1)=\int_{t_1}^{t_2}0\,du=0\). Funkcija je torej na podintervalu konstantna. Dve različni vrednosti prvotnega parametra imata isto vrednost s, zato s ni injektivna. Zaradi tega enoličen inverz \(t=t(s)\) na celotnem intervalu ne obstaja. Pri \(\vec r(t)=(0,0,0)\) za \(t\in[0,1]\) je \(s(t)=0\), tako da na primer \(t=0\) in \(t=1\) pripadata isti ločni dolžini. Vendar je dolžina mirujočega odseka še vedno dobro definirana in enaka nič. Možno podvprašanje je, ali ničelna hitrost le v eni izolirani točki nujno uniči strogo monotonost: ne, integral hitrosti je lahko še vedno pozitiven na vsakem netrivialnem podintervalu. Pazi na razliko med obstojem inverza, odvedljivostjo inverza in obstojem ločne dolžine; niso ista zahteva.
+Iz gradiva (merged.pdf, PDF-strani 12–17, 19–23):
+Če je hitrost na podintervalu nič, je na njem \(\dot s=0\) in ločna dolžina je konstantna. Inverz ni enoličen, integral za dolžino pa še vedno obstaja.
+
+=== KARTICA 9: Izpelji formulo za ločno dolžino prostorske krivulje s pomočjo poligonske črte. ===
+Poglavje: L02 Krivulje in ločna dolžina
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz dolžin kratkih ravnih daljic dobiš formulo za dolžino ukrivljene poti?
+Odgovor za 10: Razdeli interval → seštej dolžine tetiv → uporabi Lagrangeov izrek → utemelji limitni prehod v integral norme odvoda.
+Ne pozabi: Največja širina delitve mora iti proti nič; vmesne točke za koordinate niso nujno iste.
+Točke za oceno 10:
+1. Naj bo \(\vec r(t)=(x(t),y(t),z(t))\) gladka krivulja na \([\alpha,\beta]\), kjer želimo izračunati njeno ločno dolžino.
+2. Interval razdelimo s točkami \(\alpha=t_0<t_1<\cdots<t_n=\beta\), določimo \(\delta_k=t_k-t_{k-1}>0\) in označimo pripadajoče točke \(T_k=(x_k,y_k,z_k)\).
+3. Z uporabo prostorskega Pitagorovega izreka je dolžina poligonske črte \(S_n=\sum_{k=1}^n\sqrt{(x_k-x_{k-1})^2+(y_k-y_{k-1})^2+(z_k-z_{k-1})^2}\).
+4. Lagrangeov izrek za tri skalarne koordinatne funkcije da \(x_k-x_{k-1}=\dot x(\gamma_k)\delta_k\), \(y_k-y_{k-1}=\dot y(\gamma'_k)\delta_k\) in \(z_k-z_{k-1}=\dot z(\gamma''_k)\delta_k\), pri čemer vse vmesne točke ležijo v istem podintervalu, vendar niso nujno enake.
+5. Z vstavitvijo teh razlik in izvlečenjem pozitivne širine iz korena dobimo \(S_n=\sum_{k=1}^n\sqrt{\dot x(\gamma_k)^2+\dot y(\gamma'_k)^2+\dot z(\gamma''_k)^2}\,\delta_k\).
+6. Ker so odvodi enakomerno zvezni na kompaktnem intervalu, se pri drobljenju delitve njihove vrednosti v vmesnih točkah istega podintervala poljubno približajo vrednostim v skupni vzorčni točki.
+7. Vsota zato v limiti postane Riemannov integral, \(\ell=\lim_{\max_k\delta_k\to0}S_n=\int_\alpha^\beta\sqrt{\dot x(t)^2+\dot y(t)^2+\dot z(t)^2}\,dt\).
+8. Ta izpeljava povezuje Lagrangeov izrek, normo hitrosti in integral kot limito vsot, rezultat pa uporabimo za definicijo naravnega parametra krivulje.
+Razlaga:
+Dolžino zavite poti najprej približamo z lomljeno črto, sestavljeno iz ravnih daljic. Naj bo \(\vec r(t)=(x(t),y(t),z(t))\) gladka krivulja na \([\alpha,\beta]\). Izberemo delitev \(\alpha=t_0<t_1<\cdots<t_n=\beta\) in označimo \(\delta_k=t_k-t_{k-1}>0\). Točkam parametra pripadajo točke \(T_k=(x_k,y_k,z_k)\) na krivulji. Po Pitagorovem izreku je vsota dolžin tetiv \(S_n=\sum_{k=1}^n\sqrt{(x_k-x_{k-1})^2+(y_k-y_{k-1})^2+(z_k-z_{k-1})^2}\). Lagrangeov izrek za x da \(x_k-x_{k-1}=\dot x(\gamma_k)\delta_k\), kjer \(\gamma_k\) leži v k-tem podintervalu. Za y in z enako dobimo \(\dot y(\gamma'_k)\delta_k\) in \(\dot z(\gamma''_k)\delta_k\), pri čemer vmesne točke niso nujno iste. Vstavimo v vsoto in izvlečemo pozitivni \(\delta_k\), da dobimo \(S_n=\sum_k\sqrt{\dot x(\gamma_k)^2+\dot y(\gamma'_k)^2+\dot z(\gamma''_k)^2}\delta_k\). Ker so odvodi zvezni na kompaktnem intervalu, se pri drobljenju delitve vrednosti odvodov v vseh teh vmesnih točkah poljubno približajo vrednostim v skupni vzorčni točki. Tako ima vsota isto limito kot Riemannova vsota za normo odvoda. Zato je \(\ell=\lim_{\max\delta_k\to0}S_n=\int_\alpha^\beta|\dot{\vec r}(t)|\,dt\). Pri \(\vec r(t)=(3t,4t,0)\) na \([0,2]\) je vsaka tetiva dolga \(5\delta_k\), zato je vsota \(5\sum_k\delta_k=10\), ne glede na delitev. Možno podvprašanje je, zakaj ni dovolj samo \(n\to\infty\): zahtevamo, da tudi največja širina podintervala teži proti nič. Ne uporabi iste vmesne točke za vse tri Lagrangeove izreke brez utemeljitve limitnega prehoda.
+Iz gradiva (merged.pdf, PDF-strani 12–17):
+Dolžina poligonske črte je vsota dolžin tetiv med zaporednimi točkami krivulje. Lagrangeov izrek in zveznost odvodov v limiti dasta \(\ell=\int_\alpha^\beta|\dot{\vec r}(t)|\,dt\).
+
+=== KARTICA 10: Kako iz definicije z limito sekant dobiš smer tangente in zakaj zahtevaš r′(t₀)≠0? ===
+Poglavje: L03 Tangenta in regularnost
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz sekante, ki se približuje izbrani točki, dobiš smer tangente?
+Odgovor za 10: Opiši sekanto → zapiši njen diferenčni kvocient → vzemi limito → navedi smer tangente in pogoj regularnosti.
+Ne pozabi: Odvod mora biti neničeln, da določa smer premice.
+Točke za oceno 10:
+1. Smer orientirane sekante pred deljenjem z dolžino koraka opiše r(t₀+h)−r(t₀).
+2. Diferenčni kvocient [r(t₀+h)−r(t₀)]/h konvergira v r′(t₀) po definiciji odvoda.
+3. Pri r′(t₀)≠0 je enotska tangenta r′(t₀)/‖r′(t₀)‖.
+4. Tangentna premica je r(t₀)+λr′(t₀).
+5. Če r′(t₀)=0, diferenčni kvocient ne določi smeri; pogledati je treba dodatne podatke, npr. višji red.
+Razlaga:
+Tangenta je kot smer ceste v točno določeni točki, ne smer celotnega ovinka. Naj bo \(\vec r(t)\) gladka prostorska krivulja in \(T=\vec r(t_0)\). Za drugo vrednost \(t\ne t_0\) premica skozi \(\vec r(t_0)\) in \(\vec r(t)\) predstavlja sekanto. Njen smerni vektor je \(\vec r(t)-\vec r(t_0)\), ki ga lahko pomnožimo z neničelnim skalarjem \(1/(t-t_0)\), ne da bi spremenili premico. Tako dobimo diferenčni kvocient \((\vec r(t)-\vec r(t_0))/(t-t_0)\). Ko \(t\to t_0\), je njegova limita po definiciji odvod \(\dot{\vec r}(t_0)\). Če je ta neničeln, določa smer tangente in to je razlog za pogoj regularnosti pri tej formuli. Vektorska enačba tangente je \(\vec t(\lambda)=\vec r(t_0)+\lambda\dot{\vec r}(t_0)\), kjer je \(\lambda\in\mathbb R\). Prvi člen je točka na premici, drugi pa dovoljuje poljubne premike v njeni smeri. Za \(\vec r(t)=(t,t^2,0)\) pri \(t_0=1\) je točka \((1,1,0)\), odvod \((1,2t,0)\) in smer \((1,2,0)\). Tangenta je zato \((1+\lambda,1+2\lambda,0)\). Možno podvprašanje je, ali lahko krivulja kljub ničelnemu odvodu ima geometrijsko tangento: lahko, toda ta odvod je ne določi. Pazi, da v enačbo tangente vstaviš odvod pri izbranem \(t_0\), ne odvoda s spremenljivim t, in da v simetrični enačbi ne deliš z ničelno komponento.
+Iz gradiva (merged.pdf, PDF-stran 27):
+Sekantni vektor delimo s prirastkom parametra in pošljemo prirastek proti nič. Limita je r′(t₀); neničelnost zagotovi določeno smer tangentne premice.
+
+=== KARTICA 11: Kako pri parametrično podani ploskvi določiš normalo in tangentno ravnino ter kateri pogoj regularnosti potrebuješ? ===
+Poglavje: L04 Ploskve in normala
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako iz dveh parametrov ploskve dobiš ravnino, ki se je dotika, in njeno normalo?
+Odgovor za 10: Odvajaj po obeh parametrih → sestavi vektorski produkt → pojasni regularnost → zapiši enačbo tangentne ravnine.
+Ne pozabi: Vektorski produkt ne sme biti nič; odvode vrednoti v izbrani točki.
+Točke za oceno 10:
+1. navede rᵤ in rᵥ
+2. zapiše vektorski produkt
+3. zahteva neničelno normalo
+4. zapiše enačbo ravnine
+Razlaga:
+Tangentna ravnina je kot ravna ploščica, ki jo v izbrani točki prislonimo na gladko ukrivljeno površino. Ploskev podamo z gladko vektorsko funkcijo \(\vec r(u,v)\) in izberemo točko \(T=\vec r(u_0,v_0)\). Če v zadržimo in spreminjamo u, dobimo koordinatno krivuljo s tangentnim vektorjem \(\vec r_u\); ob fiksnem u dobimo \(\vec r_v\). Za poljubno gladko krivuljo \(\vec r(u(t),v(t))\) na ploskvi verižno pravilo da \(\dot{\vec r}=\vec r_u\dot u+\vec r_v\dot v\). Vsak tak tangentni vektor je torej linearna kombinacija obeh parcialnih odvodov. Če velja \(\vec r_u\times\vec r_v\ne\vec0\), sta vektorja linearno neodvisna in razpenjata tangentno ravnino. Vektorski produkt je pravokoten na oba, zato je normala \(\vec n=\vec r_u\times\vec r_v\). Enačba ravnine je \(\vec n\cdot(\vec X-\vec r(u_0,v_0))=0\), saj mora biti razlika dveh točk ravnine pravokotna na normalo. Za graf \(z=z(x,y)\) sta parcialna odvoda \((1,0,z_x)\) in \((0,1,z_y)\), njun produkt pa \((-z_x,-z_y,1)\). Za nivojsko ploskev \(F(x,y,z)=0\) odvajanje po parametru krivulje na ploskvi da \(\nabla F\cdot\dot{\vec r}=0\), zato je neničelni gradient normala. Pri \(\vec r(u,v)=(u,v,u+v)\) dobimo \((1,0,1)\times(0,1,1)=(-1,-1,1)\) in ravnino skozi izhodišče \(-x-y+z=0\). Možno podvprašanje je, kaj se zgodi ob zamenjavi vrstnega reda vektorskega produkta: normala spremeni predznak, tangentna ravnina pa ostane ista. Ne zamenjuj tangentnega vektorja z normalo in ne pozabi odvodov izračunati v izbrani točki.
+Iz gradiva (merged.pdf, PDF-stran 35):
+Tangentna vektorja sta rᵤ in rᵥ. Normala je n=rᵤ×rᵥ; regularnost zahteva n≠0. Tangentna ravnina skozi r(u₀,v₀) ima enačbo n·(x−r(u₀,v₀))=0.
+
+=== KARTICA 12: Ploskve v prostoru ===
+Poglavje: L04 Ploskve in normala
+Kaj v resnici sprašujejo:
+Sprašujejo: Na katere načine lahko opišeš ploskev v prostoru in kako veš, da parametrizacija res opisuje ploskev?
+Odgovor za 10: Predstavi eksplicitni, implicitni in parametrični zapis → pokaži prehod med njimi → navedi regularnost → opiši primer sfere.
+Ne pozabi: Dva parametra in dve neodvisni tangentni smeri; eksplicitni zapis ni vedno mogoč za celotno ploskev.
+Točke za oceno 10:
+1. Ploskev v prostoru je mogoče podati eksplicitno kot \(z=z(x,y)\), \(x=x(y,z)\) ali \(y=y(x,z)\) in implicitno kot \(F(x,y,z)=0\).
+2. Parametrično jo podamo s tremi koordinatnimi funkcijami \(x=x(u,v),\,y=y(u,v),\,z=z(u,v)\), vektorsko pa kot \(\vec r(u,v)=(x(u,v),y(u,v),z(u,v))\) za \((u,v)\in U\subseteq\mathbb R^2\).
+3. Eksplicitni zapis \(z=z(x,y)\) prevedemo v implicitnega \(F=z-z(x,y)=0\) in vektorskega \(\vec r(u,v)=(u,v,z(u,v))\).
+4. Obratni prehod v eksplicitno obliko ni vedno mogoč globalno, saj ima lahko pri istem paru neodvisnih koordinat ploskev več različnih vrednosti tretje koordinate.
+5. Pri gladki parametrizaciji pogoj \(\vec r_u\times\vec r_v\ne\vec0\) zagotavlja lokalno dve neodvisni tangentni smeri, zato se parametrizacija lokalno ne zreducira na krivuljo.
+6. Koordinatni krivulji skozi \(\vec r(u_0,v_0)\) dobimo tako, da fiksiramo enega od parametrov: \(\vec r(u_0,v)\) in \(\vec r(u,v_0)\).
+7. Sfero polmera R dobimo iz pretvorbe sfernih koordinat v kartezične s konstantnim radijem, \(\vec r(\theta,\varphi)=(R\sin\theta\cos\varphi,R\sin\theta\sin\varphi,R\cos\theta)\). Zapis z dvema parametroma je povezan s parcialnim odvajanjem in tangentama koordinatnih krivulj, ki ju uporabimo za konstrukcijo tangentne ravnine in normale.
+Razlaga:
+Ploskev si predstavljaj kot mrežo na površini žoge, kjer položaj točke določa par koordinat. Eksplicitno ploskev podamo na primer kot \(z=z(x,y)\), kar vsaki točki območja v ravnini xy priredi višino. Implicitno jo opišemo z \(F(x,y,z)=0\), kjer enačba določa množico točk v prostoru. Pri parametrični obliki uporabimo dve neodvisni spremenljivki \(u,v\) in tri funkcije \(x(u,v),y(u,v),z(u,v)\). Z združitvijo teh funkcij dobimo vektorsko parametrizacijo \(\vec r(u,v)=(x(u,v),y(u,v),z(u,v))\) za \((u,v)\in U\subseteq\mathbb R^2\). Eksplicitni zapis lahko spremenimo v implicitnega \(F=z-z(x,y)=0\) in parametričnega \(\vec r(u,v)=(u,v,z(u,v))\). Obrat ni vedno globalno mogoč, ker lahko isti par x,y pripada več točkam ploskve z različnimi višinami. Pri gladki parametrizaciji pogoj \(\vec r_u\times\vec r_v\ne\vec0\) zagotovi dve neodvisni tangentni smeri. Ko fiksiramo en parameter, dobimo koordinatno krivuljo \(\vec r(u_0,v)\) ali \(\vec r(u,v_0)\). Sfero polmera R parametriziramo s sfernimi koordinatami \((R\sin\theta\cos\varphi,R\sin\theta\sin\varphi,R\cos\theta)\). Če je \(R=2,\theta=\pi/2,\varphi=0\), dobimo točko \((2,0,0)\), ki izpolnjuje \(x^2+y^2+z^2=4\). Možno podvprašanje je, zakaj parametrizacija sfere na polih ni regularna: tam sprememba azimuta ne spremeni točke. Ne enači poljubnega zapisa z dvema parametroma z regularno ploskvijo; če sta parcialna odvoda odvisna, pogoj odpove.
+Iz gradiva (merged.pdf, PDF-strani 29–34):
+Ploskev podamo eksplicitno, implicitno, parametrično ali vektorsko. Pri regularni parametrizaciji je \(\vec r_u\times\vec r_v\ne\vec0\).

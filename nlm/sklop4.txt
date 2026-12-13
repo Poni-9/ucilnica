@@ -1,0 +1,118 @@
+USTNI IZPIT – MATEMATIKA III (FE Ljubljana) – sklop 4: Vektorska polja: gradient, divergenca, rotor
+Predavanja L13–L16, kartic: 7
+
+=== KARTICA 1: Gradient skalarnega polja ===
+Poglavje: L13 Polja in gradient
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj je gradient in zakaj kaže pravokotno na nivojsko ploskev?
+Odgovor za 10: Definiraj skalarno polje in gradient → izberi krivuljo na nivojski ploskvi → odvajaj konstantno vrednost → sklepaš, da je gradient normala.
+Ne pozabi: Gradient mora biti neničeln, da določa smer normale; uporabi verižno pravilo.
+Točke za oceno 10:
+1. Za odvedljivo skalarno polje je ∇f = (fₓ,fᵧ,f_z).
+2. Na nivojski ploskvi f(r(t)) = c.
+3. Verižno pravilo da ∇f(r(t))·r′(t) = 0.
+4. Če je ∇f ≠ 0, je normala tangentne ravnine.
+5. Dₑf = ∇f·e za enotski e; v smeri gradienta je največji in enak ‖∇f‖.
+Razlaga:
+Skalarno polje vsaki točki pripiše eno vrednost, na primer temperaturo. Vsak parcialni odvod meri lokalno spremembo vzdolž ene koordinatne osi. Gradient zbere vse tri parcialne odvode v vektor. Če se giblješ po nivojski ploskvi, ostaja vrednost polja ista. Verižno pravilo pove, da je sprememba vrednosti vzdolž gibanja skalarni produkt gradienta in vektorja hitrosti. Ker je ta sprememba nič, je gradient pravokoten na tangencialno smer. Kadar je neničeln, določa normalo in tangentno ravnino. Na sferi x²+y²+z² = 4 je v točki (2,0,0) gradient (4,0,0), zato je tangentna ravnina x = 2. Pri smernem odvodu največ dobimo, ko je enotski vektor vzporeden z gradientom in kaže v isto smer.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, Q17, str. 14; Mat3-2022-P11, str. 8–15.):
+Gradient odvedljivega skalarnega polja je vektor parcialnih odvodov. Na nivojski ploskvi je f konstantna; odvajanje po poljubni krivulji na ploskvi da ∇f·r′=0. Neničelni gradient je zato normala.
+
+=== KARTICA 2: Operator nabla ===
+Poglavje: L13 Polja in gradient
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj je nabla in kako iz njega dobiš glavne operatorje vektorske analize?
+Odgovor za 10: Zapiši operator → pokaži gradient, divergenco in rotor → poveži še Laplaceov operator z dvakratno uporabo nabla.
+Ne pozabi: Loči skalarni in vektorski rezultat; skalarni produkt ni vektorski produkt.
+Točke za oceno 10:
+1. ∇ = (∂/∂x,∂/∂y,∂/∂z) je diferencialni operator.
+2. ∇f je gradient odvedljivega skalarnega polja in je vektor.
+3. ∇·v = ∂vₓ/∂x + ∂vᵧ/∂y + ∂v_z/∂z je skalar.
+4. ∇×v je rotor in je vektor.
+5. Pri f razreda C² je ∇·∇f = Δf = fₓₓ + fᵧᵧ + f_zz.
+Razlaga:
+V običajnem vektorju so komponente števila, pri nabli pa so komponente operacije parcialnega odvajanja. Pri gradientu vsi trije odvodi delujejo na isto funkcijo. Za f = x²+y²+z² dobimo gradient (2x,2y,2z). Pri divergenci vsaka komponenta operatorja deluje na ustrezno komponento vektorskega polja. Divergenca pravkar dobljenega gradienta je 2+2+2 = 6, kar je Laplaceov operator na tem f. Pri rotorju vzorec odvajanja določa vektorski produkt. Na primer za v = (−y,x,0) dobimo rot v = (0,0,2). Pri ustnem najprej povej, na kakšnem polju ∇ deluje, nato vrsto produkta in tip rezultata. Vsaka komponenta je odvod, zato mora imeti polje ustrezne parcialne odvode.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, Q16, str. 14; Mat3-2022-P11, str. 8–9; Mat3-2025-P12, str. 4, 6–8; Mat3-2025-P13, str. 2.):
+Nabla je vektorski diferencialni operator. Njegovo delovanje na skalar da gradient, skalarni produkt z vektorskim poljem divergenco, vektorski produkt rotor; ponovni skalarni produkt z gradientom da Laplaceov operator.
+
+=== KARTICA 3: Laplaceov operator ===
+Poglavje: L14 Smerni odvod in Laplaceov operator
+Kaj v resnici sprašujejo:
+Sprašujejo: Kaj Laplaceov operator naredi s skalarno funkcijo in kdaj je ta harmonična?
+Odgovor za 10: Definiraj operator → razpiši druge parcialne odvode → pokaži povezavo z divergenco gradienta → navedi Laplaceovo enačbo.
+Ne pozabi: Rezultat je skalar; harmonična funkcija ima ničelni Laplaceov operator.
+Točke za oceno 10:
+1. Za f razreda C² velja Δf = fₓₓ + fᵧᵧ + f_zz.
+2. Gradient da tri prve parcialne odvode.
+3. Divergenca gradienta odvede vsako komponento po isti koordinati, zato je Δf = div(grad f) = ∇·∇f.
+4. Rezultat je skalarno polje; pogoj harmoničnosti na območju je Δf = 0.
+5. Za f = x² − y² je Δf = 2 − 2 + 0 = 0.
+Razlaga:
+V eni spremenljivki drugi odvod meri, kako se spreminja prvi odvod. V treh dimenzijah Laplaceov operator sešteje druge odvode vzdolž vseh treh koordinatnih osi. Izračun začni z gradientom in ga zapiši v komponentah. Nato prvo komponento odvedi po x, drugo po y in tretjo po z. Njihova vsota je divergenca gradienta in zato Laplaceov operator. Pri f = x² − y² se prispevka 2 in −2 izničita, zato je funkcija harmonična. Pri f = x² + y² pa je rezultat 4, zato taka funkcija ni harmonična. Iz pogoja Δf = 0 tako ne sledi, da je vsaka druga parcialna izpeljanka nič. Na ustnem poveži Laplaceovo diferencialno enačbo s tem izničenjem in s skalarno naravo rezultata.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, Q22, str. 16; Mat3-2025-P12, str. 4–5; Mat3-2025-P13, str. 11–14.):
+Laplaceov operator skalarnega polja je vsota drugih parcialnih odvodov po koordinatah oziroma divergenca gradienta. Enačba Δf=0 je Laplaceova diferencialna enačba.
+
+=== KARTICA 4: Smerni odvod skalarnega polja ===
+Poglavje: L14 Smerni odvod in Laplaceov operator
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako ugotoviš, koliko se funkcija spreminja v izbrani smeri in v kateri smeri raste najhitreje?
+Odgovor za 10: Definiraj smerni odvod z limito → uporabi verižno pravilo → poveži z gradientom → iz skalarnega produkta določi največjo rast.
+Ne pozabi: Smerni vektor naj bo enotski; pri ničelnem gradientu so vsi smerni odvodi nič.
+Točke za oceno 10:
+1. e je enotski vektor in f je odvedljivo v T.
+2. Dₑf(T) = lim_{h→0} [f(T+he)−f(T)]/h.
+3. Dₑf(T) = g′(0) za g(h)=f(T+he).
+4. Verižno pravilo da g′(0)=∇f(T)·e.
+5. Največja vrednost je ‖∇f(T)‖ v smeri neničelnega gradienta; pri ničelnem gradientu so vsi smerni odvodi nič.
+Razlaga:
+Smerni odvod meri spremembo polja na enoto premika v vnaprej izbrani smeri. Vektor e mora biti enotski, da h meri podpisano razdaljo po premici. Na premici skozi T vzamemo točke T + he. S tem iz funkcije treh spremenljivk naredimo funkcijo ene spremenljivke. Po verižnem pravilu izračunamo njen odvod kot skalarni produkt gradienta in smeri. Skalarni produkt izbere komponento gradienta v izbrani smeri. Za f(x,y,z)=x²+y je v T=(1,0,0) gradient (2,1,0). V smeri e=(0,1,0) je smerni odvod enak 1, največji možni pa je √5. Če se gibljemo pravokotno na gradient, je prvi red spremembe nič.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, Q18, str. 15; Mat3-2022-P11, str. 11–15.):
+Smerni odvod meri spreminjanje skalarnega polja v smeri enotskega vektorja. Pri odvedljivi f je enak ∇f·b. Največji je v smeri neničelnega gradienta, njegova vrednost je norma gradienta.
+
+=== KARTICA 5: Divergenca vektorskega polja ===
+Poglavje: L15 Divergenca
+Kaj v resnici sprašujejo:
+Sprašujejo: Kako ugotoviš, ali se vektorsko polje lokalno razteka ali steka?
+Odgovor za 10: Definiraj divergenco → razpiši tri parcialne odvode → razloži predznak in solenoidalnost → pokaži primer gravitacijskega polja.
+Ne pozabi: Divergenca je skalar; pri gravitacijskem primeru izključi izhodišče.
+Točke za oceno 10:
+1. Za v = (v₁,v₂,v₃) je div v = ∇·v = ∂v₁/∂x + ∂v₂/∂y + ∂v₃/∂z.
+2. Odvod posamezne komponente meri razliko pretoka skozi nasprotni ploskvi.
+3. Pozitivna divergenca pomeni lokalni neto iztok, negativna neto dotok.
+4. Solenoidalno polje ima div v = 0 na celotnem obravnavanem območju.
+5. Pri −c r/‖r‖³ je div v = 0 izven izhodišča; izhodišče ne spada v domeno.
+Razlaga:
+Vektorsko polje si predstavljaj kot hitrost tekočine. Okoli točke postavi majhno škatlo s ploskvami, vzporednimi koordinatnim ravninam. Na dveh ploskvah pravokotno na os x skozi škatlo teče prva komponenta hitrosti. Razlika med iztokom in dotokom v smeri x je približno ustrezni odvod, pomnožen s prostornino škatle. Ponovi za y in z ter seštej vse tri prispevke. Ko prostornino skrčiš, je neto pretok na enoto prostornine divergenca. Za v = (2x,−y,0) dobimo div v = 2 − 1 + 0 = 1. Pri idealnem nestisljivem toku je neto sprememba prostornine nič in zato je divergenca nič. Za gravitacijski primer odvajaj vsako komponento v njeni lastni koordinati in uporabi x²+y²+z²=‖r‖². Posebej preglej, kje je vektorsko polje sploh definirano.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, Q20, str. 15; Mat3-2025-P12, str. 6–10, 12–15.):
+Divergenca je skalarni operator ∇·v in opisuje lokalni izvor ali ponor. Solenoidalno polje ima divergenco nič; primer je gravitacijsko polje zunaj izhodišča.
+
+=== KARTICA 6: Potencial - potencialna funkcija vektorskega polja ===
+Poglavje: L16 Rotor in potencialnost
+Kaj v resnici sprašujejo:
+Povej, kaj pomeni potencial, kako ga poiščeš in kdaj iz ničelnega rotorja sledi obstoj potenciala. Poveži ga z neodvisnostjo integrala od poti.
+Točke za oceno 10:
+1. V = ∇f pomeni, da so komponente V parcialni odvodi iste funkcije f.
+2. Na povezanem območju je potencial določen do aditivne konstante.
+3. rot(∇f) = 0 zaradi enakosti mešanih parcialnih odvodov.
+4. Obrat za C¹-polje velja na odprtem enostavno povezanem območju.
+5. Verižno pravilo da integral po poti kot razliko vrednosti f na krajiščih.
+6. Za V = (2x, 2y, 2z) je f = x² + y² + z² + C.
+Razlaga:
+Potencial je skalarna funkcija, katere gradient da celotno vektorsko polje. Iz prve komponente V najprej integriraš po x. Integracijska konstanta je tedaj neznana funkcija koordinat y in z. Z drugo in tretjo komponento jo določiš do prave konstante. Vsaka komponenta rotorja gradienta odšteje dva mešana odvoda, zato je nič, če sta odvoda enaka. Za obrat je pomembno, da je območje enostavno povezano. Tako je ničelni rotor dovolj za obstoj potenciala. Za primer V = (2x, 2y, 2z) integracija prve komponente da f = x² + g(y,z). Drugi dve komponenti zaporedoma dodata y² in z². Integral gradienta po poti sledi iz integracije odvoda sestavljene funkcije f(r(t)).
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 15, Q19; merged.pdf, fizične str. 130–134, 159–162):
+Potencial f ustreza enakosti V = ∇f. Na odprtem enostavno povezanem območju je pri C¹-polju pogoj rot V = 0 zadosten za obstoj potenciala; delo je razlika potencialov.
+
+=== KARTICA 7: Rotor vektorskega polja ===
+Poglavje: L16 Rotor in potencialnost
+Kaj v resnici sprašujejo:
+Definiraj rotor, razloži izračun po komponentah in utemelji, zakaj je rotor gradienta nič. Povej, kaj rotor meri.
+Točke za oceno 10:
+1. rot V = ∇ × V je vektorsko polje.
+2. Komponente so (Rᵧ − Q_z, P_z − Rₓ, Qₓ − Pᵧ).
+3. Komponenta rotorja je limita orientirane cirkulacije na enoto ploščine pravokotno na pripadajočo os.
+4. Za f razreda C² velja rot(∇f) = 0 zaradi enakosti mešanih odvodov.
+5. Pri V = (−y, x, 0) je rot V = (0, 0, 2).
+Razlaga:
+Rotor pove, kako se polje lokalno vrti. Za komponento po osi z si nariši majhen pravokotnik v ravnini xy. Cirku­lacija je integral tangencialne komponente vzdolž njegovega pozitivno orientiranega roba. Vodoravni stranici prispevata razliko P v smeri y, navpični pa razliko Q v smeri x. Po deljenju s ploščino in limitiranju dobiš Qₓ − Pᵧ. Z enakim postopkom v drugih dveh koordinatnih ravninah dobiš ostali komponenti. Če V nadomestiš z gradientom, se v izrazu pojavi razlika dveh mešanih odvodov iste funkcije. Pri zveznih drugih odvodih sta enaka, zato rotor izgine. V polju (−y, x, 0) sta Qₓ = 1 in Pᵧ = −1, zato je tretja komponenta 2.
+Iz gradiva (MAT3_ustni_uradni_seznam_46_in_odgovori.pdf, fizične str. 16, Q21; merged.pdf, fizične str. 152–160, 163):
+Rotor je ∇ × V in meri lokalno cirkulacijo na enoto ploščine. Rotor gradienta je nič zaradi enakosti mešanih drugih odvodov.

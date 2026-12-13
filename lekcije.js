@@ -40,7 +40,7 @@ async function nalozi() {
   const karte = { ...posnetek.karte }; for (const k of [...(ziv?.new_cards || []), ...(ziv?.trener?.cards || [])]) karte[k.id] = { ...karte[k.id], ...k };
   const dnevi = { ...posnetek.dnevi }; if (ziv?.date) dnevi[ziv.date] = { ...(dnevi[ziv.date] || {}), karte: (ziv.new_cards || []).map((k) => k.id), nlm: ziv.notebooklm };
   const prvic = {}; for (const d of Object.keys(dnevi).sort()) for (const id of dnevi[d].karte || []) if (!prvic[id]) prvic[id] = d;
-  return (podatki = { karte, dnevi, prvic, modeli: new Set(modeli), roki: ziv?.exams || {}, trener: ziv?.trener || null, datum: ziv?.date || null, nlm: ziv?.notebooklm || null });
+  return (podatki = { karte, dnevi, prvic, modeli: new Set(modeli), roki: ziv?.exams || {}, trener: ziv?.trener || null, datum: ziv?.date || null, nlm: ziv?.notebooklm || null, ure: ziv?.hours_today ?? null, koncepti: (ziv?.concepts || []).filter((c) => (ziv.today_concept_ids || []).includes(c.id)) });
 }
 const opravljena = (id) => st[id]?.ocena != null && st[id].ocena >= 0.99;
 
@@ -52,16 +52,22 @@ let cistilo = null;
 export function ustavi() { cistilo?.(); cistilo = null; }
 
 export async function prikaziDanes(app) {
-  ustavi(); const P = await nalozi(), d = danes(); const vrsta = (id, extra = '') => { const k = P.karte[id]; if (!k) return ''; const s = st[id]; return `<li data-k="${esc(id)}"><span class="kljuk ${opravljena(id) ? 'da' : ''}">${opravljena(id) ? '✓' : ''}</span><div><div>${esc(k.question)}${P.modeli.has(id) ? '<span class="znak">model</span>' : ''}</div><small>${esc(k.chapter)}${s?.ocena != null ? ' · ocena ' + Math.round(s.ocena * 10) + '/10' : ''}${extra}</small></div></li>`; };
-  const danesK = Object.keys(P.prvic).filter((id) => P.prvic[id] === d), zamujene = Object.keys(P.prvic).filter((id) => P.prvic[id] < d && !opravljena(id)), naprej = {};
-  for (const [id, dd] of Object.entries(P.prvic)) if (dd > d) (naprej[dd] = naprej[dd] || []).push(id);
+  // Danes = isti dnevni cilj kot jutranji mail in Ustni trener (strežnik), ne stari posnetek razporeda.
+  ustavi(); const P = await nalozi(), d = danes();
+  const vrsta = (id, extra = '') => { const k = P.karte[id]; if (!k) return ''; const ok = !!k.odgovorjeno_danes; return `<li data-k="${esc(id)}"><span class="kljuk ${ok ? 'da' : ''}">${ok ? '✓' : ''}</span><div><div>${esc(k.question)}${P.modeli.has(id) ? '<span class="znak">model</span>' : ''}</div><small>${esc(k.chapter)}${extra}</small></div></li>`; };
   const rok = Object.entries(P.roki).map(([i, dat]) => [i, Math.ceil((Date.parse(dat) - Date.now()) / 864e5)]).filter(([, n]) => n >= 0).sort((a, b) => a[1] - b[1])[0];
-  const vse = Object.keys(P.prvic), nar = vse.filter(opravljena).length;
-  app.append($(`<div><section class="card"><div class="lbl" style="margin-top:0">Danes · ${lepDatum(d)}${rok ? ` · ${esc(rok[0])} čez ${rok[1]} dni` : ''}</div>
-    ${danesK.length ? `<ul class="seznam">${danesK.map((id) => vrsta(id)).join('')}</ul>` : '<p class="mali">Danes ni novih kartic. Ponovi kakšno od spodnjih.</p>'}
-    <div class="bar" style="margin-top:14px"><div style="width:${100 * nar / (vse.length || 1)}%"></div></div><p class="mali" style="margin:6px 0 0">${nar} od ${vse.length} kartic opravljenih za 10</p></section>
-    ${zamujene.length ? `<section class="card"><div class="lbl" style="margin-top:0">Še odprte · ${zamujene.length}</div><ul class="seznam">${zamujene.map((id) => vrsta(id, ' · ' + lepDatum(P.prvic[id]))).join('')}</ul></section>` : ''}
-    ${Object.keys(naprej).sort().map((dd) => `<details><summary><div>${lepDatum(dd)}</div><span>${naprej[dd].length} ${naprej[dd].length === 1 ? 'kartica' : 'kartic'}</span></summary><ul class="seznam">${naprej[dd].map((id) => vrsta(id)).join('')}</ul></details>`).join('')}</div>`));
+  const glava = `<div class="lbl" style="margin-top:0">Danes · ${lepDatum(d)}${P.ure != null ? ` · plan ${P.ure} h` : ''}${rok ? ` · ${esc(rok[0])} čez ${rok[1]} dni` : ''}</div>`;
+  if (!P.trener || P.datum !== d) { app.append($(`<div><section class="card">${glava}<p class="mali">Današnjega plana ni bilo mogoče naložiti. Preveri povezavo in osveži.</p></section></div>`)); return; }
+  const ids = (P.trener.ids || []).filter((id) => P.karte[id]), nove = ids.filter((id) => P.karte[id].nova), pon = ids.filter((id) => !P.karte[id].nova);
+  const nar = ids.filter((id) => P.karte[id].odgovorjeno_danes).length;
+  const poPredmetih = {}; for (const c of P.koncepti) (poPredmetih[c.subject] = poPredmetih[c.subject] || []).push(c);
+  app.append($(`<div><section class="card">${glava}
+    <p class="mali" style="margin-top:0">Ustno MAT III: ${ids.length} kartic${nove.length ? ` (${nove.length} novih + ${pon.length} ponovitev)` : ''}. Kljukica = odgovorjeno v Ustnem trenerju danes.</p>
+    <div class="bar" style="margin-top:10px"><div style="width:${100 * nar / (ids.length || 1)}%"></div></div><p class="mali" style="margin:6px 0 0">${nar} od ${ids.length} danes opravljenih</p></section>
+    ${nove.length ? `<section class="card"><div class="lbl" style="margin-top:0">Nove · ${nove.length}</div><ul class="seznam">${nove.map((id) => vrsta(id)).join('')}</ul></section>` : ''}
+    ${pon.length ? `<section class="card"><div class="lbl" style="margin-top:0">Ponovitve · ${pon.length}</div><ul class="seznam">${pon.map((id) => vrsta(id)).join('')}</ul></section>` : ''}
+    ${P.koncepti.length ? `<section class="card"><div class="lbl" style="margin-top:0">Pisni del danes · ${P.koncepti.length} konceptov</div>${Object.entries(poPredmetih).map(([s, cs]) => `<p class="mali" style="margin:10px 0 4px"><b>${esc(s)}</b></p><ul class="seznam">${cs.map((c) => `<li><span class="kljuk"></span><div><div>${esc(c.title)}</div><small>${esc((c.refs || []).map((r) => r.src + (r.pages ? ' str. ' + r.pages : '')).join(' · '))}</small></div></li>`).join('')}</ul>`).join('')}</section>` : ''}
+    </div>`));
   app.querySelectorAll('[data-k]').forEach((li) => (li.onclick = () => { location.hash = 'k=' + li.dataset.k; }));
 }
 
